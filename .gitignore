@@ -43,10 +43,8 @@ bun-debug.log*
 *.sublime-workspace
 
 # agent / tool directories (local config, not project source)
-# .agents/skills is a tracked submodule (design-system skills); everything else stays local
-.agents/*
-!.agents/skills
-!.agents/skills/**
+# .agents/skills is a local skill store restored from skills-lock.json — never committed
+.agents/
 .claude/
 .qwen/
 .sisyphus/

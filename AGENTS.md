@@ -1,124 +1,90 @@
-# AGENTS.md — Work of Ekajaya (Turborepo)
+# AGENTS.md — Work of Ekajaya
 
-## Monorepo layout
+## What this is
 
-```
-apps/portfolio/   # Astro portfolio → GitHub Pages
-packages/                    # shared packages (add as needed)
-turbo.json                   # task graph + cache config
-```
+Personal portfolio and blog for I Putu Ekajaya Awidya Putra, served at
+https://workofekajaya.com. A static Astro site published to GitHub Pages: every build is a full
+static render, so a bad build is a broken public site, not a failed deploy step.
 
-The site was previously the repo root; its files now live under `apps/portfolio/`.
-Paths in the sections below are relative to that app directory unless noted.
+- Kind: `code`
+- Production branch: `main` — the only permanent branch. A push to `main` builds and
+  publishes to GitHub Pages (`.github/workflows/deploy.yml`). `imgbot` and `wip/seo-og-blog` are
+  transient and deploy nothing.
 
 ## Stack
 
-- **Monorepo**: Turborepo 2 + Bun workspaces (`apps/*`, `packages/*`)
-- **Runtime**: Bun (do not use npm/yarn/pnpm)
-- **Framework**: Astro 6 (`apps/portfolio/astro.config.mjs`), static output mode (SSG)
-- **Styling**: Tailwind CSS v4 via `@tailwindcss/vite` plugin (NOT `@astrojs/tailwind`)
-- **React Islands**: Only `WoeHeatmap.tsx` uses `client:only="react"` — all other sections are `.astro` components
-- **Icons**: `astro-icon` with `@iconify-json/lucide` — icons are inlined as SVG at build time. Use `<Icon name="lucide:icon-name" size={16} />` from `astro-icon/components`. New icons must be added to the `include` list in `astro.config.mjs`.
-- **Fonts**: Fontsource CSS imports in `src/styles/global.css` (Goldman, Sansation, Share Tech Mono)
-- **Blog**: Astro Content Collections v2 (loader: `glob`) with MDX support. Schema defined in `src/content.config.ts`
+Turborepo 2 + Bun workspaces (`apps/*`, `packages/*`) · Bun 1.4 · Astro 6 (static output) ·
+Tailwind CSS v4 via `@tailwindcss/vite` · React 19, two `client:only` islands · GitHub Pages.
+
+The site was previously the repo root; it now lives in `apps/portfolio/`. Paths in
+`docs/agents/` are relative to that directory unless stated otherwise.
+
+## The standard, by area
+
+| Topic | File | Load it when |
+| ----- | ---- | ------------ |
+| Components, tokens, icons, islands | docs/agents/frontend.md | Any edit inside `apps/portfolio/src/` |
+| Blog frontmatter, slugs, voice | docs/agents/content.md | Adding or editing a post |
+| Which skill to read before which edit | docs/agents/skills.md | Before the first edit in an area |
+| Visual identity, palette, type, spacing, do's and don'ts | DESIGN.md | Any change to how the site looks, or any new visual artifact |
+| The words this project uses, and the ones it refuses | GLOSSARY.md | Naming anything, in code, copy, or docs |
+
+## Hard rules
+
+- **Never guess a specification.** Underspecified scope, naming, or design direction → stop and
+  ask. `docs/agents/frontend.md`
+- **Prove it with `bun run build`.** There is no test runner and no linter; the build is the only
+  mechanical proof. A claim that something works names the command output that shows it.
+- **Never push or merge to `main` to test something.** That publishes to production. Work on a
+  branch, prove it builds, then merge deliberately.
+- **One rule, one home.** A rule is stated once; every other mention points at the owner.
+  Duplicated rules drift, and a drifted rule is violated.
+- **Read the matching skill first.** `docs/agents/skills.md` maps edits to skills; the `astro`,
+  `seo`, `humanizer`, and `design-system` entries apply to most changes here.
+- **Record every trap you hit.** Symptom → cause → fix, in the file that owns that area, before
+  moving on. `docs/agents/frontend.md`
 
 ## Commands
 
-Run from the repo root:
+Run from the repo root.
+
+| Check | Command | Green when |
+| ----- | ------- | ---------- |
+| Install | `bun install` | exits 0, lockfile unchanged |
+| Build | `bun run build` | exits 0, `apps/portfolio/dist/index.html` exists |
+
+Dev servers are not checks — they never exit, so they do not belong in the table above:
+`bun run dev` serves http://localhost:4321, `bun run dev --filter=portfolio` serves the site
+alone.
+
+`astro check` is unavailable — `@astrojs/check` needs the TypeScript 6 programmatic API. Do not
+add it as a gate. The deploy workflow runs `bun install --frozen-lockfile` then `bun run build`
+on Node 24; a local build on Bun alone can pass where CI fails, so keep `bun.lock` committed.
+
+## Out of bounds
+
+- `apps/portfolio/dist/`, `.astro/`, `.turbo/` — build output, regenerate with `bun run build`.
+- `bun.lock` — change only by running `bun install`/`bun add`, never by hand.
+- `.github/workflows/deploy.yml` — the production deploy path. Propose changes, do not edit
+  silently.
+- `.agents/` — a local, uncommitted skill store. Never commit it and never edit it to change
+  skills; edit `skills-lock.json` and reinstall.
+- Secrets — none live in this repo. Do not introduce a `.env` committed to git.
+
+## Machine-local state
+
+`.agents/skills` is a plain directory, gitignored, restored from `skills-lock.json`. It holds the
+third-party skills plus the standard's own skills; nothing in it is committed. Restore the pinned
+set on a fresh clone:
 
 ```bash
-bun install                                                   # install all workspaces
-bun run dev                                                   # turbo dev (localhost:4321)
-bun run build                                                 # turbo build → apps/portfolio/dist
-bun run dev --filter=portfolio                     # dev one app
-bun run --cwd apps/portfolio astro ...             # Astro CLI passthrough
+npx skills@latest experimental_install     # restores every pinned skill
 ```
 
-No test runner configured. No linter configured. `astro check` is unavailable: `@astrojs/check` needs the TypeScript 6 programmatic API.
+`skills-lock.json` is committed. Never vendor a third-party skill into this repo.
 
-## Architecture
+## Deliberate audit exceptions
 
-```
-src/
-  components/
-    sections/    # All portfolio sections (Astro components, NOT React)
-      AboutSection.astro
-      ContactSection.astro
-      ExperienceSection.astro
-      HeroSection.astro
-      ProjectsSection.astro
-      SkillsSection.astro
-    react/
-      shaders/WoeHeatmap.tsx  # ONLY React island — client:only="react"
-    seo/
-      Head.astro, JsonLd.astro, PersonSchema.astro
-  layouts/
-    BaseLayout.astro  # Global layout: section-dot nav, scroll progress, global.css import
-  pages/
-    index.astro       # Homepage (assembles all sections)
-    blog/index.astro  # Blog list
-    blog/[...id].astro # Individual post (MDX rendering)
-    rss.xml.ts        # RSS feed
-  styles/
-    global.css   # Tailwind v4 @theme tokens + @layer base + font imports. MUST be imported in layouts.
-  content/
-    blog/        # MDX/MD blog posts
-  hooks/         # React hooks (useMediaQuery, useContainerSize)
-  lib/
-    utils.ts     # cn() helper (clsx + tailwind-merge)
-```
-
-## Critical Patterns
-
-- **Tailwind v4**: Uses `@theme` block in `global.css` for design tokens (not `tailwind.config.js`). Color tokens: `--color-accent: #dd0303`, `--color-accent-yellow: #fbff1a`, `--color-accent-blue: #1472ff`, `--color-background: #141414`
-- **Path alias**: `@/*` maps to `./src/*` (configured in tsconfig.json)
-- **Navigation**: Section-dot nav on right side (all viewports). IntersectionObserver tracks active section. No page-based nav.
-- **Smooth scroll**: Set via `scroll-behavior: smooth` in `@layer base` in global.css
-- **Blog frontmatter**: Must include `title`, `description`, `pubDate`. Optional: `updatedDate`, `author` (defaults to "I Putu Ekajaya Awidya Putra"), `tags`, `draft`, `coverImage`
-- **shadcn/ui**: Configured via `components.json` (new-york style, CSS variables). Components go to `src/components/ui/`
-
-## Conventions
-
-- **Commit messages**: Follow Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `style:`, `refactor:`, `ci:`, `build:`, `perf:`)
-- **Sections**: Portfolio section IDs must match nav dots (`hero`, `about`, `experience`, `projects`, `skills`, `contact`)
-- **Dark theme only**: Design is dark-first. Accent color `#dd0303` (red) from WoeHeatmap shader
-- **Font usage**: `--font-display` (Goldman) for headings, `--font-sans` (Sansation) for body, `--font-mono` (Share Tech Mono) for code/labels
-
-## AI Optimization
-
-- `public/robots.txt` allows GPTBot, ClaudeBot, PerplexityBot, Google-Extended
-- `public/llms.txt` has machine-readable portfolio summary
-- `PersonSchema.astro` provides JSON-LD structured data for AI crawlers
-
-## Known Gotchas
-
-- `global.css` MUST be imported in every layout — forgetting this causes Tailwind to produce no output
-- The `WoeHeatmap` React component uses `client:only="react"` (no SSR) — it renders client-side only
-- Content Collections v2 uses `src/content.config.ts` (NOT `src/content/config.ts` which is the v1 pattern)
-- Blog post filenames become URL slugs — use kebab-case (e.g., `hello-world.mdx`)
-
-## Skill Auto-Loading
-
-Before starting related work, you MUST read the corresponding skill instructions:
-
-| Skill | Trigger |
-|---|---|
-| `astro` | Any `.astro` file edit, Astro config, content collections, or SSG build |
-| `shadcn` | Any `src/components/ui/` work, `components.json` changes, or shadcn component usage |
-| `frontend-design` | New UI/page design, aesthetic direction, typography choices |
-| `design-taste-frontend` | Component architecture, CSS, visual polish review |
-| `ui-ux-pro-max` | UI/UX planning, component design, style selection |
-| `web-design-guidelines` | Design review, accessibility audit, UX critique |
-| `web-perf` | Performance audit, Core Web Vitals, load time optimization |
-| `seo` | Meta tags, structured data, sitemaps, search visibility |
-| `ai-seo` | AI search visibility, LLM citations, AEO/GEO optimization |
-| `seo-aeo-best-practices` | JSON-LD, Open Graph, robots.txt, hreflang |
-| `no-use-effect` | Writing or reviewing any React component with `useEffect` |
-| `humanizer` | Editing or reviewing blog post content, marketing copy |
-| `pdf` | Working with PDF files (generate, read, merge, split) |
-| `agent-browser` | Browser automation, screenshots, form testing |
-| `find-keywords` | Keyword research for blog posts or SEO |
-| `github-actions` | CI/CD workflows, `.github/workflows/` changes, deployment automation |
-| `design-system` | Any UI work on this site: sections, components, OG images, visual polish |
-
-Read via `read("skill://<name>")` before the first related edit.
+`STRUCT-03` reports a missing `scripts/`. There is no reusable script in this repo — every
+mechanical check is a `turbo` task or an Astro CLI call — so a `scripts/` directory would hold
+nothing but a placeholder. The finding is accepted, not fixed.
