@@ -16,7 +16,7 @@ src/
       shaders/WoeHeatmap.tsx    # shader, rendered inside HeroSection.tsx
     seo/         # Head.astro, JsonLd.astro, PersonSchema.astro
     ui/          # shadcn/ui components
-  layouts/BaseLayout.astro   # dot nav, scroll progress, imports global.css
+  layouts/BaseLayout.astro   # scroll progress, imports global.css
   pages/
     index.astro              # homepage, assembles every section
     blog/index.astro         # redirect stub to /, noindex — see rule below
@@ -36,8 +36,6 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
 - **Two React islands, everything else is `.astro`.** `HeroSection.tsx` (mounted by
   `index.astro`) and `TracingBeam.tsx` (mounted by `ExperienceSection.astro`) use
   `client:only="react"`. A third island costs hydration and is a decision, not a default.
-- **Section IDs must match the nav dots.** `hero`, `about`, `experience`, `projects`, `skills`,
-  `contact` — a section with a different `id` is unreachable from the right-hand dot nav.
 - **Design tokens live in `global.css` `@theme`, never in `tailwind.config.js`** (Tailwind v4).
   A raw hex in a component duplicates a token and drifts from it. The palette values, their
   roles, and the contrast budget are owned by `DESIGN.md` — read it there, not here.

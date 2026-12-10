@@ -193,7 +193,7 @@ Depth is expressed by **contrast and hairlines**, not by lifting surfaces:
 
 - A card is a `border` outline on the background, not a raised surface with a shadow.
 - Hover raises a card by turning its border accent, never by moving or scaling it.
-- Overlay chrome (the dot nav, the skip link) sits above content with `z-index`, and earns it
+- Overlay chrome (the skip link) sits above content with `z-index`, and earns it
   by being fixed, not by silhouette.
 
 There is exactly one shadow in the system: the tracing beam's origin dot carries a red glow
@@ -208,8 +208,7 @@ mid-size surfaces, `16px` on cards, full pills only for tags. The hero's inline 
 GitHub links are the one drift: they carry a 6px fallback radius. Treat that as debt, not a
 fourth token. Nothing is squared off and nothing is a large soft blob.
 
-The site's geometry is otherwise hard-edged: hairlines, tight circles in the dot nav, a
-rectangular heat field. Keep those hard edges — the contrast against rounded cards is
+The site's geometry is otherwise hard-edged: hairlines, a rectangular heat field. Keep those hard edges — the contrast against rounded cards is
 deliberate.
 
 The **monogram** is a hard-edged `W`: no stroke, no outline, flat fill, one sharp diagonal cut
@@ -239,9 +238,9 @@ inside a badge.
 
 The hero and Contact CTAs are the two padding-built tap-target clusters; inline prose links are
 exempt. Hero CTAs reach ~46px from padding and line height, Contact's four buttons enforce
-`min-h-[44px]`, and the dot-nav anchors clear 44px via `p-5`. Hover states that swap a color use
+`min-h-[44px]`. Hover states that swap a color use
 Tailwind's default `transition-colors` (150ms);
-only the dot nav's label slide and dot fade run at `300ms`. Do not lengthen the fast ones — a
+Do not lengthen the fast ones — a
 300ms border swap feels laggy on a card. Press states compress to `scale(0.96)` and never change
 color.
 

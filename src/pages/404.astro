@@ -5,8 +5,7 @@ import Head from '@/components/seo/Head.astro';
 
 <!--
   404 is deliberately lean: it imports global.css + Head only.
-  BaseLayout would drag in the section-dot nav (anchors that don't exist here), the
-  scroll-progress bar, and the Person JSON-LD — all dead weight on an error page.
+  BaseLayout would drag in the scroll-progress bar and the Person JSON-LD — all dead weight on an error page.
 -->
 <html lang="en" dir="ltr">
   <head>

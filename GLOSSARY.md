@@ -25,18 +25,13 @@ site.
 _Avoid_: profile page, user page, account
 
 **Section**:
-One horizontal band of the homepage, identified by an `id` that the dot nav links to. There are
+One horizontal band of the homepage, identified by an `id`. There are
 exactly six: `hero`, `about`, `experience`, `projects`, `skills`, `contact`.
 _Avoid_: block, panel, page, module
 
-**Dot nav**:
-The fixed right-hand column of dots that tracks scroll position and links to each section.
-Rendered only when the layout is asked for `chrome`.
-_Avoid_: side nav, scrollspy, progress bar, anchor menu
-
 **Chrome**:
-The home-only page furniture: dot nav, scroll progress bar, and the inline scroll-tracking
-script. Blog posts pass `chrome={false}` because none of their targets exist.
+The home-only page furniture: the scroll progress bar and its inline script. Blog posts pass
+`chrome={false}` because the bar would track nothing.
 _Avoid_: layout, shell, UI, navigation
 
 **Eyebrow**:
