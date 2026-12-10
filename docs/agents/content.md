@@ -1,6 +1,6 @@
 # Blog content — frontmatter, slugs, voice
 
-Posts are MDX/MD files in `apps/portfolio/src/content/blog/`, loaded by Content Collections v2
+Posts are MDX/MD files in `src/content/blog/`, loaded by Content Collections v2
 (`src/content.config.ts`, `glob` loader).
 
 ## Frontmatter contract
@@ -16,10 +16,10 @@ Required, or the build fails:
 Optional, with defaults: `updatedDate`, `author` (default `I Putu Ekajaya Awidya Putra`),
 `tags` (`[]`), `draft` (`false`), `coverImage`.
 
-`draft: true` does **not** unpublish a post. Only `src/pages/rss.xml.ts` filters drafts; the post
-route `blog/[...id].astro` builds every entry in the collection, so a draft still gets a live
-URL. To keep a draft off the site, delete it or add the filter yourself — and if you add it,
-it belongs in `getStaticPaths`, not in the RSS feed alone.
+`draft: true` keeps a post out of production. `src/lib/posts.ts` owns the filter; every consumer
+imports `getPosts()` from there. `rss.xml.ts` and `sitemap.xml.ts` always exclude drafts, and
+`blog/[...id].astro` excludes them unless `import.meta.env.DEV` is true, so drafts stay reviewable
+in dev but produce no page, sitemap entry, or OG card in a build.
 
 ## Rules
 

@@ -13,17 +13,16 @@ static render, so a bad build is a broken public site, not a failed deploy step.
 
 ## Stack
 
-Turborepo 2 + Bun workspaces (`apps/*`, `packages/*`) · Bun 1.4 · Astro 6 (static output) ·
+Bun 1.4 · Astro 6 (static output) ·
 Tailwind CSS v4 via `@tailwindcss/vite` · React 19, two `client:only` islands · GitHub Pages.
 
-The site was previously the repo root; it now lives in `apps/portfolio/`. Paths in
-`docs/agents/` are relative to that directory unless stated otherwise.
+The site lives at the repo root. Paths in `docs/agents/` are relative to the root.
 
 ## The standard, by area
 
 | Topic | File | Load it when |
 | ----- | ---- | ------------ |
-| Components, tokens, icons, islands | docs/agents/frontend.md | Any edit inside `apps/portfolio/src/` |
+| Components, tokens, icons, islands | docs/agents/frontend.md | Any edit inside `src/` |
 | Blog frontmatter, slugs, voice | docs/agents/content.md | Adding or editing a post |
 | Which skill to read before which edit | docs/agents/skills.md | Before the first edit in an area |
 | Visual identity, palette, type, spacing, do's and don'ts | DESIGN.md | Any change to how the site looks, or any new visual artifact |
@@ -51,11 +50,10 @@ Run from the repo root.
 | Check | Command | Green when |
 | ----- | ------- | ---------- |
 | Install | `bun install` | exits 0, lockfile unchanged |
-| Build | `bun run build` | exits 0, `apps/portfolio/dist/index.html` exists |
+| Build | `bun run build` | exits 0, `dist/index.html` exists |
 
 Dev servers are not checks — they never exit, so they do not belong in the table above:
-`bun run dev` serves http://localhost:4321, `bun run dev --filter=portfolio` serves the site
-alone.
+`bun run dev` serves http://localhost:4321.
 
 `astro check` is unavailable — `@astrojs/check` needs the TypeScript 6 programmatic API. Do not
 add it as a gate. The deploy workflow runs `bun install --frozen-lockfile` then `bun run build`
@@ -63,7 +61,7 @@ on Node 24; a local build on Bun alone can pass where CI fails, so keep `bun.loc
 
 ## Out of bounds
 
-- `apps/portfolio/dist/`, `.astro/`, `.turbo/` — build output, regenerate with `bun run build`.
+- `dist/`, `.astro/` — build output, regenerate with `bun run build`.
 - `bun.lock` — change only by running `bun install`/`bun add`, never by hand.
 - `.github/workflows/deploy.yml` — the production deploy path. Propose changes, do not edit
   silently.
@@ -86,5 +84,5 @@ npx skills@latest experimental_install     # restores every pinned skill
 ## Deliberate audit exceptions
 
 `STRUCT-03` reports a missing `scripts/`. There is no reusable script in this repo — every
-mechanical check is a `turbo` task or an Astro CLI call — so a `scripts/` directory would hold
+mechanical check is an Astro CLI call — so a `scripts/` directory would hold
 nothing but a placeholder. The finding is accepted, not fixed.

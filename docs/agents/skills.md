@@ -23,6 +23,5 @@ project directory, so it never touches the global store.
 | `humanizer` | Editing or reviewing blog prose and marketing copy |
 | `no-use-effect` | Writing or reviewing any React component with `useEffect` |
 | `github-actions` | `.github/workflows/` changes, CI, deployment automation |
-| `turborepo` | `turbo.json`, task graph, caching, workspace wiring |
 | `agent-browser` | Browser automation, screenshots, form testing |
 | `pdf` | Reading or generating PDFs |

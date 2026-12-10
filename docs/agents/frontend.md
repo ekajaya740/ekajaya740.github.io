@@ -1,6 +1,6 @@
 # Frontend — Astro, Tailwind v4, islands
 
-Everything below applies inside `apps/portfolio/`. Paths are relative to that app directory.
+Everything below applies at the repo root. Paths are relative to it.
 
 ## Where things live
 
@@ -59,6 +59,10 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
   is `noindex`, and is excluded from the sitemap. It cannot be replaced with Astro's
   `redirects` config: `astro-takumi`'s `build:done` hook throws on any emitted page lacking
   `og:title`/`og:url`/`og:type`/`og:image`, and a generated meta-refresh stub has none.
+- **Fenced code uses design tokens, not Shiki.** `markdown.syntaxHighlight: false` in
+  `astro.config.mjs` is deliberate. Shiki's default `github-dark` emits inline
+  `background-color:#24292e` on `<pre>`, overriding the token-based prose styles in
+  `blog/[...id].astro`; disabling it makes fenced code match inline code.
 
 ## Related skills
 

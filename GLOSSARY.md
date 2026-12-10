@@ -16,7 +16,7 @@ structured data, short in bylines and labels.
 _Avoid_: the author, the owner, the user
 
 **Portfolio monorepo**:
-The repository. A Turborepo with the site in `apps/portfolio/`; it was previously the repo root.
+The repository, with the Astro site at its root.
 _Avoid_: the repo, the project, the codebase
 
 **Profile**:
@@ -64,8 +64,8 @@ the tracing beam. A third island is a decision, not a convenience.
 _Avoid_: component, widget, client component
 
 **Post**:
-A blog entry, one MDX/MD file in `src/content/blog/`, whose filename is its URL slug. Drafts are
-not published by any mechanism the build enforces.
+A blog entry, one MDX/MD file in `src/content/blog/`, whose filename is its URL slug. Draft
+handling lives in `docs/agents/content.md`.
 _Avoid_: article, blog, entry, page
 
 **Pin**:

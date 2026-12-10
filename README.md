@@ -1,41 +1,31 @@
-# Work of Ekajaya — Turborepo
+# Work of Ekajaya
 
-Monorepo for [workofekajaya.com](https://workofekajaya.com) and future projects.
+Astro 6 portfolio site for Work of Ekajaya.
 
-## Layout
+## Run
 
-```
-apps/
-  portfolio/               Astro 6 portfolio site (deployed to GitHub Pages)
-packages/                 shared packages (empty for now)
-turbo.json                Turborepo task graph
-```
-
-## Setup
+From the repo root:
 
 ```bash
-git clone --recurse-submodules git@github.com:ekajaya740/ekajaya740.github.io.git
-cd portfolio-monorepo
 bun install
-bun run dev
+bun run dev    # http://localhost:4321
+bun run build  # → dist
 ```
 
-`--recurse-submodules` is required: `.agents/skills` is a submodule.
 
-## Commands
+## Structure
 
-| Command | Action |
-| :-- | :-- |
-| `bun run dev` | Turbo dev for every workspace (site at `localhost:4321`) |
-| `bun run build` | Turbo build; site output in `apps/portfolio/dist` |
-| `bun run preview` | Preview the production build |
-| `bun run clean` | Clean task outputs and `node_modules` |
-| `bun run dev --filter=<package>` | Target a single workspace |
+```
+src/
+  components/sections/   portfolio sections (Astro, not React)
+  components/react/      React islands (WoeHeatmap, TracingBeam)
+  components/seo/        Head, JsonLd, PersonSchema
+  layouts/BaseLayout.astro
+  pages/                 index, blog, rss.xml.ts, 404
+  content/blog/          MDX posts
+  styles/global.css      Tailwind v4 @theme tokens
+  lib/og/renderer.tsx    Open Graph image renderer
+public/                  static assets, robots.txt, llms.txt
+```
 
-## Deploy
-
-`.github/workflows/deploy.yml` builds with Turbo and publishes
-`apps/portfolio/dist` to GitHub Pages on every push to `main`.
-
-Site docs: [`apps/portfolio/README.md`](apps/portfolio/README.md),
-agent conventions: [`AGENTS.md`](AGENTS.md).
+Design tokens and conventions: [`../../AGENTS.md`](../../AGENTS.md).
