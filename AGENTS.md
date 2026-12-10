@@ -24,7 +24,6 @@ The site lives at the repo root. Paths in `docs/agents/` are relative to the roo
 | ----- | ---- | ------------ |
 | Components, tokens, icons, islands | docs/agents/frontend.md | Any edit inside `src/` |
 | Blog frontmatter, slugs, voice | docs/agents/content.md | Adding or editing a post |
-| Which skill to read before which edit | docs/agents/skills.md | Before the first edit in an area |
 | Visual identity, palette, type, spacing, do's and don'ts | DESIGN.md | Any change to how the site looks, or any new visual artifact |
 | The words this project uses, and the ones it refuses | GLOSSARY.md | Naming anything, in code, copy, or docs |
 
@@ -38,8 +37,6 @@ The site lives at the repo root. Paths in `docs/agents/` are relative to the roo
   branch, prove it builds, then merge deliberately.
 - **One rule, one home.** A rule is stated once; every other mention points at the owner.
   Duplicated rules drift, and a drifted rule is violated.
-- **Read the matching skill first.** `docs/agents/skills.md` maps edits to skills; the `astro`,
-  `seo`, `humanizer`, and `design-system` entries apply to most changes here.
 - **Record every trap you hit.** Symptom → cause → fix, in the file that owns that area, before
   moving on. `docs/agents/frontend.md`
 
@@ -65,21 +62,7 @@ on Node 24; a local build on Bun alone can pass where CI fails, so keep `bun.loc
 - `bun.lock` — change only by running `bun install`/`bun add`, never by hand.
 - `.github/workflows/deploy.yml` — the production deploy path. Propose changes, do not edit
   silently.
-- `.agents/` — a local, uncommitted skill store. Never commit it and never edit it to change
-  skills; edit `skills-lock.json` and reinstall.
 - Secrets — none live in this repo. Do not introduce a `.env` committed to git.
-
-## Machine-local state
-
-`.agents/skills` is a plain directory, gitignored, restored from `skills-lock.json`. It holds the
-third-party skills plus the standard's own skills; nothing in it is committed. Restore the pinned
-set on a fresh clone:
-
-```bash
-npx skills@latest experimental_install     # restores every pinned skill
-```
-
-`skills-lock.json` is committed. Never vendor a third-party skill into this repo.
 
 ## Deliberate audit exceptions
 

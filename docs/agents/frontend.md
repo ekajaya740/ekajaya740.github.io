@@ -63,8 +63,3 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
   `astro.config.mjs` is deliberate. Shiki's default `github-dark` emits inline
   `background-color:#24292e` on `<pre>`, overriding the token-based prose styles in
   `blog/[...id].astro`; disabling it makes fenced code match inline code.
-
-## Related skills
-
-`astro`, `shadcn`, `frontend-design`, `design-taste-frontend`, `ui-ux-pro-max`,
-`web-design-guidelines`, `web-perf`, `no-use-effect`, `design-system`.

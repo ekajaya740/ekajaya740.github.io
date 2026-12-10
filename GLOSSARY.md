@@ -68,18 +68,13 @@ A blog entry, one MDX/MD file in `src/content/blog/`, whose filename is its URL 
 handling lives in `docs/agents/content.md`.
 _Avoid_: article, blog, entry, page
 
-**Pin**:
-The `computedHash` a skill's entry carries in `skills-lock.json`. A skill is installed at the
-pinned content or it is drift.
-_Avoid_: version, lock, checksum, snapshot
-
 **Standard**:
 The repo's own rule set — `AGENTS.md` plus `docs/agents/*` — describing how this codebase is
 built. "The standard" never means a general industry convention.
 _Avoid_: conventions, guidelines, style guide, best practices
 
 **Area doc**:
-One file in `docs/agents/` owning a single area: `frontend.md`, `content.md`, `skills.md`. A rule
+One file in `docs/agents/` owning a single area: `frontend.md`, `content.md`. A rule
 lives in exactly one of them, and other mentions point at it.
 _Avoid_: documentation, guide, README, wiki
 

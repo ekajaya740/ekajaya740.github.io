@@ -27,10 +27,4 @@ in dev but produce no page, sitemap entry, or OG card in a build.
   Renaming a published file breaks the URL; there are no redirects.
 - **The schema is the contract.** Adding a frontmatter key means editing
   `src/content.config.ts` first, then the post. A key only in the post is silently dropped.
-- **Copy is edited with the `humanizer` skill.** Blog prose is user-facing writing, not filler
-  around code.
 - **Do not edit a published post's `pubDate`** to make it look newer; use `updatedDate`.
-
-## Related skills
-
-`humanizer`, `seo`, `ai-seo`, `seo-aeo-best-practices`, `find-keywords`.
