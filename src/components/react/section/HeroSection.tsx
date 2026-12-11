@@ -8,12 +8,38 @@ interface ShaderPreset {
   offsetY: number;
 }
 
+/**
+ * Aspect-ratio anchors for the heat mark: (aspect, scale, offsetX).
+ * Values between anchors are interpolated so resizing never jumps the mark.
+ */
+const PRESET_ANCHORS = [
+  { aspect: 0.5, scale: 0.9, offsetX: 0 },
+  { aspect: 0.75, scale: 0.9, offsetX: 0 },
+  { aspect: 1.0, scale: 0.7, offsetX: 0.02 },
+  { aspect: 1.6, scale: 0.7, offsetX: 0.05 },
+  { aspect: 2.2, scale: 0.8, offsetX: 0.08 },
+  { aspect: 3.0, scale: 0.9, offsetX: 0.08 },
+] as const;
+
 function getPreset(aspect: number): ShaderPreset {
-  if (aspect < 0.75) return { scale: 0.9, offsetX: 0, offsetY: 0 };
-  if (aspect < 1.0) return { scale: 0.7, offsetX: 0.02, offsetY: 0 };
-  if (aspect < 1.6) return { scale: 0.7, offsetX: 0.05, offsetY: 0 };
-  if (aspect < 2.2) return { scale: 0.8, offsetX: 0.08, offsetY: 0 };
-  return { scale: 0.9, offsetX: 0.08, offsetY: 0 };
+  const first = PRESET_ANCHORS[0];
+  const last = PRESET_ANCHORS[PRESET_ANCHORS.length - 1];
+  if (aspect <= first.aspect) return { scale: first.scale, offsetX: first.offsetX, offsetY: 0 };
+  if (aspect >= last.aspect) return { scale: last.scale, offsetX: last.offsetX, offsetY: 0 };
+
+  for (let i = 1; i < PRESET_ANCHORS.length; i++) {
+    const a = PRESET_ANCHORS[i - 1];
+    const b = PRESET_ANCHORS[i];
+    if (aspect <= b.aspect) {
+      const t = (aspect - a.aspect) / (b.aspect - a.aspect);
+      return {
+        scale: a.scale + (b.scale - a.scale) * t,
+        offsetX: a.offsetX + (b.offsetX - a.offsetX) * t,
+        offsetY: 0,
+      };
+    }
+  }
+  return { scale: last.scale, offsetX: last.offsetX, offsetY: 0 };
 }
 
 export default function HeroSection() {
