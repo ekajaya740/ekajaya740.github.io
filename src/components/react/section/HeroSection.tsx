@@ -13,12 +13,12 @@ interface ShaderPreset {
  * Values between anchors are interpolated so resizing never jumps the mark.
  */
 const PRESET_ANCHORS = [
-  { aspect: 0.5, scale: 0.9, offsetX: 0 },
-  { aspect: 0.75, scale: 0.7, offsetX: 0 },
-  { aspect: 1.0, scale: 0.7, offsetX: 0.02 },
-  { aspect: 1.6, scale: 0.7, offsetX: 0.05 },
-  { aspect: 2.2, scale: 0.8, offsetX: 0.08 },
-  { aspect: 3.0, scale: 0.9, offsetX: 0.08 },
+  { aspect: 0.5, scale: 1.0, offsetX: 0 },
+  { aspect: 0.75, scale: 0.5, offsetX: 0 },
+  { aspect: 1.0, scale: 0.8, offsetX: 0.02 },
+  { aspect: 1.6, scale: 0.8, offsetX: 0.05 },
+  { aspect: 2.2, scale: 0.9, offsetX: 0.08 },
+  { aspect: 3.0, scale: 1.0, offsetX: 0.08 },
 ] as const;
 
 function getPreset(aspect: number): ShaderPreset {
@@ -45,15 +45,15 @@ function getPreset(aspect: number): ShaderPreset {
 export default function HeroSection() {
   const { ref: containerRef, aspect } = useContainerSize();
 
-  const isMobilePortrait = useMediaQuery('(max-width: 768px) and (orientation: portrait)');
-  const isTabletPortrait = useMediaQuery('(min-width: 768px) and (max-width: 1024px) and (orientation: portrait)');
+  const isMobilePortrait = useMediaQuery('(max-width: 640px) and (orientation: portrait)');
+  const isTabletPortrait = useMediaQuery('(min-width: 641px) and (max-width: 1024px) and (orientation: portrait)');
   const isShortScreen = useMediaQuery('(max-height: 600px)');
 
   const preset = getPreset(aspect);
 
   const scale = isShortScreen ? Math.max(0.6, preset.scale - 0.15) : preset.scale;
   const offsetX = preset.offsetX;
-  const offsetY = isMobilePortrait ? -0.3 : isTabletPortrait ? -0.2 : isShortScreen ? -0.4 : preset.offsetY;
+  const offsetY = isMobilePortrait ? -0.5 : isTabletPortrait ? -0.2 : isShortScreen ? -0.4 : preset.offsetY;
 
   const shaderProps: WoeHeatmapProps = { scale, offsetX, offsetY };
 
