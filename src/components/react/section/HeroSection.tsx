@@ -9,11 +9,11 @@ interface ShaderPreset {
 }
 
 function getPreset(aspect: number): ShaderPreset {
-  if (aspect < 0.75) return { scale: 1.0, offsetX: 0, offsetY: 0 };
-  if (aspect < 1.0) return { scale: 0.75, offsetX: 0.05, offsetY: 0 };
-  if (aspect < 1.6) return { scale: 0.8, offsetX: 0.15, offsetY: 0 };
-  if (aspect < 2.2) return { scale: 0.95, offsetX: 0.3, offsetY: 0 };
-  return { scale: 1.1, offsetX: 0.25, offsetY: 0 };
+  if (aspect < 0.75) return { scale: 0.9, offsetX: 0, offsetY: 0 };
+  if (aspect < 1.0) return { scale: 0.7, offsetX: 0.02, offsetY: 0 };
+  if (aspect < 1.6) return { scale: 0.7, offsetX: 0.05, offsetY: 0 };
+  if (aspect < 2.2) return { scale: 0.8, offsetX: 0.08, offsetY: 0 };
+  return { scale: 0.9, offsetX: 0.08, offsetY: 0 };
 }
 
 export default function HeroSection() {
