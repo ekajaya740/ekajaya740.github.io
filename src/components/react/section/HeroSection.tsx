@@ -14,7 +14,7 @@ interface ShaderPreset {
  */
 const PRESET_ANCHORS = [
   { aspect: 0.5, scale: 0.9, offsetX: 0 },
-  { aspect: 0.75, scale: 0.9, offsetX: 0 },
+  { aspect: 0.75, scale: 0.7, offsetX: 0 },
   { aspect: 1.0, scale: 0.7, offsetX: 0.02 },
   { aspect: 1.6, scale: 0.7, offsetX: 0.05 },
   { aspect: 2.2, scale: 0.8, offsetX: 0.08 },
