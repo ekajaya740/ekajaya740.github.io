@@ -18,7 +18,7 @@ bun run build  # → dist
 ```
 src/
   components/sections/   portfolio sections (Astro, not React)
-  components/react/      React islands (WoeHeatmap, TracingBeam)
+  components/react/      React islands (HeroSection, TracingBeam) + WoeHeatmap shader
   components/seo/        Head, JsonLd, PersonSchema
   layouts/BaseLayout.astro
   pages/                 index, blog, rss.xml.ts, 404
@@ -28,4 +28,4 @@ src/
 public/                  static assets, robots.txt, llms.txt
 ```
 
-Design tokens and conventions: [`../../AGENTS.md`](../../AGENTS.md).
+Design tokens and conventions: [`AGENTS.md`](AGENTS.md).

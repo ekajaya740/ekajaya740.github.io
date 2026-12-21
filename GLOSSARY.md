@@ -15,9 +15,9 @@ I Putu Ekajaya Awidya Putra. The person the site is about. Rendered in full in t
 structured data, short in bylines and labels.
 _Avoid_: the author, the owner, the user
 
-**Portfolio monorepo**:
+**Portfolio repo**:
 The repository, with the Astro site at its root.
-_Avoid_: the repo, the project, the codebase
+_Avoid_: the monorepo, the project, the codebase
 
 **Profile**:
 A person's public page on Profill.link — a separate product Ekajaya builds, not a page on this

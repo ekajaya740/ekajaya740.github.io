@@ -70,3 +70,18 @@ on Node 24; a local build on Bun alone can pass where CI fails, so keep `bun.loc
 `STRUCT-03` reports a missing `scripts/`. There is no reusable script in this repo — every
 mechanical check is an Astro CLI call — so a `scripts/` directory would hold
 nothing but a placeholder. The finding is accepted, not fixed.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five canonical roles map 1:1 to labels. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context layout: `GLOSSARY.md` and `docs/adr/`. See `docs/agents/domain.md`.
+
