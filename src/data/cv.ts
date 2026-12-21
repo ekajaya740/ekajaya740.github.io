@@ -58,7 +58,7 @@ export interface Cv {
   development: string[];
 }
 
-// Canonical professional profile. The landing sections, CV page, CV image,
+// Canonical professional profile. The landing sections, CV page,
 // Person schema, page metadata, and /llms.txt all read from this object.
 export const cv = {
   name: 'I Putu Ekajaya Awidya Putra',
@@ -76,13 +76,13 @@ export const cv = {
     { label: 'profill.link/ekajaya740', href: 'https://profill.link/ekajaya740' },
   ],
   summary:
-    'Full-stack engineer focused on backend architecture, authentication, concurrency, analytics, and cloud infrastructure. Builds web apps with Spring Boot, Node.js, and React/Next.js. Open to remote full-stack, backend, or software engineering roles. Runs coding agents with repo rules, issue-to-code planning, isolated worktrees, and review gates.',
+    'Full-stack engineer focused on backend architecture, authentication, concurrency, analytics, and cloud infrastructure. Builds web apps with Spring Boot, Node.js, and React/Next.js, and runs coding agents with repo rules, isolated worktrees, and review gates. Open to remote roles as a full-stack engineer, backend engineer, or software engineer.',
   description:
-    'Full-stack engineer in Bali. Builds web apps with Spring Boot, Node.js, and React/Next.js, mostly on the backend. Runs coding agents with repo rules and review gates.',
+    'Full-stack and backend engineer in Bali. Builds web apps with Spring Boot, Node.js, and React/Next.js. Runs coding agents with repo rules and review gates.',
   heroIntro:
-    'I build production web apps with Spring Boot, Node.js, Next.js, and Astro. I also run coding agents on these projects, with repo rules, isolated worktrees, and review gates.',
+    'I build production web apps with Spring Boot, Node.js, Next.js, and Astro. On these projects I run coding agents with repo rules, isolated worktrees, and review gates.',
   availability:
-    'Open to remote full-stack roles and project work. Based in Bali, Indonesia.',
+    'Open to remote full-stack and backend roles, and project work. Based in Bali, Indonesia.',
   featuredSkills: [
     'Spring Boot',
     'Node.js',
@@ -94,17 +94,16 @@ export const cv = {
   ],
   experience: [
     {
-      role: 'Fullstack Web Developer',
+      role: 'Full-Stack Web Developer',
       org: 'PT SUM Digital Konsultan',
       period: 'Oct 2024 — Present',
       dateTime: '2024-10',
       highlights: [
-        'Worked on-site with an international client as part of their product team',
-        'Built a modular Spring Boot backend across multiple services',
+        'Embedded with an international client’s product team, building a modular Spring Boot backend across multiple services',
         'Added Keycloak (OIDC) authentication across the system',
         'Built a time-based QR code system with HMAC validation to reject replayed codes',
-        'Wrote K6 concurrency tests for high-load scenarios and used them to find race conditions',
-        'Containerized the app with Docker for consistent dev and production environments',
+        'Wrote K6 concurrency tests and used them to find race conditions before release',
+        'Containerized the app with Docker so dev and production run the same stack',
         'Maintained Ruby on Rails client apps, including performance work and new features',
         'Built the frontend for a file translation service with Nuxt 3, Pinia, and Zod/Vee-Validate',
         'Used IndexedDB and Local Storage to speed up client-side data handling',
@@ -116,8 +115,7 @@ export const cv = {
       period: 'Mar — Jun 2023',
       dateTime: '2023-03',
       highlights: [
-        'Migrated legacy front-end code to Next.js, TypeScript, and Tailwind CSS',
-        'Helped set up a Turborepo monorepo',
+        'Migrated legacy front-end code to Next.js, TypeScript, and Tailwind CSS, and helped set up the Turborepo monorepo',
       ],
     },
   ],
@@ -131,12 +129,12 @@ export const cv = {
       stack: ['Astro', 'Hono', 'PostgreSQL', 'TimescaleDB', 'Redis', 'Cloudflare Workers'],
       highlights: [
         'Built a digital identity platform with multi-language profiles, custom themes, and contact sharing',
-        'Split the system into an Astro frontend and a Hono backend',
-        'Deployed to Cloudflare Workers, Railway, Neon (PostgreSQL + TimescaleDB), and Upstash (Redis and queues) with separate environments',
+        'Split the system into two services: an Astro frontend and a Hono backend',
+        'Deployed across four providers: Cloudflare Workers, Railway, Neon, and Upstash, with separate environments',
         'Stored visit, link-click, and geographic analytics as time-series data in TimescaleDB',
         'Maintained a GitHub Actions CI/CD pipeline for builds and deployments',
-        'Runs coding agents on the Profill build with repo rules, review gates, and one worktree plus Postgres per branch',
-        'Worked with non-technical stakeholders to shape product features',
+        'Runs coding agents on the Profill build with repo rules, review gates, and one worktree and Postgres database per branch',
+        'Shaped product features with non-technical stakeholders',
       ],
     },
     {
@@ -147,8 +145,7 @@ export const cv = {
       stack: ['Next.js', 'TypeScript', 'Google Cloud Run'],
       highlights: [
         'Led development of a web-based information system for CV. Khris Production, from UI/UX design to deployment',
-        'Built the frontend with Next.js, TypeScript, and React Hook Form',
-        'Built the backend API and connected it to the frontend over REST',
+        'Built the frontend with Next.js, TypeScript, and React Hook Form, and the backend API over REST',
         'Set up GitHub Actions CI/CD and deployed containerized services to Google Cloud Run',
       ],
     },
@@ -171,23 +168,23 @@ export const cv = {
     },
     {
       category: 'Backend',
-      items: ['Spring Boot', 'Node.js', 'Hono', 'Ruby on Rails', 'REST APIs'],
+      items: ['Spring Boot', 'Node.js', 'Hono', 'Ruby on Rails', 'REST APIs', 'OIDC / OAuth2'],
     },
     {
       category: 'Database',
       items: ['PostgreSQL', 'TimescaleDB', 'MySQL', 'Redis', 'IndexedDB'],
     },
     {
+      category: 'AI & agentic delivery',
+      items: ['Coding agents', 'MCP', 'Repo rules', 'Review gates', 'Isolated worktrees'],
+    },
+    {
       category: 'DevOps & Tools',
-      items: ['Docker', 'Git', 'GitHub Actions', 'CI/CD', 'Linux', 'Keycloak'],
+      items: ['Docker', 'Git', 'GitHub Actions', 'CI/CD', 'Linux', 'Keycloak', 'K6', 'Performance testing'],
     },
     {
       category: 'Cloud & Infra',
       items: ['Cloudflare Workers', 'Vercel', 'Google Cloud', 'Railway', 'Neon'],
-    },
-    {
-      category: 'Agentic delivery',
-      items: ['Coding agents', 'MCP', 'Repo rules', 'Review gates', 'Isolated worktrees'],
     },
   ],
   languages: [

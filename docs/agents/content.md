@@ -27,7 +27,7 @@ The home repo's `AGENTS.md` owns the global rule; this file owns the project sco
 summary, hero intro, availability, experience, projects, skills, education, languages,
 certifications, awards, and professional development.
 
-The landing sections, `/cv/`, the Takumi CV image, `PersonSchema`, page metadata, and the
+The landing sections, `/cv/`, `PersonSchema`, page metadata, and the
 generated `/llms.txt` import that object. Editing `cv.ts` updates every surface; adding a
 parallel array in a component recreates the drift this replaces. Landing-only fields (`nameLines`,
 `locationShort`, `heroIntro`, `availability`, `featuredSkills`, project `description` and `stack`)
