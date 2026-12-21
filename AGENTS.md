@@ -58,6 +58,22 @@ The site lives at the repo root. Paths in `docs/agents/` are relative to the roo
 - **Record every trap you hit.** Symptom → cause → fix, in the file that owns that area, before
   moving on. `docs/agents/frontend.md`
 
+## Worktrees
+
+Create the GitHub issue first. Every issue runs in its own worktree under
+`apps/portfolio-<issue>-<slug>`, on branch `feat/<issue>-<slug>`, created before the first edit.
+The main checkout stays on its current branch and is never edited for issue work.
+
+```bash
+git worktree add -b feat/<issue>-<slug> ../portfolio-<issue>-<slug> <base>
+cd ../portfolio-<issue>-<slug>
+bun install --frozen-lockfile
+bun run build
+```
+
+`<base>` is the branch or commit the issue builds on. Remove the worktree after the branch lands.
+The `apps/portfolio-ui-sdk` checkout for #14 predates this rule; keep it until that branch lands.
+
 ## Commands
 
 Run from the repo root.
