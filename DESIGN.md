@@ -247,12 +247,13 @@ color.
 
 ## Print and the CV
 
-The `/cv/` page is a formal document, not a design-system surface. It uses its own serif
-(Source Serif 4), white paper, black/gray text, and thin rules; it does not use the site's
-display/sans/mono fonts or the red accent. It is not a light mode; no other page gains one.
+The `/cv/` page keeps the landing shell: dark background, site sans and mono fonts, red scroll
+progress, site footer, and site-styled actions. Only the sheet inside is a formal document:
+Source Serif 4, white paper, black/gray text, and thin rules. No site display, sans, or mono
+font or red accent appears inside the sheet. It is not a light mode; no other page gains one.
 
-On screen the sheet is bordered, not shadowed, and the site footer is omitted. In print,
-`src/styles/cv.css` sets A4 with 12mm margins, removes the actions, and keeps text selectable.
+On screen the sheet is bordered, not shadowed. In print, `src/styles/cv.css` sets A4 with 12mm
+margins, removes the shell and actions, and keeps text selectable.
 Entries avoid page breaks. The Takumi `/cv.png` mirrors the same data as a raster download/share
 artifact; it is never the ATS copy. Takumi cannot emit PDF, so the PDF comes from the browser.
 
