@@ -53,7 +53,7 @@ export const cv = {
   name: 'I Putu Ekajaya Awidya Putra',
   title: 'Full-Stack Engineer',
   location: 'Tabanan, Bali, Indonesia',
-  email: 'contact@workofekajaya.com',
+  email: 'ekajaya740@gmail.com',
   website: 'workofekajaya.com',
   links: [
     { label: 'workofekajaya.com', href: 'https://workofekajaya.com' },
