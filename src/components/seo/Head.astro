@@ -23,7 +23,7 @@ const {
   indexable = true,
 } = Astro.props;
 
-const siteName = 'Work of Ekajaya';
+const siteName = cv.siteName;
 const siteUrl = Astro.site ? Astro.site.toString() : 'https://workofekajaya.com';
 const canonicalURL = canonical ? new URL(canonical, siteUrl).toString() : new URL(Astro.url.pathname, siteUrl).toString();
 // Generated at build time by astro-takumi; this path must match the emitted file exactly.

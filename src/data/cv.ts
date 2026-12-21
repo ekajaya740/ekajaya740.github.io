@@ -36,6 +36,7 @@ export interface CvEducation {
 export interface Cv {
   name: string;
   nameLines: [string, string];
+  siteName: string;
   title: string;
   location: string;
   locationShort: string;
@@ -62,6 +63,7 @@ export interface Cv {
 export const cv = {
   name: 'I Putu Ekajaya Awidya Putra',
   nameLines: ['I Putu Ekajaya', 'Awidya Putra'],
+  siteName: 'Work of Ekajaya',
   title: 'Full-Stack Engineer',
   location: 'Tabanan, Bali, Indonesia',
   locationShort: 'Bali, Indonesia',
