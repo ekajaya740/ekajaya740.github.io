@@ -89,3 +89,21 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
   `astro.config.mjs` is deliberate. Shiki's default `github-dark` emits inline
   `background-color:#24292e` on `<pre>`, overriding the token-based prose styles in
   `blog/[...id].astro`; disabling it makes fenced code match inline code.
+
+## Runtime and cleanup
+
+One instance at a time: one `bun run dev` or `bun run preview`, plus one browser tab at a time
+for visual checks. Do not stack a dev server and a preview, or two previews on different ports.
+
+Stop the server and close the tab as soon as the check is done. Before yielding, verify:
+
+```sh
+o2ctl services list
+pgrep -fl 'astro (dev|preview)|bun run preview'
+lsof -nP -iTCP -sTCP:LISTEN | grep -E ':(4321|4322)\b' || true
+```
+
+`o2ctl services list` should show only `exited` entries. No `astro` process and no listener on the
+preview ports should remain. Exited service entries may stay registered; they consume nothing.
+Close browser tabs with `browser.close({ name })`. Do not kill a process another session or the
+user started. Remove temporary screenshots and PDFs when they are no longer needed.

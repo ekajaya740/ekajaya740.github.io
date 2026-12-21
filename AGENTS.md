@@ -41,6 +41,9 @@ The site lives at the repo root. Paths in `docs/agents/` are relative to the roo
   scope and exclusions.
 - **Prove it with `bun run build`.** There is no test runner and no linter; the build is the only
   mechanical proof. A claim that something works names the command output that shows it.
+- **One instance at a time.** At most one dev server or preview, and one browser tab at a time
+  for visual checks. Stop the server, close the tab, and verify no listener remains before
+  yielding. `docs/agents/frontend.md`
 - **Never push or merge to `main` to test something.** That publishes to production. Work on a
   branch, prove it builds, then merge deliberately.
 - **One rule, one home.** A rule is stated once; every other mention points at the owner.
