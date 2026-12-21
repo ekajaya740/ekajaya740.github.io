@@ -10,7 +10,15 @@ and read-only. The credential lives outside the repo at
 `~/.config/mcp-gsc/work-of-ekajaya/`; it never enters git.
 
 Invariant: the server is configured at the repo root, not in a user-level
-config, and the credential directory is mode 600.
+config, and the credential directory is mode 700 with its files at mode 600.
+
+## Prereqs
+
+- `uvx` and `jq` on PATH (`command -v uvx jq`). Install uv with `brew install uv`
+  or `curl -LsSf https://astral.sh/uv/install.sh | sh`; install jq with
+  `brew install jq` or `sudo apt install jq`.
+- A Google Cloud project with `searchconsole.googleapis.com` enabled, plus an
+  OAuth desktop client or a service-account key.
 
 ## Steps
 
@@ -29,10 +37,11 @@ config, and the credential directory is mode 600.
 
 2. **Get a credential** in `~/.config/mcp-gsc/work-of-ekajaya/` (mode 700) and
    save every file with mode 600. Pick one:
-   - **Desktop OAuth.** Save a Google Cloud desktop-client JSON as
-     `client_secrets.json`, then run step 3 and sign in as the account that
-     holds `sc-domain:workofekajaya.com`. If the consent screen is in Testing,
-     add that account under Test users first.
+   - **Desktop OAuth.** In Google Cloud, enable `searchconsole.googleapis.com`,
+     create a desktop OAuth client, and save its JSON as `client_secrets.json`.
+     Run step 3 and sign in as the account that holds
+     `sc-domain:workofekajaya.com`. If the consent screen is in Testing, add
+     that account under Test users first.
    - **Headless service account.** Create a service-account key as
      `service_account.json`; add the service-account email as **Full** in
      Search Console -> Settings -> Users and permissions; replace the entry's
@@ -69,5 +78,7 @@ config, and the credential directory is mode 600.
   `Work of Ekajaya Portfolio`.
 - The old `work-of-ekajaya` OAuth desktop client was deleted upstream. Use the
   `profill-link` desktop client; the consent page says "Profill".
+- The OAuth consent screen in **Testing** admits only listed test users; add the
+  signing-in account or publish the app, or Google returns `Access blocked`.
 - `GSC_CONFIG_DIR` is not tilde-expanded. The `bash -c` entry expands `$HOME`.
 - Leave `GSC_ALLOW_WRITE` and `GSC_ALLOW_DESTRUCTIVE` unset.
