@@ -85,6 +85,11 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
   `src/components/ui/`.
 - **OG images** are rendered at build time by `astro-takumi`. Takumi has no system fonts, so
   every family the renderer uses must be registered in `ogFonts` in `astro.config.mjs`.
+- **Astro 7 loads the TSX OG renderer through `astro.config.mjs`.** `tsconfig.json` sets
+  `"jsx": "react-jsx"`; Astro's default `preserve` makes the config loader treat JSX as invalid
+  JavaScript. Do not remove that override.
+- **Astro 7's Rust compiler is strict.** Keep HTML comments outside `{condition && (...)}`
+  expressions, and use `attr={expression}` for dynamic attributes, not `attr="{expression}"`.
 - **The blog index is a list.** `blog/index.astro` renders `BlogFilter` from `getPosts()` and is
   indexable. It must keep using `BaseLayout`/`Head` so `astro-takumi` has the
   `og:title`/`og:url`/`og:type`/`og:image` fields it requires.

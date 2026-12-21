@@ -42,18 +42,18 @@ Drafts never appear in the build, sitemap, RSS feed, or OG cards.
 
 | Area | Choice |
 | --- | --- |
-| Framework | Astro 6, static output |
+| Framework | Astro 7, static output |
 | Islands | React 19, `@ui-sdk/react` 0.1.0-beta, Lucide |
 | Styling | Tailwind CSS v4 via Vite; design tokens in `src/styles/global.css` |
 | Content | MDX and Markdown through Astro Content Collections |
 | Images | Takumi through `astro-takumi` and `@takumi-rs/core` |
 | Hero shader | `@paper-design/shaders-react` |
-| Runtime | Bun for scripts; Node 22.12 or newer for Astro |
+| Runtime | Bun for scripts; Node 22.23.4 or newer for Astro |
 | Deploy | GitHub Pages through GitHub Actions |
 
 ## Quick start
 
-Requirements: Bun and Node 22.12 or newer. The build script calls `bun` directly.
+Requirements: Bun and Node 22.23.4 or newer. The build script calls `bun` directly.
 
 ```bash
 bun install

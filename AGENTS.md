@@ -13,7 +13,7 @@ static render, so a bad build is a broken public site, not a failed deploy step.
 
 ## Stack
 
-Bun 1.4 · Astro 6 (static output) ·
+Bun 1.4 · Astro 7 (static output) ·
 Tailwind CSS v4 via `@tailwindcss/vite` · React 19, three islands (hero `client:only`, home
 content `client:idle`, blog filter `client:visible`) · UI SDK for interactive parts · GitHub Pages.
 
