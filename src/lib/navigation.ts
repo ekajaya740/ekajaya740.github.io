@@ -1,4 +1,5 @@
 import { cv } from '@/data/cv';
+import { profileLinks } from '@/lib/profile-links';
 
 export interface NavLink {
   label: string;
@@ -31,9 +32,11 @@ export function siteNavigation(pathname: string): SiteNavigation {
       { label: 'CV', href: '/cv/' },
     ],
     socials: [
-      { label: 'GitHub', href: 'https://github.com/ekajaya740', external: true },
-      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ekajaya740', external: true },
-      { label: 'Profill.link', href: 'https://profill.link/ekajaya740', external: true },
+      ...profileLinks.map((link) => ({
+        label: link.label,
+        href: link.href,
+        external: true,
+      })),
       { label: 'Email', href: `mailto:${cv.email}` },
     ],
   };

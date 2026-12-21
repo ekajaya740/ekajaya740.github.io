@@ -9,6 +9,7 @@ import {
 import { Copy, Link2, Mail } from 'lucide-react';
 import { BrandIcon } from '@/components/react/BrandIcons';
 import { cv } from '@/data/cv';
+import { profileLinks } from '@/lib/profile-links';
 
 const primaryButton =
   'inline-flex items-center gap-2 px-6 py-3 min-h-[44px] bg-foreground text-background rounded-md font-mono text-sm font-medium whitespace-nowrap active:scale-[0.96] transition-transform w-fit';
@@ -52,47 +53,26 @@ export function ContactSection() {
             Copy email
           </Button>
 
-          <Button
-            render={
-              <a
-                href="https://github.com/ekajaya740"
-                target="_blank"
-                rel="noopener noreferrer"
-              />
-            }
-            className={secondaryButton}
-          >
-            <BrandIcon name="github" />
-            GitHub
-          </Button>
-
-          <Button
-            render={
-              <a
-                href="https://profill.link/ekajaya740"
-                target="_blank"
-                rel="noopener noreferrer"
-              />
-            }
-            className={secondaryButton}
-          >
-            <Link2 size={16} />
-            Profill
-          </Button>
-
-          <Button
-            render={
-              <a
-                href="https://www.linkedin.com/in/ekajaya740"
-                target="_blank"
-                rel="noopener noreferrer"
-              />
-            }
-            className={secondaryButton}
-          >
-            <BrandIcon name="linkedin" />
-            LinkedIn
-          </Button>
+          {profileLinks.map((link) => (
+            <Button
+              key={link.href}
+              render={
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                />
+              }
+              className={secondaryButton}
+            >
+              {link.kind === 'github' || link.kind === 'linkedin' ? (
+                <BrandIcon name={link.kind} />
+              ) : (
+                <Link2 size={16} />
+              )}
+              {link.kind === 'profill' ? 'Profill' : link.label}
+            </Button>
+          ))}
         </div>
 
         <ToastRegion className="fixed inset-x-4 bottom-4 z-50 flex flex-col gap-2 sm:left-auto sm:right-6 sm:w-96">

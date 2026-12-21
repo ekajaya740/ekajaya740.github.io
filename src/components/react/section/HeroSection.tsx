@@ -4,6 +4,7 @@ import { WoeHeatmap, type WoeHeatmapProps } from '../shaders/WoeHeatmap';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useContainerSize } from '../../../hooks/useContainerSize';
 import { cv } from '@/data/cv';
+import { profileLinks } from '@/lib/profile-links';
 
 const primaryCtaStyle: CSSProperties = {
   padding: '0.75rem 1.5rem',
@@ -81,6 +82,7 @@ export default function HeroSection() {
   const offsetY = isMobilePortrait ? -0.5 : isTabletPortrait ? -0.2 : isShortScreen ? -0.4 : preset.offsetY;
 
   const shaderProps: WoeHeatmapProps = { scale, offsetX, offsetY };
+  const githubHref = profileLinks.find((link) => link.kind === 'github')?.href;
 
   return (
     <section
@@ -159,18 +161,20 @@ export default function HeroSection() {
             <Button render={<a href="/cv/" />} style={secondaryCtaStyle}>
               CV
             </Button>
-            <Button
-              render={
-                <a
-                  href="https://github.com/ekajaya740"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              }
-              style={secondaryCtaStyle}
-            >
-              GitHub
-            </Button>
+            {githubHref && (
+              <Button
+                render={
+                  <a
+                    href={githubHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                }
+                style={secondaryCtaStyle}
+              >
+                GitHub
+              </Button>
+            )}
           </div>
         </div>
       </div>
