@@ -22,6 +22,7 @@ export const GET: APIRoute = async ({ site }) => {
 
   const entries: SitemapEntry[] = [
     { loc: '/', changefreq: 'weekly', priority: '1.0' },
+    { loc: '/cv/', changefreq: 'monthly', priority: '0.9' },
     { loc: '/blog/', changefreq: 'weekly', priority: '0.8' },
     ...posts.map((post) => ({
       loc: `/blog/${post.id}/`,

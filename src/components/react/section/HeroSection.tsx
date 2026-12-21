@@ -155,10 +155,7 @@ export default function HeroSection() {
             <Button render={<a href="#about" />} style={primaryCtaStyle}>
               Explore
             </Button>
-            <Button
-              render={<a href="/pdf/resume.pdf" target="_blank" rel="noopener noreferrer" />}
-              style={secondaryCtaStyle}
-            >
+            <Button render={<a href="/cv/" />} style={secondaryCtaStyle}>
               CV
             </Button>
             <Button

@@ -5,6 +5,7 @@ This is the portfolio website of I Putu Ekajaya Awidya Putra, a full-stack engin
 
 ## Key Pages
 - Home: https://workofekajaya.com
+- CV: https://workofekajaya.com/cv
 - Blog: https://workofekajaya.com/blog
 - RSS Feed: https://workofekajaya.com/rss.xml
 

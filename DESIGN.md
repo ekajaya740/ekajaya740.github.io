@@ -244,6 +244,17 @@ Do not lengthen the fast ones — a
 300ms border swap feels laggy on a card. Press states compress to `scale(0.96)` and never change
 color.
 
+## Print and the CV
+
+The `/cv/` page is the one sanctioned light surface: an off-white document sheet on the dark
+site, black text, accent used only for section labels and rules. It is a document, not a light
+mode; no other page gains one.
+
+On screen the sheet is bordered, not shadowed. In print, `src/styles/print.css` removes the site
+background, footer, and actions, sets A4 with 12mm margins, and keeps text selectable. Entries
+avoid page breaks. The Takumi `/cv.png` mirrors the same data as a raster download/share
+artifact; it is never the ATS copy. Takumi cannot emit PDF, so the PDF comes from the browser.
+
 ## Do's and Don'ts
 
 **Do**
@@ -256,10 +267,12 @@ color.
 
 **Don't**
 
-- Don't add a light mode, a theme toggle, or a color-scheme media query.
-- Don't add a raw hex where a token exists. Two React islands and the OG renderer write inline
-  styles, which Tailwind classes cannot reach, so those files carry literals — that is the only
-  sanctioned reason, and the value must already exist in `global.css`.
+- Don't add a light mode, a theme toggle, or a color-scheme media query. The `/cv/` document
+  sheet is the only light surface, not a theme.
+- Don't add a raw hex where a token exists. The React islands, the OG renderer, and the CV
+  renderer write inline styles, which Tailwind classes cannot reach, so those files carry
+  literals — that is the only sanctioned reason, and the value must already exist in
+  `global.css`.
 - Don't use gradient cards, floating mockups, or purple-to-blue washes. That is the exact
   anti-reference.
 - Don't decorate with terminal chrome, blinking cursors, or falling code. Dark is not cyberpunk.

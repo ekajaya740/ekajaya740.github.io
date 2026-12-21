@@ -1,0 +1,77 @@
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  body {
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .skip-link,
+  footer,
+  #scroll-progress,
+  .cv-actions {
+    display: none !important;
+  }
+
+  .cv-sheet {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .cv-sheet h1,
+  .cv-sheet h2,
+  .cv-sheet h3,
+  .cv-sheet .cv-accent {
+    color: #000 !important;
+  }
+
+  .cv-sheet a {
+    color: #000 !important;
+    text-decoration: underline;
+  }
+
+  .cv-sheet a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8.5pt;
+    color: #333;
+    word-break: break-all;
+  }
+
+  .cv-entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-section {
+    margin-top: 16px !important;
+  }
+
+  .cv-sheet .space-y-6 > * + * {
+    margin-top: 16px !important;
+  }
+
+  .cv-title {
+    white-space: nowrap;
+    letter-spacing: 0.18em !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}

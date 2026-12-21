@@ -21,15 +21,20 @@ src/
   layouts/BaseLayout.astro   # scroll progress, imports global.css
   pages/
     index.astro              # homepage, assembles every section
+    cv.astro                 # light CV sheet + print/download actions
     blog/index.astro         # post list + tag filter
     blog/[...id].astro
     sitemap.xml.ts
     rss.xml.ts
   styles/global.css          # Tailwind v4 @theme tokens + @layer base
+  styles/print.css           # A4 print rules, imported only by cv.astro
   content/blog/              # MDX/MD posts
+  data/cv.ts                 # single source for /cv and the Takumi image
   hooks/                     # useMediaQuery, useContainerSize
   lib/utils.ts               # cn() = clsx + tailwind-merge
   lib/og/renderer.tsx        # OG image renderer, registered in astro.config.mjs
+  lib/cv/renderer.tsx        # Takumi CV image renderer
+scripts/render-cv.ts         # writes dist/cv.png after astro build
 ```
 
 Path alias `@/*` → `./src/*` (`tsconfig.json`).
@@ -53,7 +58,13 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
 - **Design tokens live in `global.css` `@theme`, never in `tailwind.config.js`** (Tailwind v4).
   A raw hex in a component duplicates a token and drifts from it. The palette values, their
   roles, and the contrast budget are owned by `DESIGN.md` — read it there, not here.
-- **Dark theme only.** There is no light mode; do not add one.
+- **Dark theme only, except the CV sheet.** There is no light mode; do not add one. `/cv/` is a
+  light document surface on the dark site, and `print.css` is its only light treatment.
+- **The CV is data, not markup.** `src/data/cv.ts` feeds both `src/pages/cv.astro` and
+  `src/lib/cv/renderer.tsx`; `scripts/render-cv.ts` writes `dist/cv.png` after `astro build`.
+  Takumi emits images, not PDF: the page and browser print are the text/ATS path. Do not add a
+  checked-in PDF. The renderer loads its own Fontsource files; add any new family to its `fonts`
+  array and the inline styles.
 - **Fonts**: `--font-display` (Goldman) headings, `--font-sans` (Sansation) body,
   `--font-mono` (Share Tech Mono) labels. Imported in `global.css` from Fontsource.
 - **Icons**: React components use `lucide-react`; Astro components use

@@ -1,0 +1,151 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { cv } from '@/data/cv';
+import '@/styles/print.css';
+
+const description = `${cv.title} — ${cv.summary.slice(0, 150)}`;
+const actionClass =
+  'inline-flex min-h-[44px] items-center justify-center rounded-md border border-border px-5 py-2.5 font-mono text-xs transition-colors hover:border-foreground hover:bg-secondary';
+---
+
+<BaseLayout title={`CV — ${cv.name}`} description={description} chrome={false}>
+  <div class="cv-actions mx-auto flex max-w-4xl flex-wrap items-center gap-3 px-6 pt-8">
+    <a href="/" class={actionClass}>← Back to site</a>
+    <a href="/cv.png" download="i-putu-ekajaya-cv.png" class={actionClass}>Download image</a>
+    <button type="button" data-print class={actionClass}>Print / Save as PDF</button>
+  </div>
+
+  <article class="cv-sheet mx-auto my-10 max-w-4xl border border-neutral-300 bg-[#f5f5f5] px-6 py-10 text-[#141414] sm:px-10 md:px-14 md:py-14">
+    <header class="border-b-2 border-[#dd0303] pb-6">
+      <h1 class="font-[family-name:var(--font-display)] text-4xl font-bold leading-tight tracking-tight text-balance md:text-5xl">
+        {cv.name}
+      </h1>
+      <p class="cv-accent cv-title mt-3 font-mono text-xs uppercase tracking-[0.28em]">{cv.title}</p>
+
+      <div class="mt-4 flex flex-col gap-1 text-sm text-neutral-700 sm:flex-row sm:flex-wrap sm:gap-x-4">
+        <span>{cv.location}</span>
+        <a href={`mailto:${cv.email}`} class="hover:text-[#dd0303]">{cv.email}</a>
+        {cv.links.map((link) => (
+          <a href={link.href} class="hover:text-[#dd0303]" rel="noopener noreferrer">{link.label}</a>
+        ))}
+      </div>
+    </header>
+
+    <section class="cv-section mt-8" aria-labelledby="cv-summary">
+      <h2 id="cv-summary" class="cv-accent font-mono text-xs uppercase tracking-[0.28em]">Summary</h2>
+      <p class="mt-3 text-sm leading-relaxed text-neutral-800 text-pretty">{cv.summary}</p>
+    </section>
+
+    <section class="cv-section mt-8" aria-labelledby="cv-experience">
+      <h2 id="cv-experience" class="cv-accent font-mono text-xs uppercase tracking-[0.28em]">Experience</h2>
+      <div class="mt-4 space-y-6">
+        {cv.experience.map((job) => (
+          <article class="cv-entry">
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+              <h3 class="font-[family-name:var(--font-display)] text-lg font-bold">{job.role}</h3>
+              <time datetime={job.dateTime} class="font-mono text-xs text-neutral-600">{job.period}</time>
+            </div>
+            <p class="cv-accent mt-1 font-mono text-xs">{job.org}</p>
+            <ul class="mt-3 space-y-1.5 text-sm leading-relaxed text-neutral-800">
+              {job.highlights.map((highlight) => (
+                <li class="flex items-start gap-2">
+                  <span class="cv-accent mt-[0.55em] h-1 w-1 flex-shrink-0 rounded-full bg-current" />
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="cv-section mt-8" aria-labelledby="cv-projects">
+      <h2 id="cv-projects" class="cv-accent font-mono text-xs uppercase tracking-[0.28em]">Projects</h2>
+      <div class="mt-4 space-y-6">
+        {cv.projects.map((project) => (
+          <article class="cv-entry">
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+              <h3 class="font-[family-name:var(--font-display)] text-lg font-bold">
+                {project.href ? (
+                  <a href={project.href} class="hover:text-[#dd0303]" rel="noopener noreferrer">{project.name}</a>
+                ) : (
+                  project.name
+                )}
+              </h3>
+              <span class="font-mono text-xs text-neutral-600">{project.period}</span>
+            </div>
+            <ul class="mt-3 space-y-1.5 text-sm leading-relaxed text-neutral-800">
+              {project.highlights.map((highlight) => (
+                <li class="flex items-start gap-2">
+                  <span class="cv-accent mt-[0.55em] h-1 w-1 flex-shrink-0 rounded-full bg-current" />
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="cv-section mt-8" aria-labelledby="cv-education">
+      <h2 id="cv-education" class="cv-accent font-mono text-xs uppercase tracking-[0.28em]">Education</h2>
+      <div class="mt-4">
+        <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+          <h3 class="font-[family-name:var(--font-display)] text-lg font-bold">{cv.education.degree}</h3>
+          <span class="font-mono text-xs text-neutral-600">{cv.education.period}</span>
+        </div>
+        <p class="mt-1 text-sm text-neutral-800">{cv.education.school} · GPA {cv.education.gpa}</p>
+        <p class="mt-1 text-sm text-neutral-700">Thesis: “{cv.education.thesis}”</p>
+      </div>
+    </section>
+
+    <section class="cv-section mt-8" aria-labelledby="cv-skills">
+      <h2 id="cv-skills" class="cv-accent font-mono text-xs uppercase tracking-[0.28em]">Skills</h2>
+      <div class="mt-4 space-y-2">
+        {cv.skills.map((group) => (
+          <div class="flex flex-col gap-1 text-sm sm:flex-row">
+            <span class="w-40 flex-shrink-0 font-mono text-xs text-neutral-600">{group.category}</span>
+            <span class="text-neutral-800">{group.items.join(', ')}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div class="mt-8 grid gap-8 sm:grid-cols-2">
+      <section class="cv-section" aria-labelledby="cv-languages">
+        <h2 id="cv-languages" class="cv-accent font-mono text-xs uppercase tracking-[0.28em]">Languages</h2>
+        <ul class="mt-3 space-y-1 text-sm text-neutral-800">
+          {cv.languages.map((language) => <li>{language}</li>)}
+        </ul>
+      </section>
+
+      <section class="cv-section" aria-labelledby="cv-certifications">
+        <h2 id="cv-certifications" class="cv-accent font-mono text-xs uppercase tracking-[0.28em]">Certifications</h2>
+        <ul class="mt-3 space-y-1 text-sm text-neutral-800">
+          {cv.certifications.map((certification) => <li>{certification}</li>)}
+        </ul>
+      </section>
+
+      <section class="cv-section" aria-labelledby="cv-awards">
+        <h2 id="cv-awards" class="cv-accent font-mono text-xs uppercase tracking-[0.28em]">Awards</h2>
+        <ul class="mt-3 space-y-1 text-sm text-neutral-800">
+          {cv.awards.map((award) => <li>{award}</li>)}
+        </ul>
+      </section>
+
+      <section class="cv-section" aria-labelledby="cv-development">
+        <h2 id="cv-development" class="cv-accent font-mono text-xs uppercase tracking-[0.28em]">Professional Development</h2>
+        <ul class="mt-3 space-y-1 text-sm text-neutral-800">
+          {cv.development.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+    </div>
+  </article>
+
+  <script is:inline>
+    const printButton = document.querySelector('[data-print]');
+    if (printButton) {
+      printButton.addEventListener('click', () => window.print());
+    }
+  </script>
+</BaseLayout>
