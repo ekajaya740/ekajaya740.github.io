@@ -1,7 +1,12 @@
-# Blog content — frontmatter, slugs, voice
+# Content — blog, copy, voice
 
 Posts are MDX/MD files in `src/content/blog/`, loaded by Content Collections v2
 (`src/content.config.ts`, `glob` loader).
+
+## Voice
+
+Copywriting uses the installed `humanizer` skill. Load `skill://humanizer` before writing or
+revising user-facing prose; the home repo's `AGENTS.md` owns the rule.
 
 ## Frontmatter contract
 
