@@ -62,7 +62,7 @@ export const cv = {
     { label: 'profill.link/ekajaya740', href: 'https://profill.link/ekajaya740' },
   ],
   summary:
-    'Full-stack engineer focused on building scalable, production-ready web applications, with strong expertise in backend systems and cloud-native infrastructure. Experienced in designing and delivering end-to-end products using Spring Boot, Node.js, and modern frontend frameworks, with hands-on work in authentication, concurrency, and analytics. Actively integrates AI-assisted development workflows to enhance productivity and streamline software delivery.',
+    'Full-stack engineer focused on building scalable, production-ready web applications, with strong expertise in backend systems and cloud-native infrastructure. Experienced in designing and delivering end-to-end products using Spring Boot, Node.js, and modern frontend frameworks, with hands-on work in authentication, concurrency, and analytics. Runs coding agents as a production system — repo rules, issue-to-code planning, isolated worktrees, and review gates. On Profill.link that system has 642 recorded sessions across 3 apps and 15 packages.',
   experience: [
     {
       role: 'Fullstack Web Developer',
@@ -106,6 +106,7 @@ export const cv = {
         'Implemented analytics tracking using TimescaleDB to efficiently store and query time-series data such as visits, link clicks, and geographic activity',
         'Developed and maintained a full CI/CD pipeline using GitHub Actions, automating build and deployment workflows',
         'Integrated AI-assisted development workflows to accelerate feature delivery and improve engineering efficiency',
+        'Runs an agentic delivery system across 3 apps and 15 packages: 642 recorded sessions, repo rules, review gates, and one worktree plus Postgres per branch',
         'Collaborated with non-technical stakeholders to align product features with business needs',
       ],
     },
@@ -151,6 +152,10 @@ export const cv = {
     {
       category: 'Cloud & Infra',
       items: ['Cloudflare Workers', 'Vercel', 'Google Cloud', 'Railway', 'Neon'],
+    },
+    {
+      category: 'Agentic delivery',
+      items: ['Coding agents', 'MCP', 'Repo rules', 'Review gates', 'Isolated worktrees'],
     },
   ],
   languages: [
