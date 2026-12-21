@@ -19,7 +19,7 @@ export async function GET(context: { site: string | URL | undefined; }) {
     customData: `
       <language>en</language>
       <image>
-        <url>https://workofekajaya.com/index.webp</url>
+        <url>https://workofekajaya.com/index.png</url>
         <title>Work of Ekajaya</title>
         <link>https://workofekajaya.com</link>
       </image>

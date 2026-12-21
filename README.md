@@ -34,7 +34,7 @@ HTML. There are no analytics or tracking scripts.
 | `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Home, CV, blog index, and non-draft posts |
 | `/rss.xml` | `src/pages/rss.xml.ts` | Non-draft posts |
 | `/cv.png` | `scripts/render-cv.ts` | CV image for sharing, written after the build |
-| `/<route>.webp` | `src/lib/og/renderer.tsx` | Open Graph card per page |
+| `/<route>.png` | `src/lib/og/renderer.tsx` | 1200×630 Open Graph card per page |
 
 Drafts never appear in the build, sitemap, RSS feed, or OG cards.
 

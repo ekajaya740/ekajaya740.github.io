@@ -31,8 +31,7 @@ export default defineConfig({
     astroTakumi({
       options: {
         fonts: ogFonts,
-        format: 'webp',
-        quality: 90,
+        format: 'png',
         images: [{ src: '/logo-mark.png', data: fs.readFileSync('./public/logo-mark.png') }],
       },
       render: ogRenderer,

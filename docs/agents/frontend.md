@@ -83,8 +83,9 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
   `src/content/config.ts` is the v1 location and is ignored — a schema added there does nothing.
 - **shadcn/ui**: `components.json` (new-york, CSS variables). Generated components go to
   `src/components/ui/`.
-- **OG images** are rendered at build time by `astro-takumi`. Takumi has no system fonts, so
-  every family the renderer uses must be registered in `ogFonts` in `astro.config.mjs`.
+- **OG images** are rendered at build time by `astro-takumi` as 1200×630 PNGs. Takumi has no
+  system fonts, so every family the renderer uses must be registered in `ogFonts` in
+  `astro.config.mjs`. `Head.astro` declares the PNG MIME type and Twitter alt text.
 - **Astro 7 loads the TSX OG renderer through `astro.config.mjs`.** `tsconfig.json` sets
   `"jsx": "react-jsx"`; Astro's default `preserve` makes the config loader treat JSX as invalid
   JavaScript. Do not remove that override.
