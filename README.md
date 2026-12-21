@@ -13,6 +13,9 @@ Personal portfolio for **I Putu Ekajaya Awidya Putra**, a full-stack engineer in
 A static Astro site. The homepage covers profile, experience, projects, skills, and contact. The
 CV page renders a formal sheet with print and image actions. The blog lists posts and filters by
 tag. The build also produces the sitemap, RSS feed, `llms.txt`, Open Graph images, and a CV PNG.
+Content pages also carry `Person` JSON-LD from `src/components/seo/PersonSchema.astro`; the 404
+page omits it. The schema includes name, role, email, employer, education, skills, and profile
+links.
 
 Three React islands add behavior: the shader hero loads only in the browser, the home sections
 hydrate when idle, and the blog tag filter hydrates when visible. Everything else is server-rendered
