@@ -5,8 +5,21 @@ Posts are MDX/MD files in `src/content/blog/`, loaded by Content Collections v2
 
 ## Voice
 
-Copywriting uses the installed `humanizer` skill. Load `skill://humanizer` before writing or
-revising user-facing prose; the home repo's `AGENTS.md` owns the rule.
+Every string a user reads is curated with the installed `humanizer` skill. Load
+`skill://humanizer` before writing or revising copy, apply its checks, then read the rendered
+result. This is a manual review rule; `bun run build` cannot check voice.
+
+Covers:
+
+- UI text: headings, labels, buttons, placeholders, empty states, errors, and toasts.
+- Metadata: page titles, descriptions, OG copy, and alt text.
+- Content: blog posts, case studies, CV text, and contact or availability copy.
+
+The skill edits prose only. Leave code, commands, paths, URLs, data values, and direct
+quotations alone. Re-run the check after any copy change, not only on the first draft. A short
+label may need no edit; the requirement is that it was checked.
+
+The home repo's `AGENTS.md` owns the global rule; this file owns the project scope.
 
 ## Frontmatter contract
 

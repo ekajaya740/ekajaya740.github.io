@@ -35,6 +35,10 @@ The site lives at the repo root. Paths in `docs/agents/` are relative to the roo
   ask. `docs/agents/frontend.md`
 - **UI SDK is the component layer.** Read `node_modules/@ui-sdk/react/docs/llms.txt` before using
   it. Setup, styling, and island rules live in `docs/agents/frontend.md`.
+- **All user-facing text is curated with `humanizer`.** Load `skill://humanizer` and apply it
+  before shipping any string a user reads: UI labels, headings, buttons, empty states, errors,
+  metadata, alt text, blog posts, case studies, and CV text. `docs/agents/content.md` owns the
+  scope and exclusions.
 - **Prove it with `bun run build`.** There is no test runner and no linter; the build is the only
   mechanical proof. A claim that something works names the command output that shows it.
 - **Never push or merge to `main` to test something.** That publishes to production. Work on a
