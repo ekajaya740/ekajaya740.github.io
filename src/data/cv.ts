@@ -79,9 +79,9 @@ export const cv = {
         'Built a time-based QR code system with HMAC validation to reject replayed codes',
         'Wrote K6 concurrency tests for high-load scenarios and used them to find race conditions',
         'Containerized the app with Docker for consistent dev and production environments',
-        'Maintained Ruby on Rails client apps and shipped new features',
+        'Maintained Ruby on Rails client apps, including performance work and new features',
         'Built the frontend for a file translation service with Nuxt 3, Pinia, and Zod/Vee-Validate',
-        'Handled client data with IndexedDB and Local Storage',
+        'Used IndexedDB and Local Storage to speed up client-side data handling',
       ],
     },
     {
