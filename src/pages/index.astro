@@ -1,18 +1,10 @@
 ---
 import Layout from '@/layouts/BaseLayout.astro';
 import HeroSection from '@/components/react/section/HeroSection.tsx';
-import AboutSection from '@/components/sections/AboutSection.astro';
-import ExperienceSection from '@/components/sections/ExperienceSection.astro';
-import ProjectsSection from '@/components/sections/ProjectsSection.astro';
-import SkillsSection from '@/components/sections/SkillsSection.astro';
-import ContactSection from '@/components/sections/ContactSection.astro';
+import HomeSections from '@/components/react/HomeSections';
 ---
 
 <Layout title="I Putu Ekajaya — Full-Stack Engineer" description="Fullstack Web Developer at PT SUM Digital Konsultan. Building scalable web apps with Spring Boot, Node.js, Next.js, and Astro. Creator of Profill.link. Stikom Bali, GPA 3.79.">
   <HeroSection client:only="react" />
-  <AboutSection />
-  <ExperienceSection />
-  <ProjectsSection />
-  <SkillsSection />
-  <ContactSection />
+  <HomeSections client:idle />
 </Layout>

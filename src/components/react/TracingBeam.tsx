@@ -3,7 +3,6 @@ import {
   motion,
   useScroll,
   useTransform,
-  useVelocity,
   useSpring,
 } from 'motion/react';
 import { cn } from '@/lib/utils';

@@ -1,6 +1,30 @@
+import type { CSSProperties } from 'react';
+import { Button } from '@ui-sdk/react/button';
 import { WoeHeatmap, type WoeHeatmapProps } from '../shaders/WoeHeatmap';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useContainerSize } from '../../../hooks/useContainerSize';
+
+const primaryCtaStyle: CSSProperties = {
+  padding: '0.75rem 1.5rem',
+  backgroundColor: 'var(--color-foreground, #fafafa)',
+  color: 'var(--color-background, #141414)',
+  borderRadius: '0.375rem',
+  fontFamily: 'var(--font-mono)',
+  fontSize: '0.875rem',
+  fontWeight: 500,
+  textDecoration: 'none',
+};
+
+const secondaryCtaStyle: CSSProperties = {
+  padding: '0.75rem 1.5rem',
+  border: '1px solid var(--color-border, #27272a)',
+  borderRadius: '0.375rem',
+  fontFamily: 'var(--font-mono)',
+  fontSize: '0.875rem',
+  fontWeight: 500,
+  textDecoration: 'none',
+  color: 'inherit',
+};
 
 interface ShaderPreset {
   scale: number;
@@ -128,55 +152,27 @@ export default function HeroSection() {
           </p>
 
           <div style={{ marginTop: '2rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <a
-              href="#about"
-              style={{
-                padding: '0.75rem 1.5rem',
-                backgroundColor: 'var(--color-foreground, #fafafa)',
-                color: 'var(--color-background, #141414)',
-                borderRadius: '0.375rem',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.875rem',
-                fontWeight: 500,
-                textDecoration: 'none',
-              }}
-            >
+            <Button render={<a href="#about" />} style={primaryCtaStyle}>
               Explore
-            </a>
-            <a
-              href="/pdf/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                padding: '0.75rem 1.5rem',
-                border: '1px solid var(--color-border, #27272a)',
-                borderRadius: '0.375rem',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.875rem',
-                fontWeight: 500,
-                textDecoration: 'none',
-                color: 'inherit',
-              }}
+            </Button>
+            <Button
+              render={<a href="/pdf/resume.pdf" target="_blank" rel="noopener noreferrer" />}
+              style={secondaryCtaStyle}
             >
               CV
-            </a>
-            <a
-              href="https://github.com/ekajaya740"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                padding: '0.75rem 1.5rem',
-                border: '1px solid var(--color-border, #27272a)',
-                borderRadius: '0.375rem',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.875rem',
-                fontWeight: 500,
-                textDecoration: 'none',
-                color: 'inherit',
-              }}
+            </Button>
+            <Button
+              render={
+                <a
+                  href="https://github.com/ekajaya740"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                />
+              }
+              style={secondaryCtaStyle}
             >
               GitHub
-            </a>
+            </Button>
           </div>
         </div>
       </div>

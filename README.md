@@ -17,11 +17,11 @@ bun run build  # → dist
 
 ```
 src/
-  components/sections/   portfolio sections (Astro, not React)
-  components/react/      React islands (HeroSection, TracingBeam) + WoeHeatmap shader
+  components/sections/   React sections (About, Experience, Projects, Skills, Contact)
+  components/react/      HomeSections island, HeroSection, BlogFilter, TracingBeam, shaders
   components/seo/        Head, JsonLd, PersonSchema
   layouts/BaseLayout.astro
-  pages/                 index, blog, rss.xml.ts, 404
+  pages/                 index, blog list + posts, sitemap.xml.ts, rss.xml.ts, 404
   content/blog/          MDX posts
   styles/global.css      Tailwind v4 @theme tokens
   lib/og/renderer.tsx    Open Graph image renderer

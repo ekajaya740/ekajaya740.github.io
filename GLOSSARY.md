@@ -54,9 +54,17 @@ The hard-edged `W` that dissolves into the heat field inside the shader.
 _Avoid_: logo, mark, icon, avatar
 
 **Island**:
-A React component hydrated on the client via `client:only="react"`. There are two: the hero and
-the tracing beam. A third island is a decision, not a convenience.
+A React component hydrated on the client through an Astro client directive. The homepage has
+two: the hero (`client:only`, WebGL) and `HomeSections` (`client:idle`, all five content
+sections). `/blog` has one page-scoped `BlogFilter` island (`client:visible`). A new island is a
+decision, not a convenience.
 _Avoid_: component, widget, client component
+
+**UI SDK**:
+The headless behavior library (`@ui-sdk/react` plus `@ui-sdk/core`) that supplies interactive
+parts such as Button, Tabs, Timeline, and Toast. It owns behavior and accessibility, not visual
+design; `DESIGN.md` still owns the look.
+_Avoid_: component library, design system, Radix, shadcn
 
 **Post**:
 A blog entry, one MDX/MD file in `src/content/blog/`, whose filename is its URL slug. Draft

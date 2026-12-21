@@ -14,7 +14,8 @@ static render, so a bad build is a broken public site, not a failed deploy step.
 ## Stack
 
 Bun 1.4 · Astro 6 (static output) ·
-Tailwind CSS v4 via `@tailwindcss/vite` · React 19, two `client:only` islands · GitHub Pages.
+Tailwind CSS v4 via `@tailwindcss/vite` · React 19, three islands (hero `client:only`, home
+content `client:idle`, blog filter `client:visible`) · UI SDK for interactive parts · GitHub Pages.
 
 The site lives at the repo root. Paths in `docs/agents/` are relative to the root.
 
@@ -22,7 +23,7 @@ The site lives at the repo root. Paths in `docs/agents/` are relative to the roo
 
 | Topic | File | Load it when |
 | ----- | ---- | ------------ |
-| Components, tokens, icons, islands | docs/agents/frontend.md | Any edit inside `src/` |
+| Components, UI SDK, tokens, icons, islands | docs/agents/frontend.md | Any edit inside `src/` |
 | Blog frontmatter, slugs, voice | docs/agents/content.md | Adding or editing a post |
 | Visual identity, palette, type, spacing, do's and don'ts | DESIGN.md | Any change to how the site looks, or any new visual artifact |
 | The words this project uses, and the ones it refuses | GLOSSARY.md | Naming anything, in code, copy, or docs |
@@ -32,6 +33,8 @@ The site lives at the repo root. Paths in `docs/agents/` are relative to the roo
 
 - **Never guess a specification.** Underspecified scope, naming, or design direction → stop and
   ask. `docs/agents/frontend.md`
+- **UI SDK is the component layer.** Read `node_modules/@ui-sdk/react/docs/llms.txt` before using
+  it. Setup, styling, and island rules live in `docs/agents/frontend.md`.
 - **Prove it with `bun run build`.** There is no test runner and no linter; the build is the only
   mechanical proof. A claim that something works names the command output that shows it.
 - **Never push or merge to `main` to test something.** That publishes to production. Work on a

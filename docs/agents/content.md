@@ -23,6 +23,9 @@ in dev but produce no page, sitemap entry, or OG card in a build.
 
 ## Rules
 
+- **The blog index and sitemap read from `getPosts()`.** The index lists non-draft posts;
+  `sitemap.xml.ts` includes `/`, `/blog/`, and every non-draft post. Both stay on that helper so
+  drafts never leak.
 - **Filenames become URL slugs.** kebab-case: `hello-world.mdx` → `/blog/hello-world/`.
   Renaming a published file breaks the URL; there are no redirects.
 - **The schema is the contract.** Adding a frontmatter key means editing

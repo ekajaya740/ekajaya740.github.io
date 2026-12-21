@@ -7,20 +7,23 @@ Everything below applies at the repo root. Paths are relative to it.
 ```
 src/
   components/
-    sections/    # .astro sections
-      AboutSection.astro  ContactSection.astro  ExperienceSection.astro
-      ProjectsSection.astro  SkillsSection.astro
+    sections/    # React sections, composed by HomeSections
+      AboutSection.tsx  ContactSection.tsx  ExperienceSection.tsx
+      ProjectsSection.tsx  SkillsSection.tsx
     react/
-      section/HeroSection.tsx   # island — client:only="react" from index.astro
-      TracingBeam.tsx           # island — client:only="react" inside ExperienceSection.astro
+      HomeSections.tsx          # island — client:idle, server-rendered
+      section/HeroSection.tsx   # island — client:only, WebGL shader
+      BlogFilter.tsx            # island — client:visible on /blog
+      TracingBeam.tsx
       shaders/WoeHeatmap.tsx    # shader, rendered inside HeroSection.tsx
     seo/         # Head.astro, JsonLd.astro, PersonSchema.astro
     ui/          # shadcn/ui components
   layouts/BaseLayout.astro   # scroll progress, imports global.css
   pages/
     index.astro              # homepage, assembles every section
-    blog/index.astro         # redirect stub to /, noindex — see rule below
+    blog/index.astro         # post list + tag filter
     blog/[...id].astro
+    sitemap.xml.ts
     rss.xml.ts
   styles/global.css          # Tailwind v4 @theme tokens + @layer base
   content/blog/              # MDX/MD posts
@@ -33,18 +36,30 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
 
 ## Rules
 
-- **Two React islands, everything else is `.astro`.** `HeroSection.tsx` (mounted by
-  `index.astro`) and `TracingBeam.tsx` (mounted by `ExperienceSection.astro`) use
-  `client:only="react"`. A third island costs hydration and is a decision, not a default.
+- **Homepage islands: two. Everything else is `.astro`.** `HeroSection` is `client:only`
+  because the shader needs WebGL. `HomeSections` composes About → Contact and is `client:idle`,
+  so the sections server-render and hydrate after the main thread is idle. `/blog` adds one
+  page-scoped `BlogFilter` island with `client:visible`. A new island costs hydration and is a
+  decision, not a default.
+- **Sections are React.** The five non-hero sections live in `src/components/sections/*.tsx`
+  and are composed by `HomeSections`. Pages, layouts, and SEO stay `.astro`.
+- **UI SDK is the component layer for interactive parts.** Import each part from its own entry
+  (e.g. `@ui-sdk/react/button`). Before using it, follow the ui-sdk skill if installed, and read
+  `node_modules/@ui-sdk/react/docs/llms.txt`; to build a new component, search
+  `node_modules/@ui-sdk/react/docs/core.md` by heading and read `rendering.md` next to it. Parts
+  are unstyled: use the design tokens/Tailwind, and do not import `web.css`.
+  `@ui-sdk/core/layer.css` is the first import in `global.css` and must stay first. Static text
+  stays semantic JSX; do not wrap it in a part just to satisfy this rule.
 - **Design tokens live in `global.css` `@theme`, never in `tailwind.config.js`** (Tailwind v4).
   A raw hex in a component duplicates a token and drifts from it. The palette values, their
   roles, and the contrast budget are owned by `DESIGN.md` — read it there, not here.
 - **Dark theme only.** There is no light mode; do not add one.
 - **Fonts**: `--font-display` (Goldman) headings, `--font-sans` (Sansation) body,
   `--font-mono` (Share Tech Mono) labels. Imported in `global.css` from Fontsource.
-- **Icons**: `<Icon name="lucide:name" size={16} />` from `astro-icon/components`. A new icon
-  name must also be added to the `include.lucide` list in `astro.config.mjs`, or it does not
-  render.
+- **Icons**: React components use `lucide-react`; Astro components use
+  `<Icon name="lucide:name" size={16} />` from `astro-icon/components`. A new Astro icon name
+  must also be added to the `include.lucide` list in `astro.config.mjs`, or it does not render.
+  Brand marks Lucide dropped live in `src/components/react/BrandIcons.tsx` (Simple Icons, CC0).
 - **`global.css` must be imported by every layout.** Missing it produces a build that succeeds
   with no Tailwind output at all.
 - **Content Collections v2**: schema lives in `src/content.config.ts` with the `glob` loader.
@@ -53,10 +68,9 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
   `src/components/ui/`.
 - **OG images** are rendered at build time by `astro-takumi`. Takumi has no system fonts, so
   every family the renderer uses must be registered in `ogFonts` in `astro.config.mjs`.
-- **The blog index is a redirect stub, not a list.** `blog/index.astro` meta-refreshes to `/`,
-  is `noindex`, and is excluded from the sitemap. It cannot be replaced with Astro's
-  `redirects` config: `astro-takumi`'s `build:done` hook throws on any emitted page lacking
-  `og:title`/`og:url`/`og:type`/`og:image`, and a generated meta-refresh stub has none.
+- **The blog index is a list.** `blog/index.astro` renders `BlogFilter` from `getPosts()` and is
+  indexable. It must keep using `BaseLayout`/`Head` so `astro-takumi` has the
+  `og:title`/`og:url`/`og:type`/`og:image` fields it requires.
 - **Fenced code uses design tokens, not Shiki.** `markdown.syntaxHighlight: false` in
   `astro.config.mjs` is deliberate. Shiki's default `github-dark` emits inline
   `background-color:#24292e` on `<pre>`, overriding the token-based prose styles in
