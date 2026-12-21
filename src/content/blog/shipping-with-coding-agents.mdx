@@ -1,0 +1,53 @@
+---
+title: "What 26 issues taught me about shipping with coding agents"
+description: "One day of agent-assisted work on this site, and the gates that caught the mistakes."
+pubDate: 2026-12-21
+author: "I Putu Ekajaya Awidya Putra"
+tags: ["agentic", "engineering"]
+---
+
+## The setup
+
+I ran this site's release work through coding agents for a day. After the first few changes, every change started as a GitHub issue, and most issues got their own worktree and branch under `apps/portfolio-<number>-<slug>`; the ones that touched shared files were stacked on the branch before them. The main checkout kept an older branch and an uncommitted shader experiment I did not want to lose.
+
+The rule became one dev server and one browser tab at a time. When work stopped, the server stopped and the port was free.
+
+## What counted as done
+
+- `bun run build` exited 0 and wrote every page.
+- The changed surface opened in a real browser at 1267px and 390px.
+- The CV still printed as two A4 pages.
+- After deploy, every route returned 200.
+
+A green build on its own never closed a task. Compilation does not catch a clipped mobile hero, a blank print page, or an Open Graph image that points at a deleted file.
+
+## Copy needed its own gate
+
+The portfolio has one profile source: `src/data/cv.ts`. The landing sections, the CV page, Person JSON-LD, page metadata, and `/llms.txt` read from it. Before that, contact links were duplicated in the hero, the contact section, and the footer; changing one left the others stale.
+
+Every user-facing string now goes through a humanizer pass. That pass removed "production-ready" and "enhance productivity" from the old copy. It also caught my own edit: I had rewritten a resume bullet until it lost the Rails performance claim. The fix was to put the claim back, not to make the sentence cleaner.
+
+## The mistakes
+
+Each one was caught by a build, a diff, or a read-back of the rendered page.
+
+- Deleting the CV image renderer left the README describing a command and a file that no longer existed.
+- The CV Open Graph description cut "repo rules" to "repo rule…".
+- A temporary worktree note ("keep this until #14 lands") shipped into `main` after #14 landed.
+- Two branches changed the same `AGENTS.md`; merging only one dropped the worktree rule.
+- The source resume PDF carried a phone number; the public CV ships email only.
+
+## The numbers
+
+| Metric | Value |
+| --- | --- |
+| Issues filed | 26 |
+| Issues closed | 19 |
+| Commits | 31 |
+| Production deploys | 3 |
+
+All 31 commits landed on 2026-12-21. The open issues are the next round: work case studies, docs for the work and blog collections, Google Search Console indexing, and UTM links.
+
+## What I would automate next
+
+The manual checks that paid off were link checks and rendered-page checks. Those belong in CI: fail on a stale internal path, a missing OG image, or a sitemap route that does not exist. Copy still needs a human reading it. The humanizer pass catches patterns, not judgement.

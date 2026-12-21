@@ -184,6 +184,10 @@ export const cv = {
       items: ['Coding agents', 'MCP', 'Repo rules', 'Review gates', 'Isolated worktrees'],
     },
     {
+      category: 'Coding agent tools',
+      items: ['Claude Code', 'Codex', 'Gemini CLI', 'OpenCode', 'omp'],
+    },
+    {
       category: 'DevOps & Tools',
       items: ['Docker', 'Git', 'GitHub Actions', 'CI/CD', 'Linux', 'Keycloak', 'K6', 'Performance testing'],
     },
