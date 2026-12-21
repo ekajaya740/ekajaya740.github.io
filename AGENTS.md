@@ -72,7 +72,6 @@ bun run build
 ```
 
 `<base>` is the branch or commit the issue builds on. Remove the worktree after the branch lands.
-The `apps/portfolio-ui-sdk` checkout for #14 predates this rule; keep it until that branch lands.
 
 ## Commands
 
