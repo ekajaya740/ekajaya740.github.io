@@ -7,7 +7,7 @@ export function AboutSection() {
         <header className="mb-12">
           <p className="font-mono text-xs tracking-[0.3em] text-accent mb-3">ABOUT</p>
           <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-5xl font-bold text-foreground text-balance">
-            Full-stack, mostly backend.
+            Web apps and coding agents.
           </h2>
         </header>
 

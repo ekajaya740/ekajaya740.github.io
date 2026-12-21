@@ -76,13 +76,13 @@ export const cv = {
     { label: 'profill.link/ekajaya740', href: 'https://profill.link/ekajaya740' },
   ],
   summary:
-    'Full-stack engineer focused on backend architecture, authentication, concurrency, analytics, and cloud infrastructure. Builds web apps with Spring Boot, Node.js, and React/Next.js, and runs coding agents with repo rules, isolated worktrees, and review gates. Open to remote roles as a full-stack engineer, backend engineer, or software engineer.',
+    'Full-stack engineer who builds production web apps and runs coding agents on them. Works on backend architecture, authentication, concurrency, analytics, and cloud infrastructure with Spring Boot, Node.js, and React/Next.js. Runs agents with repo rules, isolated worktrees, and review gates. Open to remote roles as a full-stack engineer, backend engineer, AI engineer, or software engineer.',
   description:
-    'Full-stack and backend engineer in Bali. Builds web apps with Spring Boot, Node.js, and React/Next.js. Runs coding agents with repo rules and review gates.',
+    'Full-stack engineer in Bali. Builds production web apps with Spring Boot, Node.js, and React/Next.js, and runs coding agents with repo rules and review gates.',
   heroIntro:
-    'I build production web apps with Spring Boot, Node.js, Next.js, and Astro. On these projects I run coding agents with repo rules, isolated worktrees, and review gates.',
+    'I build production web apps with Spring Boot, Node.js, Next.js, and Astro, and run coding agents on them with repo rules, isolated worktrees, and review gates.',
   availability:
-    'Open to remote full-stack and backend roles, and project work. Based in Bali, Indonesia.',
+    'Open to remote full-stack, backend, or AI engineering roles, and project work. Based in Bali, Indonesia.',
   featuredSkills: [
     'Spring Boot',
     'Node.js',
@@ -91,6 +91,7 @@ export const cv = {
     'TypeScript',
     'PostgreSQL',
     'Docker',
+    'Coding agents',
   ],
   experience: [
     {
