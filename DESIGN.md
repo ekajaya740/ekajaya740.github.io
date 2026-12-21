@@ -218,12 +218,13 @@ The site's geometry is otherwise hard-edged: hairlines, a rectangular heat field
 deliberate.
 
 The **monogram** is a hard-edged `W`: no stroke, no outline, flat fill, one sharp diagonal cut
-through the lower-right circle. It ships four ways and never gains a fifth — flat `#1C1C1C` on
+through the lower-right circle. It ships five ways, each tied to a surface — flat `#1C1C1C` on
 transparency for the shader mask (`logo.webp`), flat `#1C1C1C` on a white tile (`logo.svg`),
-heat gradient on transparency for the standalone mark (`logo-mark.svg` / `.png`, used in the
-navbar home link and OG cards), and flat dark-on-white rasters for favicons; `favicon.svg`
-embeds one of those rasters as a WebP data URI. Fill only; do not round it, outline it, add a
-drop shadow, or place it inside a badge.
+heat gradient on transparency for the standalone mark (`logo-mark.svg` / `.png`, used in OG
+cards), flat `#fafafa` on transparency for the navbar home link (`logo-mark-white.svg`), and
+flat dark-on-white rasters for favicons; `favicon.svg` embeds one of those rasters as a WebP
+data URI. Fill only; do not round it, outline it, add a drop shadow, or place it inside a
+badge.
 
 ## Components
 
