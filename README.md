@@ -25,7 +25,7 @@ src/
   content/blog/          MDX posts
   data/cv.ts             CV content, shared by the page and image
   styles/global.css      Tailwind v4 @theme tokens
-  styles/print.css       A4 print rules for /cv
+  styles/cv.css          formal CV sheet + A4 print rules
   lib/og/renderer.tsx    Open Graph image renderer
   lib/cv/renderer.tsx    Takumi CV image renderer
 scripts/render-cv.ts     writes dist/cv.png after astro build

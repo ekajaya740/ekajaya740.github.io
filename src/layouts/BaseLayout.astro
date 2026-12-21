@@ -12,6 +12,8 @@ export interface Props {
   /** Set false on pages without the home sections (e.g. blog posts) so the
    *  scroll bar and its inline script are not rendered. */
   chrome?: boolean;
+  /** Set false on standalone documents such as the CV. */
+  footer?: boolean;
 }
 
 const { 
@@ -21,6 +23,7 @@ const {
   publishedTime, 
   modifiedTime,
   chrome = true,
+  footer = true,
 } = Astro.props;
 ---
 
@@ -79,6 +82,7 @@ const {
       <slot />
     </main>
 
+    {footer && (
     <footer class="py-8 px-6 border-t border-border text-center">
       <p class="text-sm text-muted-foreground font-mono">
         © <time datetime="{new Date().getFullYear()}">{new Date().getFullYear()}</time>
@@ -87,6 +91,7 @@ const {
         <a href="/cv/" class="text-foreground hover:text-accent transition-colors">CV</a>.
       </p>
     </footer>
+    )}
 
     {chrome && (
     <script is:inline>

@@ -149,21 +149,22 @@ whose only appearance is accent.
 - **Border (#2e2e2e):** the hairline that separates sections. One-pixel rules, never fills.
 - **Muted-foreground (#a0a0a0):** secondary prose, metadata. Everything that is true but not
   the point.
-- **Accent (#dd0303):** the identity. Eyebrows, hover borders, selection, the shader core.
-  **Roughly 10% of visual weight, and it earns attention by being rare.** Every additional red
-  element devalues the ones already there.
+- **Accent (#dd0303):** the identity for site UI: eyebrows, hover borders, selection, the shader
+  core. Never the `/cv/` document. **Roughly 10% of visual weight, and it earns attention by
+  being rare.** Every additional red element devalues the ones already there.
 - **Accent-yellow (#fbff1a) and accent-blue (#1472ff):** appear only where heat is literally
   being depicted — the shader and the tracing beam's gradient, and nothing else. A yellow
   button is a defect.
 
 ## Typography
 
-Three roles, never blurred, never substituted.
+Three roles for site UI, never blurred, never substituted. The `/cv/` document is the one
+exception: it uses Source Serif 4 only, and none of these families.
 
-- **Goldman — display.** Headings and the name. Geometric, engineered, slightly alien. Always
-  `font-bold`, always `text-balance`.
-- **Sansation — body.** Prose, descriptions. Not the Inter monoculture.
-- **Share Tech Mono — labels.** Eyebrows, tags, timestamps, buttons. Uppercase, wide tracking
+- **Goldman — display.** Site headings and the home hero name. Geometric, engineered, slightly
+  alien. Always `font-bold`, always `text-balance`.
+- **Sansation — body.** Site prose and descriptions. Not the Inter monoculture.
+- **Share Tech Mono — labels.** Site eyebrows, tags, timestamps, buttons. Uppercase, wide tracking
   (`0.3em` on eyebrows). Monospace means *label*, never *code sample*.
 
 Hierarchy comes from scale contrast, not from weight variation or boxes. The display step is
@@ -246,13 +247,13 @@ color.
 
 ## Print and the CV
 
-The `/cv/` page is the one sanctioned light surface: an off-white document sheet on the dark
-site, black text, accent used only for section labels and rules. It is a document, not a light
-mode; no other page gains one.
+The `/cv/` page is a formal document, not a design-system surface. It uses its own serif
+(Source Serif 4), white paper, black/gray text, and thin rules; it does not use the site's
+display/sans/mono fonts or the red accent. It is not a light mode; no other page gains one.
 
-On screen the sheet is bordered, not shadowed. In print, `src/styles/print.css` removes the site
-background, footer, and actions, sets A4 with 12mm margins, and keeps text selectable. Entries
-avoid page breaks. The Takumi `/cv.png` mirrors the same data as a raster download/share
+On screen the sheet is bordered, not shadowed, and the site footer is omitted. In print,
+`src/styles/cv.css` sets A4 with 12mm margins, removes the actions, and keeps text selectable.
+Entries avoid page breaks. The Takumi `/cv.png` mirrors the same data as a raster download/share
 artifact; it is never the ATS copy. Takumi cannot emit PDF, so the PDF comes from the browser.
 
 ## Do's and Don'ts
@@ -267,12 +268,12 @@ artifact; it is never the ATS copy. Takumi cannot emit PDF, so the PDF comes fro
 
 **Don't**
 
-- Don't add a light mode, a theme toggle, or a color-scheme media query. The `/cv/` document
-  sheet is the only light surface, not a theme.
-- Don't add a raw hex where a token exists. The React islands, the OG renderer, and the CV
-  renderer write inline styles, which Tailwind classes cannot reach, so those files carry
-  literals — that is the only sanctioned reason, and the value must already exist in
-  `global.css`.
+- Don't add a light mode, a theme toggle, or a color-scheme media query. The `/cv/` formal
+  document is the only non-system surface, not a theme.
+- Don't add a raw hex where a token exists. The CV is the documented exception: `styles/cv.css`
+  and the CV renderer own a formal black/gray/white palette instead of the site tokens. Elsewhere,
+  only the React islands and the OG renderer may carry literals, and the value must already exist
+  in `global.css`.
 - Don't use gradient cards, floating mockups, or purple-to-blue washes. That is the exact
   anti-reference.
 - Don't decorate with terminal chrome, blinking cursors, or falling code. Dark is not cyberpunk.
