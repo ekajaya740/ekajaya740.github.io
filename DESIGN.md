@@ -186,6 +186,11 @@ block caps at 42rem and sits on the left gutter. That contrast between an unboun
 a narrow scrolling column is the page's structure — widening the sections to match the hero
 collapses it.
 
+On viewports at least 1152px wide and 700px tall, a facts rail sits on the right gutter,
+vertically centred on the heat mark: mono labels, three values (currently, focus, status)
+read from `src/data/cv.ts`, one hairline on its left. The rail is hidden on narrower or
+shorter screens, where the shader mark needs the space.
+
 One column. Grids appear only inside a section, for skill groups and project cards.
 
 ## Elevation & Depth

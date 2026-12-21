@@ -47,6 +47,8 @@ export interface Cv {
   description: string;
   heroIntro: string;
   availability: string;
+  availabilityShort: string;
+  heroFocus: string;
   featuredSkills: string[];
   experience: CvExperience[];
   projects: CvProject[];
@@ -83,6 +85,8 @@ export const cv = {
     'I build production web apps with Spring Boot, Node.js, Next.js, and Astro, and run coding agents on them with repo rules, isolated worktrees, and review gates.',
   availability:
     'Open to remote full-stack, backend, or AI engineering roles, and project work. Based in Bali, Indonesia.',
+  availabilityShort: 'Open to remote full-stack, backend, or AI engineering roles',
+  heroFocus: 'Coding agents, backend architecture',
   featuredSkills: [
     'Spring Boot',
     'Node.js',

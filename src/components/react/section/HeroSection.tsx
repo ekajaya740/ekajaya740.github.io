@@ -68,12 +68,46 @@ function getPreset(aspect: number): ShaderPreset {
   return { scale: last.scale, offsetX: last.offsetX, offsetY: 0 };
 }
 
+interface HeroFactProps {
+  label: string;
+  value: string;
+  detail?: string;
+}
+
+function HeroFact({ label, value, detail }: HeroFactProps) {
+  return (
+    <div>
+      <p
+        style={{
+          fontFamily: 'var(--font-mono)',
+          fontSize: '0.6875rem',
+          letterSpacing: '0.25em',
+          textTransform: 'uppercase',
+          color: 'var(--color-muted-foreground, #a1a1aa)',
+          marginBottom: '0.5rem',
+        }}
+      >
+        {label}
+      </p>
+      <p style={{ fontSize: '0.875rem', lineHeight: 1.45, color: 'var(--color-foreground, #fafafa)' }}>
+        {value}
+      </p>
+      {detail && (
+        <p style={{ marginTop: '0.25rem', fontSize: '0.8125rem', color: 'var(--color-muted-foreground, #a1a1aa)' }}>
+          {detail}
+        </p>
+      )}
+    </div>
+  );
+}
+
 export default function HeroSection() {
   const { ref: containerRef, aspect } = useContainerSize();
 
   const isMobilePortrait = useMediaQuery('(max-width: 640px) and (orientation: portrait)');
   const isTabletPortrait = useMediaQuery('(min-width: 641px) and (max-width: 1024px) and (orientation: portrait)');
   const isShortScreen = useMediaQuery('(max-height: 600px)');
+  const isWideHero = useMediaQuery('(min-width: 1152px) and (min-height: 700px)');
 
   const preset = getPreset(aspect);
 
@@ -177,6 +211,28 @@ export default function HeroSection() {
             )}
           </div>
         </div>
+
+        {isWideHero && (
+          <div
+            style={{
+              position: 'absolute',
+              right: '1.5rem',
+              top: '50%',
+              transform: 'translateY(-50%)',
+              width: '17rem',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '1.5rem',
+              paddingLeft: '1.25rem',
+              borderLeft: '1px solid var(--color-border, #27272a)',
+              textAlign: 'left',
+            }}
+          >
+            <HeroFact label="Currently" value={cv.experience[0].role} detail={cv.experience[0].org} />
+            <HeroFact label="Focus" value={cv.heroFocus} />
+            <HeroFact label="Status" value={cv.availabilityShort} />
+          </div>
+        )}
       </div>
     </section>
   );
