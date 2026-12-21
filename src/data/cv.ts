@@ -39,6 +39,7 @@ export interface Cv {
   website: string;
   links: CvLink[];
   summary: string;
+  description: string;
   experience: CvExperience[];
   projects: CvProject[];
   education: CvEducation;
@@ -62,7 +63,9 @@ export const cv = {
     { label: 'profill.link/ekajaya740', href: 'https://profill.link/ekajaya740' },
   ],
   summary:
-    'Full-stack engineer building production web applications with Spring Boot, Node.js, and React/Next.js. Work covers backend architecture, authentication, concurrency, analytics, and cloud infrastructure. Runs AI coding agents with repo rules, issue-to-code planning, isolated worktrees, and review gates; on Profill.link that setup has 642 recorded sessions across 3 apps and 15 packages.',
+    'Full-stack engineer building production web applications with Spring Boot, Node.js, and React/Next.js. Work covers backend architecture, authentication, concurrency, analytics, and cloud infrastructure. Runs AI coding agents with repo rules, issue-to-code planning, isolated worktrees, and review gates.',
+  description:
+    'Full-stack engineer building production web apps with Spring Boot, Node.js, and React/Next.js. Backend architecture, auth, concurrency, and analytics.',
   experience: [
     {
       role: 'Fullstack Web Developer',
@@ -105,7 +108,7 @@ export const cv = {
         'Deployed across Cloudflare Workers, Railway, Neon (PostgreSQL + TimescaleDB), and Upstash (Redis/queue) with multi-environment configuration',
         'Implemented analytics tracking using TimescaleDB to efficiently store and query time-series data such as visits, link clicks, and geographic activity',
         'Developed and maintained a full CI/CD pipeline using GitHub Actions, automating build and deployment workflows',
-        'Runs AI coding agents across 3 apps and 15 packages, with 642 recorded sessions, repo rules, review gates, and one worktree plus Postgres per branch',
+        'Uses AI coding agents for the Profill build, with repo rules, review gates, and one worktree plus Postgres per branch',
         'Collaborated with non-technical stakeholders to align product features with business needs',
       ],
     },

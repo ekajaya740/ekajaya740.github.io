@@ -3,12 +3,11 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { cv } from '@/data/cv';
 import '@/styles/print.css';
 
-const description = `${cv.title} — ${cv.summary.slice(0, 150)}`;
 const actionClass =
   'inline-flex min-h-[44px] items-center justify-center rounded-md border border-border px-5 py-2.5 font-mono text-xs transition-colors hover:border-foreground hover:bg-secondary';
 ---
 
-<BaseLayout title={`CV — ${cv.name}`} description={description} chrome={false}>
+<BaseLayout title={`CV — ${cv.name}`} description={cv.description} chrome={false}>
   <div class="cv-actions mx-auto flex max-w-4xl flex-wrap items-center gap-3 px-6 pt-8">
     <a href="/" class={actionClass}>← Back to site</a>
     <a href="/cv.png" download="i-putu-ekajaya-cv.png" class={actionClass}>Download image</a>
