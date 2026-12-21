@@ -153,6 +153,13 @@ function HeatCard() {
   );
 }
 
+function truncateAtWord(text: string, limit: number) {
+  if (text.length <= limit) return text;
+  const cut = text.slice(0, limit);
+  const boundary = cut.lastIndexOf(' ');
+  return `${(boundary > 0 ? cut.slice(0, boundary) : cut).trimEnd()}…`;
+}
+
 /** Typographic card: blog posts and any other route without a bespoke treatment. */
 function TypographicCard({
   eyebrow,
@@ -164,10 +171,7 @@ function TypographicCard({
   description?: string;
 }) {
   const size = title.length > 90 ? 50 : title.length > 55 ? 62 : 76;
-  const desc =
-    description && description.length > 150
-      ? `${description.slice(0, 147).trimEnd()}...`
-      : description;
+  const desc = description ? truncateAtWord(description, 150) : description;
 
   return (
     <div
