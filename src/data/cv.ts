@@ -63,7 +63,7 @@ export const cv = {
     { label: 'profill.link/ekajaya740', href: 'https://profill.link/ekajaya740' },
   ],
   summary:
-    'Full-stack engineer focused on backend architecture, authentication, concurrency, analytics, and cloud infrastructure. Builds web apps with Spring Boot, Node.js, and React/Next.js. Runs coding agents with repo rules, issue-to-code planning, isolated worktrees, and review gates.',
+    'Full-stack engineer focused on backend architecture, authentication, concurrency, analytics, and cloud infrastructure. Builds web apps with Spring Boot, Node.js, and React/Next.js. Open to remote full-stack, backend, or software engineering roles. Runs coding agents with repo rules, issue-to-code planning, isolated worktrees, and review gates.',
   description:
     'Full-stack engineer in Bali. Builds web apps with Spring Boot, Node.js, and React/Next.js, mostly on the backend. Runs coding agents with repo rules and review gates.',
   experience: [
@@ -131,7 +131,7 @@ export const cv = {
   skills: [
     {
       category: 'Languages',
-      items: ['Java', 'TypeScript', 'JavaScript', 'Ruby', 'SQL'],
+      items: ['Java', 'TypeScript', 'JavaScript', 'Go (Golang)', 'Ruby', 'SQL'],
     },
     {
       category: 'Frontend',
@@ -139,7 +139,7 @@ export const cv = {
     },
     {
       category: 'Backend',
-      items: ['Spring Boot', 'Node.js', 'Hono', 'Fiber', 'Ruby on Rails'],
+      items: ['Spring Boot', 'Node.js', 'Hono', 'Fiber', 'Ruby on Rails', 'REST APIs'],
     },
     {
       category: 'Database',
@@ -174,6 +174,6 @@ export const cv = {
   ],
   development: [
     'DevOps fundamentals (CI/CD, Docker, Kubernetes)',
-    'Coding agents and MCP in delivery workflows',
+    'Coding agents in delivery workflows',
   ],
 } satisfies Cv;
