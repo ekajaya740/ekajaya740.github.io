@@ -21,6 +21,11 @@ Three React islands add behavior: the shader hero loads only in the browser, the
 hydrate when idle, and the blog tag filter hydrates when visible. Everything else is server-rendered
 HTML. There are no analytics or tracking scripts.
 
+Every page renders the shared Astro navbar. It stays hidden while the homepage hero is visible,
+appears after the hero scrolls out, and shows immediately on the CV, blog, and 404 pages. Every
+page except the lean 404 also renders the footer, which lists the full name, site links, and
+GitHub, LinkedIn, Profill.link, and email. The CV link is in the navbar, not the footer.
+
 ## Pages and generated files
 
 | Path | Source | What it is |
@@ -83,10 +88,11 @@ src/
     sections/            React home sections: About, Experience, Projects, Skills, Contact
     react/               HomeSections island, HeroSection, BlogFilter, TracingBeam, shaders
     seo/                 Head, JsonLd, PersonSchema
+    Navbar.astro         Shared navbar; hidden while the homepage hero is visible
   content/blog/          MDX and Markdown posts
   data/cv.ts             Profile source for landing, CV, schema, metadata, llms.txt
   hooks/                 useMediaQuery, useContainerSize
-  layouts/BaseLayout.astro
+  layouts/BaseLayout.astro  Navbar, scroll progress, footer, shared metadata
   lib/
     cv/renderer.tsx      Takumi CV image renderer
     og/renderer.tsx      Open Graph image renderer
@@ -141,7 +147,9 @@ deliberately; `main` is production.
 `bun run build` is the only automated check. There is no test runner and no linter. After a change
 that affects a page, also check it in `bun run preview`:
 
-- Home at desktop and 390px wide.
+- Home at desktop and 390px wide. The navbar is hidden over the hero and appears after scrolling past it.
+- `/cv/`, `/blog/`, and the 404 page show the navbar; the CV page keeps the site footer.
+- Footer shows the full name and no CV link.
 - `/cv/` on screen, then Print / Save as PDF at A4.
 - `dist/llms.txt`, `dist/sitemap.xml`, `dist/rss.xml`, and `dist/cv.png` exist.
 - Blog index filter and a post page.

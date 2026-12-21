@@ -18,7 +18,8 @@ src/
       shaders/WoeHeatmap.tsx    # shader, rendered inside HeroSection.tsx
     seo/         # Head.astro, JsonLd.astro, PersonSchema.astro
     ui/          # shadcn/ui components
-  layouts/BaseLayout.astro   # scroll progress, imports global.css
+    Navbar.astro # shared navbar; Astro + inline script, not an island
+  layouts/BaseLayout.astro   # navbar, scroll progress, footer, imports global.css
   pages/
     index.astro              # homepage, assembles every section
     cv.astro                 # formal CV sheet in the site shell + print/download actions
@@ -41,6 +42,13 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
 
 ## Rules
 
+- **The navbar and footer are Astro, not islands.** `Navbar.astro` renders on every page and
+  takes its links from `src/lib/navigation.ts`. On the homepage it is hidden while `#hero` is
+  in view and appears once the hero scrolls out, driven by an inline scroll listener (the hero
+  mounts client-side, so the listener falls back to the viewport height); on every other page,
+  including 404, it is visible immediately. `BaseLayout.astro` owns the
+  footer, which shows the full name, site links, and socials, and intentionally omits the CV
+  link — the navbar owns CV.
 - **Homepage islands: two. Everything else is `.astro`.** `HeroSection` is `client:only`
   because the shader needs WebGL. `HomeSections` composes About → Contact and is `client:idle`,
   so the sections server-render and hydrate after the main thread is idle. `/blog` adds one

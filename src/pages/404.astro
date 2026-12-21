@@ -1,11 +1,12 @@
 ---
 import '@/styles/global.css';
 import Head from '@/components/seo/Head.astro';
+import Navbar from '@/components/Navbar.astro';
 ---
 
 <!--
-  404 is deliberately lean: it imports global.css + Head only.
-  BaseLayout would drag in the scroll-progress bar and the Person JSON-LD — all dead weight on an error page.
+  404 stays lean: global.css, Head, and the shared Navbar only.
+  BaseLayout would drag in the scroll-progress bar, footer, and Person JSON-LD — dead weight on an error page.
 -->
 <html lang="en" dir="ltr">
   <head>
@@ -16,6 +17,7 @@ import Head from '@/components/seo/Head.astro';
     />
   </head>
   <body class="min-h-screen flex items-center justify-center px-6">
+    <Navbar />
     <main class="max-w-3xl w-full">
       <p class="font-mono text-xs tracking-[0.3em] text-accent mb-3">ERROR 404</p>
       <h1 class="font-[family-name:var(--font-display)] text-4xl md:text-6xl font-bold text-foreground text-balance">

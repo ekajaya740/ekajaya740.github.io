@@ -142,11 +142,11 @@ export const cv = {
       period: 'Jan — May 2024',
       description:
         'Web-based information system for CV. Khris Production, from UI/UX design to deployment.',
-      stack: ['Next.js', 'TypeScript', 'Fiber', 'Google Cloud Run'],
+      stack: ['Next.js', 'TypeScript', 'Google Cloud Run'],
       highlights: [
         'Led development of a web-based information system for CV. Khris Production, from UI/UX design to deployment',
         'Built the frontend with Next.js, TypeScript, and React Hook Form',
-        'Built the backend API with Go (Fiber) and connected it to the frontend over REST',
+        'Built the backend API and connected it to the frontend over REST',
         'Set up GitHub Actions CI/CD and deployed containerized services to Google Cloud Run',
       ],
     },
@@ -161,7 +161,7 @@ export const cv = {
   skills: [
     {
       category: 'Languages',
-      items: ['Java', 'TypeScript', 'JavaScript', 'Go (Golang)', 'Ruby', 'SQL'],
+      items: ['Java', 'TypeScript', 'JavaScript', 'Ruby', 'SQL'],
     },
     {
       category: 'Frontend',
@@ -169,7 +169,7 @@ export const cv = {
     },
     {
       category: 'Backend',
-      items: ['Spring Boot', 'Node.js', 'Hono', 'Fiber', 'Ruby on Rails', 'REST APIs'],
+      items: ['Spring Boot', 'Node.js', 'Hono', 'Ruby on Rails', 'REST APIs'],
     },
     {
       category: 'Database',

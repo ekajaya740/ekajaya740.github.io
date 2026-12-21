@@ -2,6 +2,9 @@
 import '@/styles/global.css';
 import Head from '@/components/seo/Head.astro';
 import PersonSchema from '@/components/seo/PersonSchema.astro';
+import Navbar from '@/components/Navbar.astro';
+import { cv } from '@/data/cv';
+import { siteNavigation } from '@/lib/navigation';
 
 export interface Props {
   title: string;
@@ -10,7 +13,8 @@ export interface Props {
   publishedTime?: string;
   modifiedTime?: string;
   /** Set false on pages without the home sections (e.g. blog posts) so the
-   *  scroll bar and its inline script are not rendered. */
+   *  scroll progress bar and its inline script are not rendered. The navbar
+   *  and footer still render. */
   chrome?: boolean;
   /** Set false when the page should not show the site footer. */
   footer?: boolean;
@@ -25,6 +29,11 @@ const {
   chrome = true,
   footer = true,
 } = Astro.props;
+
+const { sections, pages, socials } = siteNavigation(Astro.url.pathname);
+// The CV link lives in the navbar only; the footer intentionally omits it.
+const footerPages = pages.filter((page) => page.label !== 'CV');
+const year = new Date().getFullYear();
 ---
 
 <html lang="en" dir="ltr">
@@ -73,6 +82,8 @@ const {
       Skip to main content
     </a>
 
+    <Navbar />
+
     {chrome && (
     <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-accent z-50 transition-transform duration-150 origin-left scale-x-0" />
     )}
@@ -82,13 +93,53 @@ const {
     </main>
 
     {footer && (
-    <footer class="py-8 px-6 border-t border-border text-center">
-      <p class="text-sm text-muted-foreground font-mono">
-        © <time datetime={new Date().getFullYear()}>{new Date().getFullYear()}</time>
-        <a href="https://github.com/ekajaya740" class="text-foreground hover:text-accent transition-colors">ekajaya740</a>
-        <span aria-hidden="true"> · </span>
-        <a href="/cv/" class="text-foreground hover:text-accent transition-colors">CV</a>.
-      </p>
+    <footer class="border-t border-border px-6 py-12">
+      <div class="mx-auto max-w-6xl">
+        <div class="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+          <div class="max-w-sm">
+            <p class="font-[family-name:var(--font-display)] text-xl font-bold text-foreground">
+              {cv.name}
+            </p>
+            <p class="mt-3 text-sm text-muted-foreground leading-relaxed">
+              {cv.availability}
+            </p>
+          </div>
+          <nav class="grid grid-cols-2 gap-10 sm:gap-16" aria-label="Footer">
+            <div>
+              <p class="font-mono text-xs text-muted-foreground tracking-[0.2em] uppercase">Site</p>
+              <ul class="mt-4 space-y-2">
+                {[...sections, ...footerPages].map((link) => (
+                  <li>
+                    <a href={link.href} class="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p class="font-mono text-xs text-muted-foreground tracking-[0.2em] uppercase">Links</p>
+              <ul class="mt-4 space-y-2">
+                {socials.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      target={link.external ? '_blank' : undefined}
+                      rel={link.external ? 'noopener noreferrer' : undefined}
+                      class="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {link.label}{link.external && <span aria-hidden="true"> ↗</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </nav>
+        </div>
+        <div class="mt-10 border-t border-border pt-6">
+          <p class="font-mono text-xs text-muted-foreground">{`© ${year} ${cv.name}.`}</p>
+        </div>
+      </div>
     </footer>
     )}
 

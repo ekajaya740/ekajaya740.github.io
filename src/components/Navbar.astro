@@ -1,0 +1,176 @@
+---
+import { cv } from '@/data/cv';
+import { siteNavigation } from '@/lib/navigation';
+
+const isHome = Astro.url.pathname === '/';
+const { sections, pages } = siteNavigation(Astro.url.pathname);
+const mobileLinks = [...sections, ...pages];
+---
+
+<header
+  id="site-nav"
+  class:list={[
+    'site-nav fixed inset-x-0 top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md',
+    { 'is-home': isHome },
+  ]}
+>
+  <nav class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-6" aria-label="Primary">
+    <a
+      href="/"
+      class="font-mono text-xs tracking-[0.2em] text-foreground transition-colors hover:text-accent"
+      aria-label={`${cv.name} — home`}
+    >
+      {cv.nameLines[0].toUpperCase()}
+    </a>
+
+    <div class="hidden items-center gap-5 md:flex">
+      {sections.map((link) => (
+        <a
+          href={link.href}
+          class="font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase transition-colors hover:text-foreground"
+        >
+          {link.label}
+        </a>
+      ))}
+      <span class="h-4 w-px bg-border" aria-hidden="true"></span>
+      {pages.map((link) => (
+        <a
+          href={link.href}
+          class="font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase transition-colors hover:text-foreground"
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+
+    <details class="mobile-menu relative md:hidden">
+      <summary class="cursor-pointer list-none rounded-md border border-border px-3 py-2 font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase transition-colors hover:border-foreground hover:text-foreground">
+        Menu
+      </summary>
+      <div class="absolute right-0 mt-2 w-52 rounded-md border border-border bg-card p-2 shadow-xl">
+        <ul class="flex flex-col">
+          {mobileLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="block rounded px-3 py-2 font-mono text-xs tracking-[0.1em] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </details>
+  </nav>
+</header>
+
+<style>
+  .site-nav {
+    transition: transform 0.25s ease, opacity 0.25s ease, visibility 0.25s;
+  }
+
+  .site-nav.is-home:not(.is-visible) {
+    transform: translateY(-110%);
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-nav {
+      transition: none;
+    }
+  }
+
+  @media print {
+    .site-nav {
+      display: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const init = () => {
+      const nav = document.getElementById('site-nav');
+      if (!nav) return;
+
+      const details = nav.querySelector('.mobile-menu');
+      if (details) {
+        details.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => details.removeAttribute('open'));
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && details.open) {
+            details.removeAttribute('open');
+            details.querySelector('summary')?.focus();
+          }
+        });
+
+        document.addEventListener('click', (event) => {
+          if (details.open && event.target instanceof Node && !details.contains(event.target)) {
+            details.removeAttribute('open');
+          }
+        });
+      }
+
+      if (!nav.classList.contains('is-home')) return;
+
+      // The client:only hero mounts after load and pushes SSR sections down, so
+      // a browser hash jump on a fresh page lands too high. Re-apply it once
+      // the hero is mounted.
+      const returnToHash = () => {
+        if (!window.location.hash) return;
+        const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+        target?.scrollIntoView({ behavior: 'instant', block: 'start' });
+      };
+
+      const update = () => {
+        const hero = document.getElementById('hero');
+        // `section[id]` scroll-margin leaves the last 64px of the hero above an
+        // anchored section; treat that as past the hero so nav links stay visible.
+        const passed = hero
+          ? hero.getBoundingClientRect().bottom <= nav.offsetHeight + 8
+          : window.scrollY >= window.innerHeight;
+        nav.classList.toggle('is-visible', passed);
+      };
+
+      let ticking = false;
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          update();
+        });
+      };
+
+      returnToHash();
+      update();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+
+      // The hero is client:only; re-check once it mounts (e.g. deep link to an anchor).
+      if (!document.getElementById('hero')) {
+        const mountObserver = new MutationObserver(() => {
+          if (!document.getElementById('hero')) return;
+          mountObserver.disconnect();
+          returnToHash();
+          update();
+        });
+        mountObserver.observe(document.body, { childList: true, subtree: true });
+      }
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init, { once: true });
+    } else {
+      init();
+    }
+  })();
+</script>
