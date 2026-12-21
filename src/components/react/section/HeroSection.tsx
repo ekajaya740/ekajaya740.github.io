@@ -111,7 +111,7 @@ export default function HeroSection() {
           pointerEvents: 'none',
         }}
       >
-        <div style={{ textAlign: 'left', pointerEvents: 'auto', maxWidth: '42rem' }}>
+        <div style={{ textAlign: 'left', pointerEvents: 'auto', width: '100%', maxWidth: '42rem' }}>
           <p
             style={{
               fontFamily: 'var(--font-mono)',
@@ -148,7 +148,7 @@ export default function HeroSection() {
               lineHeight: 1.625,
             }}
           >
-            Building production-ready web applications with Spring Boot, Node.js, Next.js, Astro, and cloud-native infrastructure.
+            I build production web apps with Spring Boot, Node.js, Next.js, and Astro. I also run coding agents on these projects, with repo rules, isolated worktrees, and review gates.
           </p>
 
           <div style={{ marginTop: '2rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>

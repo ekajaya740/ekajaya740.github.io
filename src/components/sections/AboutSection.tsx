@@ -15,21 +15,20 @@ export function AboutSection() {
         <header className="mb-12">
           <p className="font-mono text-xs tracking-[0.3em] text-accent mb-3">ABOUT</p>
           <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-5xl font-bold text-foreground text-balance">
-            I build things that scale.
+            Full-stack, mostly backend.
           </h2>
         </header>
 
         <div className="space-y-6 text-muted-foreground leading-relaxed text-pretty">
           <p>
-            Full-stack engineer focused on building scalable, production-ready web applications,
-            with strong expertise in backend systems and cloud-native infrastructure. Experienced
-            in designing and delivering end-to-end products using Spring Boot, Node.js, and modern
-            frontend frameworks, with hands-on work in authentication, concurrency, and analytics.
+            I'm a full-stack engineer in Bali. Most of my work is backend and cloud: Spring Boot
+            and Node.js services, authentication, concurrency, analytics, and the infrastructure
+            around them. I build the frontend too, usually with Next.js or Astro.
           </p>
           <p>
-            Actively integrates AI-assisted development workflows to enhance productivity and
-            streamline software delivery. Currently based in <strong className="text-foreground">Bali, Indonesia</strong>
-            {' '}and open to remote opportunities worldwide.
+            I run coding agents as part of the delivery workflow: repo rules, issue-to-code
+            planning, isolated worktrees, and review gates. I'm open to remote roles and project
+            work.
           </p>
         </div>
 

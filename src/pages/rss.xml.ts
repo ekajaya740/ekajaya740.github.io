@@ -7,7 +7,7 @@ export async function GET(context: { site: string | URL | undefined; }) {
 
   return rss({
     title: 'Work of Ekajaya',
-    description: 'Thoughts on engineering, systems, and building things that matter.',
+    description: 'Notes on engineering, systems, and running coding agents on real projects.',
     site: context.site || 'https://workofekajaya.com',
     items: published.map((post) => ({
       title: post.data.title,

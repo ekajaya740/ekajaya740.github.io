@@ -1,7 +1,7 @@
 # I Putu Ekajaya Awidya Putra — Full-Stack Engineer
 
 ## Overview
-This is the portfolio website of I Putu Ekajaya Awidya Putra, a full-stack engineer from Bali, Indonesia, specializing in building scalable, production-ready web applications with modern backend systems and cloud-native infrastructure.
+Portfolio of I Putu Ekajaya Awidya Putra, a full-stack engineer in Bali, Indonesia. He builds web apps with Spring Boot, Node.js, and Next.js, mostly on the backend, and runs coding agents with repo rules and review gates.
 
 ## Key Pages
 - Home: https://workofekajaya.com
@@ -14,7 +14,6 @@ This is the portfolio website of I Putu Ekajaya Awidya Putra, a full-stack engin
 - GitHub: https://github.com/ekajaya740
 - LinkedIn: https://linkedin.com/in/ekajaya740
 - Digital Profile: https://profill.link/ekajaya740
-- Phone: +62 878-6411-1394
 
 ## Expertise
 - Backend: Spring Boot (Java), Node.js (Hono), Fiber
@@ -34,8 +33,8 @@ This is the portfolio website of I Putu Ekajaya Awidya Putra, a full-stack engin
 - Junior Software Developer Intern at Geonet.me (Mar – Jun 2023)
 
 ## Notable Projects
-- Profill.link: High-performance digital identity platform (Astro + Hono, Cloudflare Workers, TimescaleDB analytics)
-- Confection Information System: Full-stack web app (Next.js + Fiber, deployed to Google Cloud Run)
+- Profill.link: Digital identity platform (Astro + Hono, Cloudflare Workers, TimescaleDB analytics)
+- Confection Information System: Web app (Next.js + Go Fiber, deployed to Google Cloud Run)
 
 ## Education
 - Bachelor of Information Systems, Stikom Bali Institute of Technology and Business (GPA 3.79/4.0, 2020 — 2024)

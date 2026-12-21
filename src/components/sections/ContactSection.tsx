@@ -39,7 +39,7 @@ export function ContactSection() {
         </header>
 
         <p className="text-muted-foreground mb-8 max-w-lg leading-relaxed text-pretty">
-          I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Based in Bali, Indonesia — available worldwide.
+          I'm open to remote full-stack roles and project work, and based in Bali, Indonesia.
         </p>
 
         <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">

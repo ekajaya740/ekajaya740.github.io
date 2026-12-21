@@ -7,14 +7,14 @@ const projects = [
     href: 'https://profill.link',
     period: 'Aug 2025 — Present',
     description:
-      'High-performance, customizable digital identity platform supporting multi-language profiles, dynamic theming, and contact-sharing features.',
+      'Digital identity platform with multi-language profiles, custom themes, and contact sharing.',
     stack: ['Astro', 'Hono', 'PostgreSQL', 'TimescaleDB', 'Redis', 'Cloudflare Workers'],
   },
   {
     name: 'Confection Information System',
     period: 'Jan — May 2024',
     description:
-      'End-to-end web-based information system for CV. Khris Production, from UI/UX design to deployment.',
+      'Web-based information system for CV. Khris Production, from UI/UX design to deployment.',
     stack: ['Next.js', 'TypeScript', 'Fiber', 'Google Cloud Run'],
   },
 ];
