@@ -1,23 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import { Button } from '@ui-sdk/react/button';
-
-const projects = [
-  {
-    name: 'Profill.link',
-    href: 'https://profill.link',
-    period: 'Aug 2025 — Present',
-    description:
-      'Digital identity platform with multi-language profiles, custom themes, and contact sharing.',
-    stack: ['Astro', 'Hono', 'PostgreSQL', 'TimescaleDB', 'Redis', 'Cloudflare Workers'],
-  },
-  {
-    name: 'Confection Information System',
-    period: 'Jan — May 2024',
-    description:
-      'Web-based information system for CV. Khris Production, from UI/UX design to deployment.',
-    stack: ['Next.js', 'TypeScript', 'Fiber', 'Google Cloud Run'],
-  },
-];
+import { cv } from '@/data/cv';
 
 export function ProjectsSection() {
   return (
@@ -31,7 +14,7 @@ export function ProjectsSection() {
         </header>
 
         <div className="space-y-8">
-          {projects.map((project) => (
+          {cv.projects.map((project) => (
             <article
               key={project.name}
               className="group p-6 md:p-8 border border-border rounded-xl hover:border-accent transition-colors"

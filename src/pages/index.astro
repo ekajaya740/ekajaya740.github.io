@@ -2,9 +2,10 @@
 import Layout from '@/layouts/BaseLayout.astro';
 import HeroSection from '@/components/react/section/HeroSection.tsx';
 import HomeSections from '@/components/react/HomeSections';
+import { cv } from '@/data/cv';
 ---
 
-<Layout title="I Putu Ekajaya — Full-Stack Engineer" description="Full-stack developer at PT SUM Digital Konsultan. Builds with Spring Boot, Node.js, Next.js, and Astro. Creator of Profill.link. Runs coding agents with review gates.">
+<Layout title={`${cv.name} — ${cv.title}`} description={cv.description}>
   <HeroSection client:only="react" />
   <HomeSections client:idle />
 </Layout>

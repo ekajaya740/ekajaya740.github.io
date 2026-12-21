@@ -1,5 +1,6 @@
 ---
 import { getImagePath } from 'astro-takumi';
+import { cv } from '@/data/cv';
 
 export interface Props {
   title: string;
@@ -14,7 +15,7 @@ export interface Props {
 
 const {
   title,
-  description = 'Full-stack engineer building web apps with Spring Boot, Node.js, and Next.js.',
+  description = cv.description,
   canonical,
   type = 'website',
   publishedTime,
@@ -37,7 +38,7 @@ const imageURL = getImagePath({ url: Astro.url, site: Astro.site, format: 'webp'
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalURL} />
 
-<meta name="author" content="I Putu Ekajaya Awidya Putra" />
+<meta name="author" content={cv.name} />
 <meta
   name="robots"
   content={indexable

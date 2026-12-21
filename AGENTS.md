@@ -39,6 +39,9 @@ The site lives at the repo root. Paths in `docs/agents/` are relative to the roo
   before shipping any string a user reads: UI labels, headings, buttons, empty states, errors,
   metadata, alt text, blog posts, case studies, and CV text. `docs/agents/content.md` owns the
   scope and exclusions.
+- **Profile content lives in `src/data/cv.ts`.** The landing sections, `/cv/`, Person schema,
+  page metadata, and `/llms.txt` read from it. Edit the profile once there; do not add parallel
+  experience, project, or skills arrays in components. `docs/agents/content.md`
 - **Prove it with `bun run build`.** There is no test runner and no linter; the build is the only
   mechanical proof. A claim that something works names the command output that shows it.
 - **One instance at a time.** At most one dev server or preview, and one browser tab at a time

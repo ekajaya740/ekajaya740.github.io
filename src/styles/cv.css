@@ -5,10 +5,10 @@
 
 .cv-page {
   min-height: 100vh;
-  padding-bottom: 3rem;
-  background: #f4f4f2;
-  color: #111;
-  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  padding-bottom: 4rem;
+  background: var(--color-background, #141414);
+  color: var(--color-foreground, #f5f5f5);
+  font-family: var(--font-sans);
 }
 
 .cv-actions {
@@ -17,7 +17,7 @@
   gap: 0.75rem;
   max-width: 900px;
   margin: 0 auto;
-  padding: 2rem 1.5rem 0;
+  padding: 3rem 1.5rem 0;
 }
 
 .cv-action {
@@ -26,54 +26,59 @@
   justify-content: center;
   min-height: 44px;
   padding: 0.65rem 1rem;
-  border: 1px solid #bbb;
-  border-radius: 2px;
-  background: #fff;
-  color: #111;
-  font-family: inherit;
-  font-size: 0.85rem;
+  border: 1px solid var(--color-border, #2e2e2e);
+  border-radius: 6px;
+  background: var(--color-card, #1c1c1c);
+  color: var(--color-foreground, #f5f5f5);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   text-decoration: none;
   cursor: pointer;
-  transition: border-color 150ms ease;
+  transition: border-color 150ms ease, color 150ms ease;
 }
 
 .cv-action:hover {
-  border-color: #111;
+  border-color: var(--color-accent, #dd0303);
+  color: var(--color-foreground, #f5f5f5);
 }
 
 .cv-action-primary {
-  border-color: #111;
-  background: #111;
-  color: #fff;
+  border-color: var(--color-foreground, #f5f5f5);
+  background: var(--color-foreground, #f5f5f5);
+  color: var(--color-background, #141414);
 }
 
 .cv-action-primary:hover {
-  border-color: #333;
-  background: #333;
+  border-color: var(--color-accent, #dd0303);
+  background: var(--color-foreground, #f5f5f5);
+  color: var(--color-background, #141414);
 }
 
 .cv-action-note {
   max-width: 900px;
   margin: 0.75rem auto 0;
   padding: 0 1.5rem;
-  color: #555;
-  font-size: 0.8rem;
+  color: var(--color-muted-foreground, #a0a0a0);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
 }
 
 .cv-action:focus-visible {
-  outline: 2px solid #111;
+  outline: 2px solid var(--color-accent, #dd0303);
   outline-offset: 2px;
 }
 
 .cv-sheet {
   max-width: 900px;
-  margin: 1.5rem auto 0;
+  margin: 1.5rem auto 4rem;
   padding: 3rem;
   border: 1px solid #d4d4d4;
   background: #fff;
   color: #111;
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
   font-size: 0.96rem;
   line-height: 1.5;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
 }
 
 .cv-header {
@@ -242,7 +247,7 @@
 
 @media (max-width: 700px) {
   .cv-actions {
-    padding: 1.25rem 1rem 0;
+    padding: 1.5rem 1rem 0;
   }
 
   .cv-action-note {
@@ -250,7 +255,7 @@
   }
 
   .cv-sheet {
-    margin-top: 1rem;
+    margin: 1rem auto 2rem;
     padding: 1.5rem;
   }
 
@@ -276,6 +281,11 @@
     color: #000 !important;
   }
 
+  body > footer,
+  #scroll-progress {
+    display: none !important;
+  }
+
   .cv-page {
     min-height: auto;
     padding: 0;
@@ -292,6 +302,7 @@
     margin: 0;
     padding: 0;
     border: 0;
+    box-shadow: none;
     font-size: 9.4pt;
     line-height: 1.35;
   }

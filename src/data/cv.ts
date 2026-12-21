@@ -15,6 +15,8 @@ export interface CvProject {
   name: string;
   period: string;
   href?: string;
+  description: string;
+  stack: string[];
   highlights: string[];
 }
 
@@ -33,13 +35,18 @@ export interface CvEducation {
 
 export interface Cv {
   name: string;
+  nameLines: [string, string];
   title: string;
   location: string;
+  locationShort: string;
   email: string;
   website: string;
   links: CvLink[];
   summary: string;
   description: string;
+  heroIntro: string;
+  availability: string;
+  featuredSkills: string[];
   experience: CvExperience[];
   projects: CvProject[];
   education: CvEducation;
@@ -50,10 +57,14 @@ export interface Cv {
   development: string[];
 }
 
+// Canonical professional profile. The landing sections, CV page, CV image,
+// Person schema, page metadata, and /llms.txt all read from this object.
 export const cv = {
   name: 'I Putu Ekajaya Awidya Putra',
+  nameLines: ['I Putu Ekajaya', 'Awidya Putra'],
   title: 'Full-Stack Engineer',
   location: 'Tabanan, Bali, Indonesia',
+  locationShort: 'Bali, Indonesia',
   email: 'ekajaya740@gmail.com',
   website: 'workofekajaya.com',
   links: [
@@ -66,6 +77,19 @@ export const cv = {
     'Full-stack engineer focused on backend architecture, authentication, concurrency, analytics, and cloud infrastructure. Builds web apps with Spring Boot, Node.js, and React/Next.js. Open to remote full-stack, backend, or software engineering roles. Runs coding agents with repo rules, issue-to-code planning, isolated worktrees, and review gates.',
   description:
     'Full-stack engineer in Bali. Builds web apps with Spring Boot, Node.js, and React/Next.js, mostly on the backend. Runs coding agents with repo rules and review gates.',
+  heroIntro:
+    'I build production web apps with Spring Boot, Node.js, Next.js, and Astro. I also run coding agents on these projects, with repo rules, isolated worktrees, and review gates.',
+  availability:
+    'Open to remote full-stack roles and project work. Based in Bali, Indonesia.',
+  featuredSkills: [
+    'Spring Boot',
+    'Node.js',
+    'Next.js',
+    'Astro',
+    'TypeScript',
+    'PostgreSQL',
+    'Docker',
+  ],
   experience: [
     {
       role: 'Fullstack Web Developer',
@@ -99,7 +123,10 @@ export const cv = {
     {
       name: 'Profill.link',
       period: 'Aug 2025 — Present',
-      href: 'https://profill.link/ekajaya740',
+      href: 'https://profill.link',
+      description:
+        'Digital identity platform with multi-language profiles, custom themes, and contact sharing.',
+      stack: ['Astro', 'Hono', 'PostgreSQL', 'TimescaleDB', 'Redis', 'Cloudflare Workers'],
       highlights: [
         'Built a digital identity platform with multi-language profiles, custom themes, and contact sharing',
         'Split the system into an Astro frontend and a Hono backend',
@@ -113,6 +140,9 @@ export const cv = {
     {
       name: 'Website-based Confection Information System',
       period: 'Jan — May 2024',
+      description:
+        'Web-based information system for CV. Khris Production, from UI/UX design to deployment.',
+      stack: ['Next.js', 'TypeScript', 'Fiber', 'Google Cloud Run'],
       highlights: [
         'Led development of a web-based information system for CV. Khris Production, from UI/UX design to deployment',
         'Built the frontend with Next.js, TypeScript, and React Hook Form',

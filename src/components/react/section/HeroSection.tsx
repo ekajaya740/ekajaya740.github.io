@@ -3,6 +3,7 @@ import { Button } from '@ui-sdk/react/button';
 import { WoeHeatmap, type WoeHeatmapProps } from '../shaders/WoeHeatmap';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useContainerSize } from '../../../hooks/useContainerSize';
+import { cv } from '@/data/cv';
 
 const primaryCtaStyle: CSSProperties = {
   padding: '0.75rem 1.5rem',
@@ -121,7 +122,7 @@ export default function HeroSection() {
               marginBottom: '0.75rem',
             }}
           >
-            FULL-STACK ENGINEER — BALI, INDONESIA
+            {cv.title.toUpperCase()} — {cv.locationShort.toUpperCase()}
           </p>
 
           <h1
@@ -134,9 +135,9 @@ export default function HeroSection() {
               color: 'var(--color-foreground, #fafafa)',
             }}
           >
-            I Putu Ekajaya
+            {cv.nameLines[0]}
             <br />
-            Awidya Putra
+            {cv.nameLines[1]}
           </h1>
 
           <p
@@ -148,7 +149,7 @@ export default function HeroSection() {
               lineHeight: 1.625,
             }}
           >
-            I build production web apps with Spring Boot, Node.js, Next.js, and Astro. I also run coding agents on these projects, with repo rules, isolated worktrees, and review gates.
+            {cv.heroIntro}
           </p>
 
           <div style={{ marginTop: '2rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>

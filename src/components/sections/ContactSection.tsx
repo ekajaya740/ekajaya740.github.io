@@ -8,8 +8,7 @@ import {
 } from '@ui-sdk/react/toast';
 import { Copy, Link2, Mail } from 'lucide-react';
 import { BrandIcon } from '@/components/react/BrandIcons';
-
-const email = 'ekajaya740@gmail.com';
+import { cv } from '@/data/cv';
 
 const primaryButton =
   'inline-flex items-center gap-2 px-6 py-3 min-h-[44px] bg-foreground text-background rounded-md font-mono text-sm font-medium whitespace-nowrap active:scale-[0.96] transition-transform w-fit';
@@ -19,8 +18,8 @@ const secondaryButton =
 export function ContactSection() {
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(email);
-      toast('Email copied', { description: email });
+      await navigator.clipboard.writeText(cv.email);
+      toast('Email copied', { description: cv.email });
     } catch {
       toast.error("Couldn't copy", {
         description: 'Use the Email me link instead.',
@@ -39,11 +38,11 @@ export function ContactSection() {
         </header>
 
         <p className="text-muted-foreground mb-8 max-w-lg leading-relaxed text-pretty">
-          I'm open to remote full-stack roles and project work, and based in Bali, Indonesia.
+          {cv.availability}
         </p>
 
         <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
-          <Button render={<a href={`mailto:${email}`} />} className={primaryButton}>
+          <Button render={<a href={`mailto:${cv.email}`} />} className={primaryButton}>
             <Mail size={16} />
             Email me
           </Button>

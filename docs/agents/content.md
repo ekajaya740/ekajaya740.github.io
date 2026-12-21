@@ -21,6 +21,18 @@ label may need no edit; the requirement is that it was checked.
 
 The home repo's `AGENTS.md` owns the global rule; this file owns the project scope.
 
+## Profile content
+
+`src/data/cv.ts` is the single source for the profile: name, title, location, contacts,
+summary, hero intro, availability, experience, projects, skills, education, languages,
+certifications, awards, and professional development.
+
+The landing sections, `/cv/`, the Takumi CV image, `PersonSchema`, page metadata, and the
+generated `/llms.txt` import that object. Editing `cv.ts` updates every surface; adding a
+parallel array in a component recreates the drift this replaces. Landing-only fields (`nameLines`,
+`locationShort`, `heroIntro`, `availability`, `featuredSkills`, project `description` and `stack`)
+live there too, so the homepage copy is not a second source.
+
 ## Frontmatter contract
 
 Required, or the build fails:

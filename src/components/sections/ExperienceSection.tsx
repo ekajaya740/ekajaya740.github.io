@@ -1,3 +1,4 @@
+import { cv } from '@/data/cv';
 import { TracingBeam } from '@/components/react/TracingBeam';
 import {
   Timeline,
@@ -8,36 +9,6 @@ import {
   TimelineTime,
   TimelineTitle,
 } from '@ui-sdk/react/timeline';
-
-const experiences = [
-  {
-    role: 'Fullstack Web Developer',
-    org: 'PT SUM Digital Konsultan',
-    period: 'Oct 2024 — Present',
-    dateTime: '2024-10',
-    highlights: [
-      'Worked on-site with an international client as part of their product team',
-      'Built a modular Spring Boot backend across multiple services',
-      'Added Keycloak (OIDC) authentication across the system',
-      'Built a time-based QR code system with HMAC validation to reject replayed codes',
-      'Wrote K6 concurrency tests for high-load scenarios and used them to find race conditions',
-      'Containerized the app with Docker for consistent dev and production environments',
-      'Maintained Ruby on Rails client apps, including performance work and new features',
-      'Built the frontend for a file translation service with Nuxt 3, Pinia, and Zod/Vee-Validate',
-      'Used IndexedDB and Local Storage to speed up client-side data handling',
-    ],
-  },
-  {
-    role: 'Junior Software Developer Intern',
-    org: 'Geonet.me',
-    period: 'Mar — Jun 2023',
-    dateTime: '2023-03',
-    highlights: [
-      'Migrated legacy front-end code to Next.js, TypeScript, and Tailwind CSS',
-      'Helped set up a Turborepo monorepo',
-    ],
-  },
-];
 
 export function ExperienceSection() {
   return (
@@ -52,7 +23,7 @@ export function ExperienceSection() {
 
         <TracingBeam>
           <Timeline aria-label="Work experience" className="space-y-12 pl-6 md:pl-8">
-            {experiences.map((experience) => (
+            {cv.experience.map((experience) => (
               <TimelineItem key={experience.org} className="relative group">
                 <TimelineMarker className="absolute -left-3 md:-left-4 top-2 h-1.5 w-1.5 rounded-full bg-accent" />
                 <TimelineConnector className="hidden" />

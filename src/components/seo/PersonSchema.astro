@@ -1,49 +1,42 @@
 ---
 import JsonLd from './JsonLd.astro';
+import { cv } from '@/data/cv';
+
+const sameAs = cv.links
+  .filter((link) => link.label !== cv.website)
+  .map((link) => link.href);
+const [currentJob] = cv.experience;
 
 const personData = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "I Putu Ekajaya Awidya Putra",
+  name: cv.name,
   alternateName: "Ekajaya",
-  jobTitle: "Full-Stack Engineer",
-  email: "ekajaya740@gmail.com",
-  description: "Full-stack engineer in Bali. Builds web apps with Spring Boot, Node.js, and React/Next.js, mostly on the backend. Runs coding agents with repo rules and review gates.",
+  jobTitle: cv.title,
+  email: cv.email,
+  description: cv.description,
   url: Astro.site?.toString() || "https://workofekajaya.com",
   image: new URL('/index.webp', Astro.site).toString(),
-  sameAs: [
-    "https://github.com/ekajaya740",
-    "https://profill.link/ekajaya740",
-    "https://linkedin.com/in/ekajaya740",
-  ],
+  sameAs,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Tabanan",
     addressRegion: "Bali",
     addressCountry: "Indonesia",
   },
-  knowsAbout: [
-    "Spring Boot",
-    "Node.js",
-    "Next.js",
-    "Astro",
-    "React",
-    "TypeScript",
-    "PostgreSQL",
-    "Docker",
-    "Cloud Infrastructure",
-    "DevOps",
-  ],
+  knowsAbout: [...new Set(cv.skills.flatMap((group) => group.items))],
   alumniOf: {
     "@type": "CollegeOrUniversity",
-    name: "Stikom Bali Institute of Technology and Business",
+    name: cv.education.school,
   },
-  worksFor: {
-    "@type": "Organization",
-    name: "PT SUM Digital Konsultan",
-    jobTitle: "Fullstack Web Developer",
-    startDate: "2024-10",
-  },
+  worksFor: currentJob
+    ? {
+        "@type": "Organization",
+        name: currentJob.org,
+        jobTitle: currentJob.role,
+        startDate: currentJob.dateTime,
+      }
+    : undefined,
   speaks: [
     { "@type": "Language", name: "English" },
     { "@type": "Language", name: "Indonesian" },

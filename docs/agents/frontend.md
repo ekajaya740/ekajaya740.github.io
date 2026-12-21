@@ -21,7 +21,7 @@ src/
   layouts/BaseLayout.astro   # scroll progress, imports global.css
   pages/
     index.astro              # homepage, assembles every section
-    cv.astro                 # formal CV document + print/download actions
+    cv.astro                 # formal CV sheet in the site shell + print/download actions
     blog/index.astro         # post list + tag filter
     blog/[...id].astro
     sitemap.xml.ts
@@ -29,7 +29,7 @@ src/
   styles/global.css          # Tailwind v4 @theme tokens + @layer base
   styles/cv.css              # formal CV sheet + A4 print, imported only by cv.astro
   content/blog/              # MDX/MD posts
-  data/cv.ts                 # single source for /cv and the Takumi image
+  data/cv.ts                 # single profile source for landing, /cv, image, schema, llms.txt
   hooks/                     # useMediaQuery, useContainerSize
   lib/utils.ts               # cn() = clsx + tailwind-merge
   lib/og/renderer.tsx        # OG image renderer, registered in astro.config.mjs
@@ -58,19 +58,21 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
 - **Design tokens live in `global.css` `@theme`, never in `tailwind.config.js`** (Tailwind v4).
   A raw hex in a component duplicates a token and drifts from it. The palette values, their
   roles, and the contrast budget are owned by `DESIGN.md` — read it there, not here.
-- **There is no site-wide light mode.** The CV is a formal document, not a design-system surface:
-  white sheet, black/gray text, Source Serif 4, no accent or display/mono fonts. `styles/cv.css`
-  owns its screen and print rules; `BaseLayout footer={false}` keeps it standalone. Do not apply
-  `DESIGN.md` tokens or site fonts to `/cv/`.
-- **The CV is data, not markup.** `src/data/cv.ts` feeds both `src/pages/cv.astro` and
-  `src/lib/cv/renderer.tsx`; `scripts/render-cv.ts` writes `dist/cv.png` after `astro build`.
-  Takumi emits images, not PDF: the page and browser print are the text/ATS path. Do not add a
-  checked-in PDF. On `/cv/`, Print / Save as PDF is the primary action; the PNG is share-only.
-  The renderer loads its own Source Serif 4 files; add any new family to its `fonts` array and
-  the inline styles.
+- **There is no site-wide light mode.** The CV sheet is a formal document, not a design-system
+  surface: white sheet, black/gray text, Source Serif 4, no accent or display/mono fonts. The
+  page around it keeps the landing shell: dark background, site font and footer, scroll progress,
+  and site-styled actions. `styles/cv.css` scopes the formal rules to `.cv-sheet` and print; do
+  not apply `DESIGN.md` tokens or site fonts inside the sheet.
+- **The CV is data, not markup.** `src/data/cv.ts` is the single profile source for the landing
+  sections, `/cv/`, the Takumi image, `PersonSchema`, metadata, and `/llms.txt`. It feeds
+  `src/pages/cv.astro` and `src/lib/cv/renderer.tsx`; `scripts/render-cv.ts` writes `dist/cv.png`
+  after `astro build`. Takumi emits images, not PDF: the page and browser print are the text/ATS
+  path. Do not add a checked-in PDF. On `/cv/`, Print / Save as PDF is the primary action; the
+  PNG is share-only. The renderer loads its own Source Serif 4 files; add any new family to its
+  `fonts` array and the inline styles.
 - **Fonts**: site UI uses `--font-display` (Goldman) headings, `--font-sans` (Sansation) body,
-  `--font-mono` (Share Tech Mono) labels. The CV uses only Source Serif 4, imported by `cv.astro`
-  and loaded by the CV renderer.
+  `--font-mono` (Share Tech Mono) labels. The CV page shell uses those; the CV sheet uses only
+  Source Serif 4, imported by `cv.astro` and loaded by the CV renderer.
 - **Icons**: React components use `lucide-react`; Astro components use
   `<Icon name="lucide:name" size={16} />` from `astro-icon/components`. A new Astro icon name
   must also be added to the `include.lucide` list in `astro.config.mjs`, or it does not render.
