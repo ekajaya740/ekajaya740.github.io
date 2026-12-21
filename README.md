@@ -1,36 +1,153 @@
 # Work of Ekajaya
 
-Astro 6 portfolio site for Work of Ekajaya.
+Personal portfolio for **I Putu Ekajaya Awidya Putra**, a full-stack engineer in Bali.
 
-## Run
+[Live site](https://workofekajaya.com) · [CV](https://workofekajaya.com/cv) · [Blog](https://workofekajaya.com/blog) · [llms.txt](https://workofekajaya.com/llms.txt)
 
-From the repo root:
+[![Deploy to GitHub Pages](https://github.com/ekajaya740/ekajaya740.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/ekajaya740/ekajaya740.github.io/actions/workflows/deploy.yml)
+
+![Home page](docs/assets/readme-home.webp)
+
+## What it is
+
+A static Astro site. The homepage covers profile, experience, projects, skills, and contact. The
+CV page renders a formal sheet with print and image actions. The blog lists posts and filters by
+tag. The build also produces the sitemap, RSS feed, `llms.txt`, Open Graph images, and a CV PNG.
+
+Three React islands add behavior: the shader hero loads only in the browser, the home sections
+hydrate when idle, and the blog tag filter hydrates when visible. Everything else is server-rendered
+HTML. There are no analytics or tracking scripts.
+
+## Pages and generated files
+
+| Path | Source | What it is |
+| --- | --- | --- |
+| `/` | `src/pages/index.astro` | Hero, about, experience, projects, skills, contact |
+| `/cv/` | `src/pages/cv.astro` | Screen CV with Print / Save as PDF and Download image actions |
+| `/blog/` | `src/pages/blog/index.astro` | Post list with tag filter |
+| `/blog/<slug>/` | `src/pages/blog/[...id].astro` | MDX or Markdown post |
+| `/404.html` | `src/pages/404.astro` | Not-found page |
+| `/llms.txt` | `src/pages/llms.txt.ts` | Generated from the CV profile |
+| `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Home, CV, blog index, and non-draft posts |
+| `/rss.xml` | `src/pages/rss.xml.ts` | Non-draft posts |
+| `/cv.png` | `scripts/render-cv.ts` | CV image for sharing, written after the build |
+| `/<route>.webp` | `src/lib/og/renderer.tsx` | Open Graph card per page |
+
+Drafts never appear in the build, sitemap, RSS feed, or OG cards.
+
+## Stack
+
+| Area | Choice |
+| --- | --- |
+| Framework | Astro 6, static output |
+| Islands | React 19, `@ui-sdk/react` 0.1.0-beta, Lucide |
+| Styling | Tailwind CSS v4 via Vite; design tokens in `src/styles/global.css` |
+| Content | MDX and Markdown through Astro Content Collections |
+| Images | Takumi through `astro-takumi` and `@takumi-rs/core` |
+| Hero shader | `@paper-design/shaders-react` |
+| Runtime | Bun for scripts; Node 22.12 or newer for Astro |
+| Deploy | GitHub Pages through GitHub Actions |
+
+## Quick start
+
+Requirements: Bun and Node 22.12 or newer. The build script calls `bun` directly.
 
 ```bash
 bun install
-bun run dev    # http://localhost:4321
-bun run build  # → dist (site + CV image)
+bun run dev      # http://localhost:4321
+bun run build    # dist/ plus dist/cv.png
+bun run preview  # serve the built site
 ```
 
+No environment variables are required to build or preview the site.
 
-## Structure
+## Scripts
 
-```
+| Command | What it does |
+| --- | --- |
+| `bun run dev` | Start the Astro dev server. Does not regenerate `dist/cv.png`. |
+| `bun run build` | Build the site and OG images, then render `dist/cv.png`. |
+| `bun run render:cv` | Re-render `dist/cv.png` from the current CV data. |
+| `bun run preview` | Serve the contents of `dist/`. |
+| `bun run clean` | Remove `dist/` and `.astro/`. |
+| `bun run astro` | Run the Astro CLI directly. |
+
+## Project layout
+
+```text
 src/
-  components/sections/   React sections (About, Experience, Projects, Skills, Contact)
-  components/react/      HomeSections island, HeroSection, BlogFilter, TracingBeam, shaders
-  components/seo/        Head, JsonLd, PersonSchema
+  components/
+    sections/            React home sections: About, Experience, Projects, Skills, Contact
+    react/               HomeSections island, HeroSection, BlogFilter, TracingBeam, shaders
+    seo/                 Head, JsonLd, PersonSchema
+  content/blog/          MDX and Markdown posts
+  data/cv.ts             Profile source for landing, CV, schema, metadata, llms.txt
+  hooks/                 useMediaQuery, useContainerSize
   layouts/BaseLayout.astro
-  pages/                 index, cv, blog list + posts, sitemap.xml.ts, rss.xml.ts,
-                         llms.txt.ts, 404
-  content/blog/          MDX posts
-  data/cv.ts             profile content for landing, CV, schema, metadata, llms.txt
-  styles/global.css      Tailwind v4 @theme tokens
-  styles/cv.css          site CV shell + formal sheet + A4 print rules
-  lib/og/renderer.tsx    Open Graph image renderer
-  lib/cv/renderer.tsx    Takumi CV image renderer
-scripts/render-cv.ts     writes dist/cv.png after astro build
-public/                  static assets, robots.txt
+  lib/
+    cv/renderer.tsx      Takumi CV image renderer
+    og/renderer.tsx      Open Graph image renderer
+    posts.ts             Post loading and draft filtering
+    utils.ts             cn() = clsx + tailwind-merge
+  pages/                 Home, CV, blog, sitemap, RSS, llms.txt, 404
+  styles/
+    global.css           Tailwind v4 theme tokens
+    cv.css               Site CV shell, formal sheet, and A4 print rules
+scripts/render-cv.ts     Writes dist/cv.png after astro build
+public/                  Icons, logo, robots.txt, site.webmanifest
+docs/
+  assets/                README screenshots
+  agents/                Content, frontend, domain, issue, and GSC notes
+.github/workflows/       GitHub Pages deployment
 ```
 
-Design tokens and conventions: [`AGENTS.md`](AGENTS.md).
+`src/data/cv.ts` is the single profile source. The landing sections, `/cv/`, Person schema, page
+metadata, and `/llms.txt` import it. Edit the profile once there; do not add parallel experience,
+project, or skills arrays in components.
+
+## Writing a post
+
+Add an `.md` or `.mdx` file under `src/content/blog/`. The filename becomes the URL slug.
+
+Required frontmatter: `title`, `description`, and `pubDate`. Optional keys: `updatedDate`,
+`author`, `tags`, `draft`, and `coverImage`. The schema lives in `src/content.config.ts`.
+
+Set `draft: true` to keep a post out of production while it remains visible in dev. The shared
+filter is `getPosts()` in `src/lib/posts.ts`; the blog index, sitemap, and RSS feed all use it.
+
+## Updating the CV
+
+Edit `src/data/cv.ts`. The page and the PNG renderer read the same object. A dev server updates
+the page only, so run `bun run render:cv` or `bun run build` before sharing `dist/cv.png`.
+
+Print / Save as PDF is the application copy: the browser print produces selectable text on A4.
+The PNG is for sharing only; Takumi renders images, not PDF. The print stylesheet hides the site
+shell, actions, and footer.
+
+## Deployment
+
+`.github/workflows/deploy.yml` builds and deploys the site to GitHub Pages on every push to
+`main`, or from a manual workflow run. `withastro/action@v4` runs the build and
+`actions/deploy-pages@v4` publishes `dist/`.
+
+The site build has no secrets or environment variables. Work on a branch and merge to `main`
+deliberately; `main` is production.
+
+## Checks
+
+`bun run build` is the only automated check. There is no test runner and no linter. After a change
+that affects a page, also check it in `bun run preview`:
+
+- Home at desktop and 390px wide.
+- `/cv/` on screen, then Print / Save as PDF at A4.
+- `dist/llms.txt`, `dist/sitemap.xml`, `dist/rss.xml`, and `dist/cv.png` exist.
+- Blog index filter and a post page.
+
+## Docs
+
+- [`AGENTS.md`](AGENTS.md) — hard rules, worktree process, README and copy requirements.
+- [`DESIGN.md`](DESIGN.md) — palette, type, spacing, motion, and CV treatment.
+- [`GLOSSARY.md`](GLOSSARY.md) — project terms.
+- [`docs/agents/`](docs/agents/) — detailed content, frontend, domain, issue, and GSC notes.
+
+This is a personal site. The source is public for reference and review.

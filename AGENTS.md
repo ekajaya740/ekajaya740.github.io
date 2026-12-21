@@ -42,6 +42,10 @@ The site lives at the repo root. Paths in `docs/agents/` are relative to the roo
 - **Profile content lives in `src/data/cv.ts`.** The landing sections, `/cv/`, Person schema,
   page metadata, and `/llms.txt` read from it. Edit the profile once there; do not add parallel
   experience, project, or skills arrays in components. `docs/agents/content.md`
+- **The README is the public demo.** This repo is public. Any change to commands, structure,
+  stack, deployment, generated artifacts, or user-visible pages updates `README.md` in the same
+  change. It must cover every route, command, generated output, and deployment step. A stale
+  README is a bug; deeper rules stay in `AGENTS.md`, `DESIGN.md`, and `docs/agents/`.
 - **Prove it with `bun run build`.** There is no test runner and no linter; the build is the only
   mechanical proof. A claim that something works names the command output that shows it.
 - **One instance at a time.** At most one dev server or preview, and one browser tab at a time
