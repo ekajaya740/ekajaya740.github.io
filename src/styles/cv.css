@@ -41,6 +41,25 @@
   border-color: #111;
 }
 
+.cv-action-primary {
+  border-color: #111;
+  background: #111;
+  color: #fff;
+}
+
+.cv-action-primary:hover {
+  border-color: #333;
+  background: #333;
+}
+
+.cv-action-note {
+  max-width: 900px;
+  margin: 0.75rem auto 0;
+  padding: 0 1.5rem;
+  color: #555;
+  font-size: 0.8rem;
+}
+
 .cv-action:focus-visible {
   outline: 2px solid #111;
   outline-offset: 2px;
@@ -226,6 +245,10 @@
     padding: 1.25rem 1rem 0;
   }
 
+  .cv-action-note {
+    padding: 0 1rem;
+  }
+
   .cv-sheet {
     margin-top: 1rem;
     padding: 1.5rem;
@@ -259,7 +282,8 @@
     background: #fff !important;
   }
 
-  .cv-actions {
+  .cv-actions,
+  .cv-action-note {
     display: none !important;
   }
 

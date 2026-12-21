@@ -65,8 +65,9 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
 - **The CV is data, not markup.** `src/data/cv.ts` feeds both `src/pages/cv.astro` and
   `src/lib/cv/renderer.tsx`; `scripts/render-cv.ts` writes `dist/cv.png` after `astro build`.
   Takumi emits images, not PDF: the page and browser print are the text/ATS path. Do not add a
-  checked-in PDF. The renderer loads its own Source Serif 4 files; add any new family to its
-  `fonts` array and the inline styles.
+  checked-in PDF. On `/cv/`, Print / Save as PDF is the primary action; the PNG is share-only.
+  The renderer loads its own Source Serif 4 files; add any new family to its `fonts` array and
+  the inline styles.
 - **Fonts**: site UI uses `--font-display` (Goldman) headings, `--font-sans` (Sansation) body,
   `--font-mono` (Share Tech Mono) labels. The CV uses only Source Serif 4, imported by `cv.astro`
   and loaded by the CV renderer.
