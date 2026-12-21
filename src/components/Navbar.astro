@@ -17,10 +17,18 @@ const mobileLinks = [...sections, ...pages];
   <nav class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-6" aria-label="Primary">
     <a
       href="/"
-      class="font-mono text-xs tracking-[0.2em] text-foreground transition-colors hover:text-accent"
-      aria-label={`${cv.name} — home`}
+      class="group flex items-center gap-2.5 font-mono text-xs tracking-[0.2em] text-foreground transition-colors hover:text-accent"
+      aria-label={`${cv.siteName} — home`}
     >
-      {cv.nameLines[0].toUpperCase()}
+      <img
+        src="/logo-mark.svg"
+        alt=""
+        width="24"
+        height="24"
+        class="h-6 w-6 shrink-0"
+        aria-hidden="true"
+      />
+      <span>{cv.siteName.toUpperCase()}</span>
     </a>
 
     <div class="hidden items-center gap-5 md:flex">
