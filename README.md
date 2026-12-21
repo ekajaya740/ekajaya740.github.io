@@ -11,8 +11,8 @@ Personal portfolio for **I Putu Ekajaya Awidya Putra**, a full-stack engineer in
 ## What it is
 
 A static Astro site. The homepage covers profile, experience, projects, skills, and contact. The
-CV page renders a formal sheet with print and image actions. The blog lists posts and filters by
-tag. The build also produces the sitemap, RSS feed, `llms.txt`, Open Graph images, and a CV PNG.
+CV page renders a formal sheet and prints to PDF. The blog lists posts and filters by tag. The
+build also produces the sitemap, RSS feed, `llms.txt`, and Open Graph images.
 Content pages also carry `Person` JSON-LD from `src/components/seo/PersonSchema.astro`; the 404
 page omits it. The schema includes name, role, email, employer, education, skills, and profile
 links.
@@ -31,14 +31,13 @@ GitHub, LinkedIn, Profill.link, and email. The CV link is in the navbar, not the
 | Path | Source | What it is |
 | --- | --- | --- |
 | `/` | `src/pages/index.astro` | Hero, about, experience, projects, skills, contact |
-| `/cv/` | `src/pages/cv.astro` | Screen CV with Print / Save as PDF and Download image actions |
+| `/cv/` | `src/pages/cv.astro` | Screen CV with Print / Save as PDF |
 | `/blog/` | `src/pages/blog/index.astro` | Post list with tag filter |
 | `/blog/<slug>/` | `src/pages/blog/[...id].astro` | MDX or Markdown post |
 | `/404.html` | `src/pages/404.astro` | Not-found page |
 | `/llms.txt` | `src/pages/llms.txt.ts` | Generated from the CV profile |
 | `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Home, CV, blog index, and non-draft posts |
 | `/rss.xml` | `src/pages/rss.xml.ts` | Non-draft posts |
-| `/cv.png` | `scripts/render-cv.ts` | CV image for sharing, written after the build |
 | `/<route>.png` | `src/lib/og/renderer.tsx` | 1200×630 Open Graph card per page |
 
 Drafts never appear in the build, sitemap, RSS feed, or OG cards.
@@ -63,7 +62,7 @@ Requirements: Bun and Node 22.23.4 or newer. The build script calls `bun` direct
 ```bash
 bun install
 bun run dev      # http://localhost:4321
-bun run build    # dist/ plus dist/cv.png
+bun run build    # dist/
 bun run preview  # serve the built site
 ```
 
@@ -73,9 +72,8 @@ No environment variables are required to build or preview the site.
 
 | Command | What it does |
 | --- | --- |
-| `bun run dev` | Start the Astro dev server. Does not regenerate `dist/cv.png`. |
-| `bun run build` | Build the site and OG images, then render `dist/cv.png`. |
-| `bun run render:cv` | Re-render `dist/cv.png` from the current CV data. |
+| `bun run dev` | Start the Astro dev server. |
+| `bun run build` | Build the site and OG cards. |
 | `bun run preview` | Serve the contents of `dist/`. |
 | `bun run clean` | Remove `dist/` and `.astro/`. |
 | `bun run astro` | Run the Astro CLI directly. |
@@ -94,7 +92,6 @@ src/
   hooks/                 useMediaQuery, useContainerSize
   layouts/BaseLayout.astro  Navbar, scroll progress, footer, shared metadata
   lib/
-    cv/renderer.tsx      Takumi CV image renderer
     og/renderer.tsx      Open Graph image renderer
     posts.ts             Post loading and draft filtering
     utils.ts             cn() = clsx + tailwind-merge
@@ -102,7 +99,6 @@ src/
   styles/
     global.css           Tailwind v4 theme tokens
     cv.css               Site CV shell, formal sheet, and A4 print rules
-scripts/render-cv.ts     Writes dist/cv.png after astro build
 public/                  Icons, logo, robots.txt, site.webmanifest
 docs/
   assets/                README screenshots
@@ -126,12 +122,11 @@ filter is `getPosts()` in `src/lib/posts.ts`; the blog index, sitemap, and RSS f
 
 ## Updating the CV
 
-Edit `src/data/cv.ts`. The page and the PNG renderer read the same object. A dev server updates
-the page only, so run `bun run render:cv` or `bun run build` before sharing `dist/cv.png`.
+Edit `src/data/cv.ts`. The landing page and `/cv/` read the same object; a dev server updates
+both.
 
-Print / Save as PDF is the application copy: the browser print produces selectable text on A4.
-The PNG is for sharing only; Takumi renders images, not PDF. The print stylesheet hides the site
-shell, actions, and footer.
+Print / Save as PDF is the only CV artifact: the browser print produces selectable A4 text. The
+print stylesheet hides the site shell, actions, and footer.
 
 ## Deployment
 
@@ -151,7 +146,7 @@ that affects a page, also check it in `bun run preview`:
 - `/cv/`, `/blog/`, and the 404 page show the navbar; the CV page keeps the site footer.
 - Footer shows the full name and no CV link.
 - `/cv/` on screen, then Print / Save as PDF at A4.
-- `dist/llms.txt`, `dist/sitemap.xml`, `dist/rss.xml`, and `dist/cv.png` exist.
+- `dist/llms.txt`, `dist/sitemap.xml`, and `dist/rss.xml` exist.
 - Blog index filter and a post page.
 
 ## Docs

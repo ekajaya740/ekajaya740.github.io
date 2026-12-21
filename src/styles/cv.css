@@ -54,15 +54,6 @@
   color: var(--color-background, #141414);
 }
 
-.cv-action-note {
-  max-width: 900px;
-  margin: 0.75rem auto 0;
-  padding: 0 1.5rem;
-  color: var(--color-muted-foreground, #a0a0a0);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-}
-
 .cv-action:focus-visible {
   outline: 2px solid var(--color-accent, #dd0303);
   outline-offset: 2px;
@@ -291,8 +282,7 @@
     background: #fff !important;
   }
 
-  .cv-actions,
-  .cv-action-note {
+  .cv-actions {
     display: none !important;
   }
 

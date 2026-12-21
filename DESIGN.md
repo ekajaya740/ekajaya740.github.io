@@ -254,8 +254,8 @@ font or red accent appears inside the sheet. It is not a light mode; no other pa
 
 On screen the sheet is bordered, not shadowed. In print, `src/styles/cv.css` sets A4 with 12mm
 margins, removes the shell and actions, and keeps text selectable.
-Entries avoid page breaks. The Takumi `/cv.png` mirrors the same data as a raster download/share
-artifact; it is never the ATS copy. Takumi cannot emit PDF, so the PDF comes from the browser.
+Entries avoid page breaks. The browser print is the only CV artifact: selectable A4 text, with no
+checked-in PDF or raster copy. Takumi renders the Open Graph cards only.
 
 ## Do's and Don'ts
 
@@ -272,7 +272,7 @@ artifact; it is never the ATS copy. Takumi cannot emit PDF, so the PDF comes fro
 - Don't add a light mode, a theme toggle, or a color-scheme media query. The `/cv/` formal
   document is the only non-system surface, not a theme.
 - Don't add a raw hex where a token exists. The CV is the documented exception: `styles/cv.css`
-  and the CV renderer own a formal black/gray/white palette instead of the site tokens. Elsewhere,
+  owns a formal black/gray/white palette instead of the site tokens. Elsewhere,
   only the React islands and the OG renderer may carry literals, and the value must already exist
   in `global.css`.
 - Don't use gradient cards, floating mockups, or purple-to-blue washes. That is the exact

@@ -80,7 +80,7 @@ Run from the repo root.
 | Check | Command | Green when |
 | ----- | ------- | ---------- |
 | Install | `bun install` | exits 0, lockfile unchanged |
-| Build | `bun run build` | exits 0, `dist/index.html` and `dist/cv.png` exist |
+| Build | `bun run build` | exits 0, `dist/index.html` and `dist/cv/index.html` exist |
 
 Dev servers are not checks — they never exit, so they do not belong in the table above:
 `bun run dev` serves http://localhost:4321.
@@ -99,8 +99,7 @@ on Node 24; a local build on Bun alone can pass where CI fails, so keep `bun.loc
 
 ## Deliberate audit exceptions
 
-None. `scripts/render-cv.ts` is a real build step; the previous `STRUCT-03` missing-`scripts/`
-exception no longer applies.
+None.
 
 ## Agent skills
 

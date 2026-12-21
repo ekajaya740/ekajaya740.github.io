@@ -34,8 +34,6 @@ src/
   hooks/                     # useMediaQuery, useContainerSize
   lib/utils.ts               # cn() = clsx + tailwind-merge
   lib/og/renderer.tsx        # OG image renderer, registered in astro.config.mjs
-  lib/cv/renderer.tsx        # Takumi CV image renderer
-scripts/render-cv.ts         # writes dist/cv.png after astro build
 ```
 
 Path alias `@/*` → `./src/*` (`tsconfig.json`).
@@ -72,15 +70,13 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
   and site-styled actions. `styles/cv.css` scopes the formal rules to `.cv-sheet` and print; do
   not apply `DESIGN.md` tokens or site fonts inside the sheet.
 - **The CV is data, not markup.** `src/data/cv.ts` is the single profile source for the landing
-  sections, `/cv/`, the Takumi image, `PersonSchema`, metadata, and `/llms.txt`. It feeds
-  `src/pages/cv.astro` and `src/lib/cv/renderer.tsx`; `scripts/render-cv.ts` writes `dist/cv.png`
-  after `astro build`. Takumi emits images, not PDF: the page and browser print are the text/ATS
-  path. Do not add a checked-in PDF. On `/cv/`, Print / Save as PDF is the primary action; the
-  PNG is share-only. The renderer loads its own Source Serif 4 files; add any new family to its
-  `fonts` array and the inline styles.
+  sections, `/cv/`, `PersonSchema`, metadata, and `/llms.txt`. It feeds `src/pages/cv.astro`.
+  Browser print is the only CV artifact: selectable A4 text from the page. Do not add a checked-in
+  PDF or raster copy; Print / Save as PDF is the only action. The page loads Source Serif 4 for
+  the sheet.
 - **Fonts**: site UI uses `--font-display` (Goldman) headings, `--font-sans` (Sansation) body,
   `--font-mono` (Share Tech Mono) labels. The CV page shell uses those; the CV sheet uses only
-  Source Serif 4, imported by `cv.astro` and loaded by the CV renderer.
+  Source Serif 4, imported by `cv.astro`.
 - **Icons**: React components use `lucide-react`; Astro components use
   `<Icon name="lucide:name" size={16} />` from `astro-icon/components`. A new Astro icon name
   must also be added to the `include.lucide` list in `astro.config.mjs`, or it does not render.
