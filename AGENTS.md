@@ -26,6 +26,7 @@ The site lives at the repo root. Paths in `docs/agents/` are relative to the roo
 | Blog frontmatter, slugs, voice | docs/agents/content.md | Adding or editing a post |
 | Visual identity, palette, type, spacing, do's and don'ts | DESIGN.md | Any change to how the site looks, or any new visual artifact |
 | The words this project uses, and the ones it refuses | GLOSSARY.md | Naming anything, in code, copy, or docs |
+| GSC MCP — setup, credentials, verification | docs/agents/gsc-mcp-setup/SKILL.md | The `gsc-work-of-ekajaya` server in `.mcp.json` is missing, unauthenticated, or needs a new-machine credential |
 
 ## Hard rules
 

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "gsc-work-of-ekajaya": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "GSC_CONFIG_DIR=\"$HOME/.config/mcp-gsc/work-of-ekajaya\" GSC_OAUTH_CLIENT_SECRETS_FILE=\"$HOME/.config/mcp-gsc/work-of-ekajaya/client_secrets.json\" exec uvx mcp-search-console"
+      ]
+    }
+  }
+}
