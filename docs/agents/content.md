@@ -19,6 +19,12 @@ The skill edits prose only. Leave code, commands, paths, URLs, data values, and 
 quotations alone. Re-run the check after any copy change, not only on the first draft. A short
 label may need no edit; the requirement is that it was checked.
 
+Before restructuring a page, name the narrative pattern it is using with the project-local
+`storytelling` skill: protagonist-arc, choreography, situation → complication → resolution, or
+what-is / what-could-be. Reference pages (the CV, the work and blog indexes, 404) have none;
+do not force an arc onto them. A pattern only holds if its beats are true: a "what the gates
+caught" list must contain gate failures, not process lapses.
+
 The home repo's `AGENTS.md` owns the global rule; this file owns the project scope.
 
 ## Profile content
