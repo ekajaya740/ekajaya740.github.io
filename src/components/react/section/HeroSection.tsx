@@ -42,9 +42,9 @@ const PRESET_ANCHORS = [
   { aspect: 0.5, scale: 1.0, offsetX: 0 },
   { aspect: 0.75, scale: 0.5, offsetX: 0 },
   { aspect: 1.0, scale: 0.8, offsetX: 0.02 },
-  { aspect: 1.6, scale: 0.8, offsetX: 0.05 },
-  { aspect: 2.2, scale: 0.9, offsetX: 0.08 },
-  { aspect: 3.0, scale: 1.0, offsetX: 0.08 },
+  { aspect: 1.6, scale: 0.8, offsetX: 0.2 },
+  { aspect: 2.2, scale: 0.8, offsetX: 0.2 },
+  { aspect: 3.0, scale: 0.85, offsetX: 0.32 },
 ] as const;
 
 function getPreset(aspect: number): ShaderPreset {
@@ -108,11 +108,14 @@ export default function HeroSection() {
   const isTabletPortrait = useMediaQuery('(min-width: 641px) and (max-width: 1024px) and (orientation: portrait)');
   const isShortScreen = useMediaQuery('(max-height: 600px)');
   const isWideHero = useMediaQuery('(min-width: 1152px) and (min-height: 700px)');
+  // The rail occupies the right gutter from 1152px up. The heat mark only
+  // shifts right where there is room left of it, so the two never overlap.
+  const isMarkUnobstructed = useMediaQuery('(min-width: 1900px)');
 
   const preset = getPreset(aspect);
 
   const scale = isShortScreen ? Math.max(0.6, preset.scale - 0.15) : preset.scale;
-  const offsetX = preset.offsetX;
+  const offsetX = isWideHero && !isMarkUnobstructed ? Math.min(preset.offsetX, 0.05) : preset.offsetX;
   const offsetY = isMobilePortrait ? -0.5 : isTabletPortrait ? -0.2 : isShortScreen ? -0.4 : preset.offsetY;
 
   const shaderProps: WoeHeatmapProps = { scale, offsetX, offsetY };
