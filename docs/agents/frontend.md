@@ -71,6 +71,9 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
 - **`chrome={false}` hides the scroll-progress bar, nothing else.** Blog and work pages pass it
   because the bar measures a single page scroll, not a reading list. The navbar and footer are
   unaffected. The CV page keeps the bar.
+- **Outbound product links carry campaign tags.** Build them with `campaignUrl()` from
+  `src/lib/utm.ts` at the render site; never store a tagged URL in `cv.ts` or a content file.
+  CV links, GitHub, and LinkedIn stay untagged.
 - **Work pages are `.astro`.** `work/index.astro` lists non-draft entries from `getWork()`;
   `work/[slug].astro` renders one entry through `Prose.astro` and emits `CreativeWork` JSON-LD.
   Neither page needs an island.
