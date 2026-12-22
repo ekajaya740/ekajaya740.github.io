@@ -17,7 +17,6 @@ src/
       TracingBeam.tsx
       shaders/WoeHeatmap.tsx    # shader, rendered inside HeroSection.tsx
     seo/         # Head.astro, JsonLd.astro, PersonSchema.astro
-    ui/          # shadcn/ui components
     Prose.astro  # shared prose styles for blog posts and work case studies
     Navbar.astro # shared navbar; Astro + inline script, not an island
   layouts/BaseLayout.astro   # navbar, scroll progress, footer, imports global.css
@@ -106,8 +105,9 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
   with no Tailwind output at all.
 - **Content Collections v2**: schema lives in `src/content.config.ts` with the `glob` loader.
   `src/content/config.ts` is the v1 location and is ignored — a schema added there does nothing.
-- **shadcn/ui**: `components.json` (new-york, CSS variables). Generated components go to
-  `src/components/ui/`.
+- **shadcn/ui is configured, not adopted.** `components.json` (new-york, CSS variables) exists;
+  `src/components/ui/` is created by the first `shadcn add`. UI SDK parts are the component layer
+  for interactive parts; reach for shadcn only when a part has no UI SDK equivalent.
 - **OG images** are rendered at build time by `astro-takumi` as 1200×630 PNGs. Takumi has no
   system fonts, so every family the renderer uses must be registered in `ogFonts` in
   `astro.config.mjs`. `Head.astro` declares the PNG MIME type and Twitter alt text.
