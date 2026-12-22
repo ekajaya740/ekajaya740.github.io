@@ -1,0 +1,63 @@
+---
+title: Profill.link
+summary: "A digital identity platform: one link per person for cards, profiles, and contact details. Built as a Turborepo monorepo and deployed on Cloudflare."
+role: Full-stack engineer
+timeframe: August 2025 – present
+stack:
+  - Astro
+  - Hono
+  - PostgreSQL
+  - TimescaleDB
+  - Redis
+  - Cloudflare Workers
+  - Railway
+  - Neon
+  - Upstash
+metric:
+  value: "642"
+  label: Agent sessions recorded on the build, as of December 2026
+order: 2
+---
+
+Profill is a place to keep the links you hand out: a profile, cards, contact details, and the analytics behind them. It has run in production since 2025 with coding agents doing much of the implementation.
+
+## The product
+
+A person gets one link. Behind it sit multiple cards, profiles in more than one language, custom themes, and a contact exchange. Teams use it for email signatures and shared cards. Analytics record visits, link clicks, and rough location.
+
+It runs at [profill.link](https://profill.link).
+
+The people shaping the product are not all engineers. Features get described in conversation and have to survive contact with a schema.
+
+## The architecture
+
+Two services and a shared data layer:
+
+- An Astro frontend that renders profiles and the dashboard.
+- A Hono API that owns identity, cards, and analytics.
+- PostgreSQL for the relational model, TimescaleDB for the time-series analytics, Redis for caching.
+
+Deployment is split across Cloudflare Workers, Railway, Neon, and Upstash, with separate environments for preview and production.
+
+## The delivery loop
+
+The repository is a Turborepo monorepo with the backend, the web app, the dashboard, a Storybook worker, and shared packages. Every change starts as an issue with a plan. Then:
+
+1. A worktree per task, cut from the branch it will merge into.
+2. A Postgres database per worktree, so two branches cannot share state.
+3. A port range per agent, so preview servers do not collide.
+4. Plans that live in the worktree and die with it. The issue keeps the intent.
+
+## The gates
+
+The rules are scripts, not paragraphs. The repo runs checks for file size, colour literals, design tokens, dependency drift, duplicated rules, branch names, and section references. A rule that only lives in a document drifts; a check that fails the build does not.
+
+CI runs the same commands locally and in the pipeline, so an agent and I get the same verdict.
+
+## Result
+
+642 agent sessions have been recorded on this build as of December 2026. The count shows the loop is in use. It does not say whether the loop works.
+
+## What's next
+
+Keep the gates sharp as the monorepo grows. The number of checks is not the goal; each one should map to a failure that reached review.

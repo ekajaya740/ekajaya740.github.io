@@ -15,6 +15,8 @@ export interface CvProject {
   name: string;
   period: string;
   href?: string;
+  /** Slug of the work case study, when one exists. */
+  work?: string;
   description: string;
   stack: string[];
   highlights: string[];
@@ -132,6 +134,7 @@ export const cv = {
       name: 'Profill.link',
       period: 'Aug 2025 — Present',
       href: 'https://profill.link',
+      work: 'profill-link',
       description:
         'Digital identity platform with multi-language profiles, custom themes, and contact sharing.',
       stack: ['Astro', 'Hono', 'PostgreSQL', 'TimescaleDB', 'Redis', 'Cloudflare Workers'],

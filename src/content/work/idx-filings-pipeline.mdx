@@ -1,0 +1,39 @@
+---
+title: IDX filings pipeline
+summary: "A resume-safe scraper that pulls quarterly and annual filings from the Indonesia Stock Exchange."
+role: Solo engineer
+timeframe: "2026"
+stack:
+  - Python
+  - requests
+order: 3
+---
+
+Research on Indonesian listed companies means reading filings. The exchange publishes them through a search UI behind a WAF, one attachment at a time.
+
+## The pipeline
+
+A single-file Python CLI takes a year, a period, and a company type. For each report type it pages through the exchange API, filters attachments by kind, and downloads them into a folder per company, year, period, and report type.
+
+- Quarterly financial reports and annual reports are separate passes.
+- Pagination is one-based, with the page count read from the result count.
+- PDF, XLSX, and the XBRL zip are kept; everything else is skipped.
+- Progress lands in a CSV keyed by company, report type, period, and year. An interrupted run resumes from the last completed company.
+
+The CSV key is the part that matters. Any tuple already recorded is skipped, so a failed run costs one company rather than the whole year.
+
+## Getting past the WAF honestly
+
+The site answers automated requests with a challenge cookie. The scraper fetches the referer page first, keeps the cookie, and refreshes it mid-run. Requests are spaced with configurable jitter between pages, companies, and attachments. Headers look like a browser because the endpoint expects a browser.
+
+Nothing here bypasses a rate limit; the delays are the point. A scrape that gets blocked loses more time than one that waits.
+
+## What it caught
+
+- A 403 mid-run, which became a cookie refresh on retry and every ten pages.
+- A resume file from an older run without period or year columns, which would have re-downloaded completed work. The loader tolerates the old shape.
+- Attachment lists that include files the exchange does not classify as reports. Filtering by filename and type keeps the corpus clean.
+
+## What's next
+
+Keep the corpus current as new quarters publish, and keep the resume file easy to inspect when a run stops halfway.

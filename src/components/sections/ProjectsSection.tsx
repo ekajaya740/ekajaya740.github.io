@@ -1,8 +1,16 @@
-import { ExternalLink } from 'lucide-react';
-import { Button } from '@ui-sdk/react/button';
 import { cv } from '@/data/cv';
 
-export function ProjectsSection() {
+export interface WorkCard {
+  id: string;
+  title: string;
+  summary: string;
+  timeframe: string;
+  stack: string[];
+}
+
+export function ProjectsSection({ work }: { work: WorkCard[] }) {
+  const earlier = cv.projects.filter((project) => !project.work);
+
   return (
     <section id="projects" className="relative z-20 bg-background border-t border-border">
       <div className="max-w-3xl mx-auto px-6 py-24 md:py-32">
@@ -14,36 +22,17 @@ export function ProjectsSection() {
         </header>
 
         <div className="space-y-8">
-          {cv.projects.map((project) => (
+          {work.map((project) => (
             <article
-              key={project.name}
-              className="group p-6 md:p-8 border border-border rounded-xl hover:border-accent transition-colors"
+              key={project.id}
+              className="p-6 md:p-8 border border-border rounded-xl hover:border-accent transition-colors"
             >
               <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 mb-3">
-                <h3 className="text-lg font-bold text-foreground group-hover:text-accent transition-colors">
-                  {project.href ? (
-                    <Button
-                      render={
-                        <a
-                          href={project.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Open ${project.name} in new tab`}
-                        />
-                      }
-                      className="inline-flex items-center gap-1.5 hover:underline underline-offset-4 decoration-accent/50"
-                    >
-                      {project.name}
-                      <ExternalLink size={14} className="opacity-50" />
-                    </Button>
-                  ) : (
-                    project.name
-                  )}
-                </h3>
-                <time className="font-mono text-xs text-muted-foreground">{project.period}</time>
+                <h3 className="text-lg font-bold text-foreground">{project.title}</h3>
+                <span className="font-mono text-xs text-muted-foreground">{project.timeframe}</span>
               </div>
 
-              <p className="text-sm text-muted-foreground leading-relaxed mb-4 text-pretty">{project.description}</p>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-4 text-pretty">{project.summary}</p>
 
               <div className="flex flex-wrap gap-2">
                 {project.stack.map((tech) => (
@@ -55,9 +44,22 @@ export function ProjectsSection() {
                   </span>
                 ))}
               </div>
+
+              <a
+                href={`/work/${project.id}/`}
+                className="mt-5 inline-block font-mono text-[10px] uppercase tracking-[0.15em] text-accent hover:underline underline-offset-4"
+              >
+                Read the case study
+              </a>
             </article>
           ))}
         </div>
+
+        {earlier.length > 0 && (
+          <p className="mt-10 pt-6 border-t border-border font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+            Earlier — {earlier.map((project) => `${project.name} (${project.period})`).join(' · ')}
+          </p>
+        )}
       </div>
     </section>
   );

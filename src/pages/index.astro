@@ -3,9 +3,18 @@ import Layout from '@/layouts/BaseLayout.astro';
 import HeroSection from '@/components/react/section/HeroSection.tsx';
 import HomeSections from '@/components/react/HomeSections';
 import { cv } from '@/data/cv';
+import { getWork } from '@/lib/work';
+
+const work = (await getWork()).map((entry) => ({
+  id: entry.id,
+  title: entry.data.title,
+  summary: entry.data.summary,
+  timeframe: entry.data.timeframe,
+  stack: entry.data.stack,
+}));
 ---
 
 <Layout title={`${cv.name} — ${cv.title}`} description={cv.description}>
   <HeroSection client:only="react" />
-  <HomeSections client:idle />
+  <HomeSections client:idle work={work} />
 </Layout>

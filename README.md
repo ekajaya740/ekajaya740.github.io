@@ -130,11 +130,14 @@ filter is `getPosts()` in `src/lib/posts.ts`; the blog index, sitemap, and RSS f
 Add an `.md` or `.mdx` file under `src/content/work/`. The filename becomes the URL slug.
 
 Required frontmatter: `title`, `summary`, `role`, and `timeframe`. Optional keys: `stack`,
-`metric` (`{ value, label }`), `order`, and `draft`. Each case study carries one diagram, one
-number, and one live link; the schema lives in `src/content.config.ts`.
+`metric` (`{ value, label }`), `order`, and `draft`. A case study usually carries one diagram, one
+number, and one live link; `metric` is optional, and every number must have a stated source. The
+schema lives in `src/content.config.ts`.
 
 `getWork()` in `src/lib/work.ts` filters drafts and sorts by `order`. The work index, detail
-pages, and sitemap all use it.
+pages, sitemap, and the homepage Projects cards all use it. A project that has no case study
+stays in the `Earlier —` line on the homepage; `cv.projects[].work` names the slug for the CV
+side.
 
 ## Updating the CV
 

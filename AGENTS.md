@@ -41,7 +41,9 @@ The site lives at the repo root. Paths in `docs/agents/` are relative to the roo
   scope and exclusions.
 - **Profile content lives in `src/data/cv.ts`.** The landing sections, `/cv/`, Person schema,
   page metadata, and `/llms.txt` read from it. Edit the profile once there; do not add parallel
-  experience, project, or skills arrays in components. `docs/agents/content.md`
+  experience or skills arrays in components. A project's homepage card and its page come from
+  `src/content/work/`; `cv.projects[].work` marks which projects have a case study, and the CV
+  keeps the resume wording. `docs/agents/content.md` owns the field list.
 - **The README is the public demo.** This repo is public. Any change to commands, structure,
   stack, deployment, generated artifacts, or user-visible pages updates `README.md` in the same
   change. It must cover every route, command, generated output, and deployment step. A stale

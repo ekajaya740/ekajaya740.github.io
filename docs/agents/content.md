@@ -33,11 +33,17 @@ The home repo's `AGENTS.md` owns the global rule; this file owns the project sco
 summary, hero intro, availability, experience, projects, skills, education, languages,
 certifications, awards, and professional development.
 
+Projects split at one seam. The CV page renders `cv.projects` with its resume bullets.
+The homepage card for a project comes from its case study in `src/content/work/`, ordered by
+`order`; `cv.projects[].work` names that slug. A project without a case study stays in the
+`Earlier —` line on the homepage.
+
 The landing sections, `/cv/`, `PersonSchema`, page metadata, and the
 generated `/llms.txt` import that object. Editing `cv.ts` updates every surface; adding a
 parallel array in a component recreates the drift this replaces. Landing-only fields (`nameLines`,
-`locationShort`, `heroIntro`, `aboutDelivery`, `availability`, `availabilityShort`, `heroFocus`, `featuredSkills`,
-project `description` and `stack`) live there too, so the homepage copy is not a second source.
+`locationShort`, `heroIntro`, `aboutDelivery`, `availability`, `availabilityShort`, `heroFocus`,
+`featuredSkills`) live there too, so the homepage copy is not a second source. A project's homepage
+card reads the case study frontmatter instead of `cv.projects`.
 
 ## Frontmatter contract
 
