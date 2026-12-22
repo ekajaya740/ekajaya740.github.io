@@ -63,10 +63,10 @@ The middle row is the one I had been ignoring. A coding agent rarely opens a bro
 - **Raw HTML.** Every link that matters is server-rendered. Check: `curl` the page and grep for `href="/cv/"`.
 - **`llms.txt`.** A markdown summary of what I do, the key pages, contact and stack. Check: fetch it and confirm it lists home, CV, work, blog and RSS.
 - **JSON-LD.** `Person` on content pages, `CreativeWork` on case studies. Check: parse every `application/ld+json` block.
-- **`sitemap.xml`.** Nine URLs, `lastmod` taken from each entry's `updatedDate`. Check: count `<url>` elements in the build.
+- **`sitemap.xml`.** Ten URLs, `lastmod` taken from each entry's `updatedDate`. Check: count `<url>` elements in the build.
 - **OG cards.** One generated image per page, typed as PNG. Check: `og:image`, `og:image:type`, `og:image:alt`.
 
-Nine is the whole site: home, CV, blog index, work index, four case studies and the post. That number is the point — a sitemap is small enough to read in full, so nothing should be missing from it.
+Ten is the whole site: home, CV, the blog and work indexes, three case studies and three posts. That number is the point — a sitemap is small enough to read in full, so nothing should be missing from it.
 
 Live example: [workofekajaya.com/llms.txt](https://workofekajaya.com/llms.txt)
 
