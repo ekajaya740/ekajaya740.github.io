@@ -1,6 +1,6 @@
 ---
-title: "What 26 issues taught me about shipping with coding agents"
-description: "One day of agent-assisted work on this site, and the gates that caught the mistakes."
+title: "A merge-request loop for coding agents"
+description: "One production codebase, merge-request-sized changes, and the gates that caught what the agents missed."
 pubDate: 2026-12-21
 author: "I Putu Ekajaya Awidya Putra"
 tags: ["agentic", "engineering"]
@@ -8,46 +8,33 @@ tags: ["agentic", "engineering"]
 
 ## The setup
 
-I ran this site's release work through coding agents for a day. After the first few changes, every change started as a GitHub issue, and most issues got their own worktree and branch under `apps/portfolio-<number>-<slug>`; the ones that touched shared files were stacked on the branch before them. The main checkout kept an older branch and an uncommitted shader experiment I did not want to lose.
+The project is a production web app with a monorepo, several apps, and workspace packages. I won't name it here.
 
-The rule became one dev server and one browser tab at a time. When work stopped, the server stopped and the port was free.
+Work moves in merge requests. Each one starts from a plan that names the scope, the files it expects to touch, and what "done" means. Most also get their own checkout: a worktree per branch, its own port range, and its own database, so two branches can run at once without sharing state.
+
+`AGENTS.md` is the index. It does not hold the rules; it points at the file that owns each one, and every agent reads it before editing. That matters more than the rules themselves, because an agent that skips a rule has not read it.
 
 ## What counted as done
 
-- `bun run build` exited 0 and wrote every page.
-- The changed surface opened in a real browser at 1267px and 390px.
-- The CV still printed as two A4 pages.
-- After deploy, every route returned 200.
+- The test suite passed with the test environment, not the developer one.
+- The gates passed: formatting, file sizes, and the checks each area declares.
+- The changed surface rendered correctly in a browser, not only in a build log.
+- The diff matched the plan. New behavior outside the scope started its own merge request.
 
-A green build on its own never closed a task. Compilation does not catch a clipped mobile hero, a blank print page, or an Open Graph image that points at a deleted file.
+A green build never closed anything on its own.
 
-## Copy needed its own gate
+## What the gates caught
 
-The portfolio has one profile source: `src/data/cv.ts`. The landing sections, the CV page, Person JSON-LD, page metadata, and `/llms.txt` read from it. Before that, contact links were duplicated in the hero, the contact section, and the footer; changing one left the others stale.
+Each of these is a real failure from that work, and each one changed a rule.
 
-Every user-facing string now goes through a humanizer pass. That pass removed "production-ready" and "enhance productivity" from the old copy. It also caught my own edit: I had rewritten a resume bullet until it lost the Rails performance claim. The fix was to put the claim back, not to make the sentence cleaner.
+**Tests inherited the developer environment.** The suite spawned test files with the same environment a dev server uses, so a local `.env` could switch on dev bypasses and the tests passed for the wrong reason. The fix spawns each test file with `NODE_ENV=test`, so the dev file cannot decide what the tests see. A test that passes under bypasses is not evidence.
 
-## The mistakes
+**A file-size baseline was recorded on one branch only.** The gate fails when a file grows past its recorded size, and the baseline for one large file had been raised on a child branch but not on `master`. Every push to `master` went red for a file the branch never touched. The fix pinned the size both lineages already held; removing the file's exemption stayed a separate change.
 
-Each one was caught by a build, a diff, or a read-back of the rendered page.
+**An error message named the wrong fault.** A fallback flag collapsed two different failures into one message: no email provider declared, and a provider declared but not bound. The message told the operator to set a variable that the failing path had already set. The flag now carries the cause, and both causes are pinned in tests. Wrong error text sends the next agent to the wrong file.
 
-- Deleting the CV image renderer left the README describing a command and a file that no longer existed.
-- The CV Open Graph description cut "repo rules" to "repo rule…".
-- A temporary worktree note ("keep this until #14 lands") shipped into `main` after #14 landed.
-- Two branches changed the same `AGENTS.md`; merging only one dropped the worktree rule.
-- The source resume PDF carried a phone number; the public CV ships email only.
-
-## The numbers
-
-| Metric | Value |
-| --- | --- |
-| Issues filed | 26 |
-| Issues closed | 19 |
-| Commits | 31 |
-| Production deploys | 3 |
-
-These are counts as of 21 Dec 2026, the day this post was written; [the case study](/work/agentic-delivery-system/) has the current figures. All 31 commits landed on 2026-12-21. The open issues are the next round: docs for the work and blog collections, Google Search Console indexing, and UTM links.
+**The rules index tripped its own budget.** Adding one row to `AGENTS.md` pushed the file past its size limit. The pointer for a new skill had to wait for the budget change, which landed as its own commit. Rules that grow without a limit stop being read.
 
 ## What I would automate next
 
-The manual checks that paid off were link checks and rendered-page checks. Those belong in CI: fail on a stale internal path, a missing OG image, or a sitemap route that does not exist. Copy still needs a human reading it. The humanizer pass catches patterns, not judgement.
+The manual checks that paid off were the boring ones: does this path still exist, does this page still render, does this message name the real cause. Those belong in CI. Judgement still needs a person, and an agent reading its own diff is not a second opinion.
