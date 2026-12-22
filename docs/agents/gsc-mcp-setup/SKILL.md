@@ -98,6 +98,11 @@ A write is a deliberate, manual pass, not a config change:
 
 Do not commit `GSC_ALLOW_WRITE` into `.mcp.json`.
 
-Known state: GSC lists `https://workofekajaya.com/sitemap-index.xml`, which returns 404. The site
-emits `https://workofekajaya.com/sitemap.xml`. Submit that one, and delete the stale entry, on the
-next write pass.
+Known state, as of 22 Dec 2026: `https://workofekajaya.com/sitemap.xml` is submitted and valid with
+9 URLs, and `/cv/` was added to the priority crawl queue. The old
+`https://workofekajaya.com/sitemap-index.xml` entry still appears even though it returns 404; Google
+drops a 404 sitemap on its own, so leave it. Deleting it needs `GSC_ALLOW_DESTRUCTIVE`, which also
+unlocks `add_site` and `delete_site`.
+
+Request indexing has no API call. Use the inspection page
+(`inspect_url_enhanced` returns `inspection_result_link`) and click Request indexing there.
