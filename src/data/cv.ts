@@ -46,6 +46,7 @@ export interface Cv {
   summary: string;
   description: string;
   heroIntro: string;
+  aboutDelivery: string;
   availability: string;
   availabilityShort: string;
   heroFocus: string;
@@ -83,6 +84,8 @@ export const cv = {
     'Full-stack engineer in Bali. Builds production web apps with Spring Boot, Node.js, and React/Next.js, and runs coding agents with repo rules and review gates.',
   heroIntro:
     'I build production web apps with Spring Boot, Node.js, Next.js, and Astro, and run coding agents on them with repo rules, isolated worktrees, and review gates.',
+  aboutDelivery:
+    'Work starts as an issue with a plan before any code. Each issue gets its own worktree, port range, and database, so two branches can run at once without sharing state. AGENTS.md names the file that owns each rule, and nothing merges until the build, the browser check, and the checks each area declares pass.',
   availability:
     'Open to remote full-stack, backend, or AI engineering roles, and project work. Based in Bali, Indonesia.',
   availabilityShort: 'Open to remote full-stack, backend, or AI engineering roles',

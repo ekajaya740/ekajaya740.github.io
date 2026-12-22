@@ -13,6 +13,17 @@ export function AboutSection() {
 
         <div className="space-y-6 text-muted-foreground leading-relaxed text-pretty">
           <p>{cv.summary}</p>
+          <p>{cv.aboutDelivery}</p>
+          <p>
+            I wrote the loop up in{' '}
+            <a
+              href="/work/agentic-delivery-system/"
+              className="text-foreground underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent"
+            >
+              the agentic delivery case study
+            </a>
+            .
+          </p>
         </div>
 
         <div className="mt-12 flex flex-wrap gap-3">

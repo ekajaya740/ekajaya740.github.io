@@ -30,7 +30,7 @@ certifications, awards, and professional development.
 The landing sections, `/cv/`, `PersonSchema`, page metadata, and the
 generated `/llms.txt` import that object. Editing `cv.ts` updates every surface; adding a
 parallel array in a component recreates the drift this replaces. Landing-only fields (`nameLines`,
-`locationShort`, `heroIntro`, `availability`, `availabilityShort`, `heroFocus`, `featuredSkills`,
+`locationShort`, `heroIntro`, `aboutDelivery`, `availability`, `availabilityShort`, `heroFocus`, `featuredSkills`,
 project `description` and `stack`) live there too, so the homepage copy is not a second source.
 
 ## Frontmatter contract
