@@ -8,30 +8,40 @@ Everything below applies at the repo root. Paths are relative to it.
 src/
   components/
     sections/    # React sections, composed by HomeSections
-      AboutSection.tsx  ContactSection.tsx  ExperienceSection.tsx
-      ProjectsSection.tsx  SkillsSection.tsx
+      AboutSection.tsx  ProofSection.tsx  ExperienceSection.tsx
+      ProjectsSection.tsx  SkillsSection.tsx  ContactSection.tsx
     react/
-      HomeSections.tsx          # island — client:idle, server-rendered
+      HomeSections.tsx          # island — client:idle; receives work cards as props
       section/HeroSection.tsx   # island — client:only, WebGL shader
       BlogFilter.tsx            # island — client:visible on /blog
       TracingBeam.tsx
       shaders/WoeHeatmap.tsx    # shader, rendered inside HeroSection.tsx
     seo/         # Head.astro, JsonLd.astro, PersonSchema.astro
     ui/          # shadcn/ui components
+    Prose.astro  # shared prose styles for blog posts and work case studies
     Navbar.astro # shared navbar; Astro + inline script, not an island
   layouts/BaseLayout.astro   # navbar, scroll progress, footer, imports global.css
   pages/
-    index.astro              # homepage, assembles every section
-    cv.astro                 # formal CV sheet in the site shell + print/download actions
+    index.astro              # homepage, assembles every section and passes work cards
+    cv.astro                 # formal CV sheet in the site shell + print action
     blog/index.astro         # post list + tag filter
     blog/[...id].astro
+    work/index.astro         # case-study list
+    work/[slug].astro        # case-study page from src/content/work
+    404.astro
+    llms.txt.ts              # generated /llms.txt from cv.ts
     sitemap.xml.ts
     rss.xml.ts
   styles/global.css          # Tailwind v4 @theme tokens + @layer base
   styles/cv.css              # formal CV sheet + A4 print, imported only by cv.astro
   content/blog/              # MDX/MD posts
-  data/cv.ts                 # single profile source for landing, /cv, image, schema, llms.txt
+  content/work/              # MDX/MD case studies
+  data/cv.ts                 # single profile source for landing, /cv, schema, metadata, llms.txt
   hooks/                     # useMediaQuery, useContainerSize
+  lib/posts.ts               # getPosts(): drafts filtered, shared by index, sitemap, RSS
+  lib/work.ts                # getWork(): drafts filtered, sorted by order
+  lib/navigation.ts          # navbar and footer link lists
+  lib/profile-links.ts       # GitHub, LinkedIn, Profill, email derived from cv.ts
   lib/utils.ts               # cn() = clsx + tailwind-merge
   lib/og/renderer.tsx        # OG image renderer, registered in astro.config.mjs
 ```
@@ -47,13 +57,24 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
   including 404, it is visible immediately. `BaseLayout.astro` owns the
   footer, which shows the full name, site links, and socials, and intentionally omits the CV
   link — the navbar owns CV.
-- **Homepage islands: two. Everything else is `.astro`.** `HeroSection` is `client:only`
-  because the shader needs WebGL. `HomeSections` composes About → Contact and is `client:idle`,
-  so the sections server-render and hydrate after the main thread is idle. `/blog` adds one
-  page-scoped `BlogFilter` island with `client:visible`. A new island costs hydration and is a
-  decision, not a default.
-- **Sections are React.** The five non-hero sections live in `src/components/sections/*.tsx`
-  and are composed by `HomeSections`. Pages, layouts, and SEO stay `.astro`.
+- **Islands: three.** `HeroSection` is `client:only` because the shader needs WebGL.
+  `HomeSections` composes About → Proof → Experience → Projects → Skills → Contact and is
+  `client:idle`, so the sections server-render and hydrate after the main thread is idle.
+  `/blog` adds one page-scoped `BlogFilter` island with `client:visible`. A new island costs
+  hydration and is a decision, not a default.
+- **Sections are React.** The six sections live in `src/components/sections/*.tsx` and are
+  composed by `HomeSections`. Pages, layouts, and SEO stay `.astro`.
+- **Project cards arrive as props.** `index.astro` calls `getWork()` and passes
+  `{ id, title, summary, timeframe, stack }` into `HomeSections`, which hands them to
+  `ProjectsSection`. React cannot import `astro:content`, so the section never reads the
+  collection itself. Card copy comes from the case study; `cv.projects` keeps the CV wording.
+  The seam is owned by `docs/agents/content.md`.
+- **`chrome={false}` hides the scroll-progress bar, nothing else.** Blog and work pages pass it
+  because the bar measures a single page scroll, not a reading list. The navbar and footer are
+  unaffected. The CV page keeps the bar.
+- **Work pages are `.astro`.** `work/index.astro` lists non-draft entries from `getWork()`;
+  `work/[slug].astro` renders one entry through `Prose.astro` and emits `CreativeWork` JSON-LD.
+  Neither page needs an island.
 - **UI SDK is the component layer for interactive parts.** Import each part from its own entry
   (e.g. `@ui-sdk/react/button`). Before using it, follow the ui-sdk skill if installed, and read
   `node_modules/@ui-sdk/react/docs/llms.txt`; to build a new component, search
@@ -95,9 +116,10 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
   JavaScript. Do not remove that override.
 - **Astro 7's Rust compiler is strict.** Keep HTML comments outside `{condition && (...)}`
   expressions, and use `attr={expression}` for dynamic attributes, not `attr="{expression}"`.
-- **The blog index is a list.** `blog/index.astro` renders `BlogFilter` from `getPosts()` and is
-  indexable. It must keep using `BaseLayout`/`Head` so `astro-takumi` has the
-  `og:title`/`og:url`/`og:type`/`og:image` fields it requires.
+- **The blog and work indexes are lists.** `blog/index.astro` renders `BlogFilter` from
+  `getPosts()`; `work/index.astro` maps `getWork()`. Both are indexable and use
+  `BaseLayout`/`Head` so `astro-takumi` has the `og:title`/`og:url`/`og:type`/`og:image` fields
+  it requires.
 - **Fenced code uses design tokens, not Shiki.** `markdown.syntaxHighlight: false` in
   `astro.config.mjs` is deliberate. Shiki's default `github-dark` emits inline
   `background-color:#24292e` on `<pre>`, overriding the token-based prose styles in
