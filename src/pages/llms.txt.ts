@@ -14,6 +14,7 @@ export const GET: APIRoute = ({ site: configuredSite }) => {
     '## Key Pages',
     `- Home: ${site}`,
     `- CV: ${site}/cv`,
+    `- Work: ${site}/work`,
     `- Blog: ${site}/blog`,
     `- RSS Feed: ${site}/rss.xml`,
     '',

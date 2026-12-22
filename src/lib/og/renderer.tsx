@@ -245,10 +245,17 @@ function TypographicCard({
 export const ogRenderer = async ({ pathname, title, description }: RenderFunctionInput) => {
   // Home is the only route with the full-bleed heat treatment; everything else
   // (blog, 404, redirect stubs) gets a typographic card so no page lacks an image.
-  const route = pathname.replace(/\/+$/, '');
+  // astro-takumi passes the route without its leading slash.
+  const route = pathname.replace(/^\/+|\/+$/g, '');
   if (route === '') return <HeatCard />;
-  const eyebrow = route.startsWith('/blog') ? 'Blog' : 'Work of Ekajaya';
-  return <TypographicCard eyebrow={eyebrow} title={title} description={description} />;
+  const eyebrow = route.startsWith('blog')
+    ? 'Blog'
+    : route.startsWith('work')
+      ? 'Work'
+      : 'Work of Ekajaya';
+  // The page <title> carries a route suffix; the card shows the subject only.
+  const cardTitle = title.replace(/\s+—\s+(Work of Ekajaya|Blog|Work)$/, '');
+  return <TypographicCard eyebrow={eyebrow} title={cardTitle} description={description} />;
 };
 
 

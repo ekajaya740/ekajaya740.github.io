@@ -28,6 +28,7 @@ export function siteNavigation(pathname: string): SiteNavigation {
       { label: 'Contact', href: section('#contact') },
     ],
     pages: [
+      { label: 'Work', href: '/work/' },
       { label: 'Blog', href: '/blog/' },
       { label: 'CV', href: '/cv/' },
     ],

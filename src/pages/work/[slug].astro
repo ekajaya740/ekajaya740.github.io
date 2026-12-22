@@ -1,0 +1,90 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import JsonLd from '@/components/seo/JsonLd.astro';
+import Prose from '@/components/Prose.astro';
+import { getWork } from '@/lib/work';
+import { render } from 'astro:content';
+import { cv } from '@/data/cv';
+
+export async function getStaticPaths() {
+  const entries = await getWork({ includeDrafts: import.meta.env.DEV });
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const site = Astro.site ?? new URL('https://workofekajaya.com');
+const canonical = new URL(`/work/${entry.id}/`, site).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: entry.data.title,
+  description: entry.data.summary,
+  url: canonical,
+  author: {
+    '@type': 'Person',
+    name: cv.name,
+    url: site.toString(),
+  },
+  keywords: entry.data.stack.join(', '),
+};
+---
+
+<BaseLayout
+  title={`${entry.data.title} — Work`}
+  description={entry.data.summary}
+  type="article"
+  chrome={false}
+>
+  <JsonLd data={jsonLd} />
+
+  <article class="max-w-3xl mx-auto px-6 py-24 md:py-32">
+    <header class="mb-12">
+      <p class="font-mono text-xs tracking-[0.3em] text-accent mb-3">WORK</p>
+
+      <h1 class="font-[family-name:var(--font-display)] text-4xl md:text-5xl font-bold text-foreground mb-6 text-balance">
+        {entry.data.title}
+      </h1>
+
+      <p class="text-lg text-muted-foreground leading-relaxed text-pretty">{entry.data.summary}</p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+        <span>{entry.data.role}</span>
+        <span aria-hidden="true">·</span>
+        <span class="font-mono text-[11px] uppercase tracking-[0.15em]">{entry.data.timeframe}</span>
+      </div>
+
+      {entry.data.metric && (
+        <div class="mt-8 border-y border-border py-6">
+          <p class="font-[family-name:var(--font-display)] text-5xl font-bold text-foreground">
+            {entry.data.metric.value}
+          </p>
+          <p class="mt-1 font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">
+            {entry.data.metric.label}
+          </p>
+        </div>
+      )}
+    </header>
+
+    <Prose>
+      <Content />
+    </Prose>
+
+    <footer class="mt-16 pt-8 border-t border-border flex flex-wrap items-center justify-between gap-4">
+      <a href="/work/" class="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        ← All work
+      </a>
+      <a
+        href="https://workofekajaya.com"
+        class="text-sm text-accent hover:text-accent/80 transition-colors"
+        rel="noopener"
+      >
+        See it live ↗
+      </a>
+    </footer>
+  </article>
+</BaseLayout>
