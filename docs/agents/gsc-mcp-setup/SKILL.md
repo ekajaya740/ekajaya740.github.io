@@ -89,12 +89,31 @@ The checked-in entry and the token are read-only on purpose: `token.json` carrie
 `webmasters.readonly`, and `.mcp.json` leaves `GSC_ALLOW_WRITE` unset. Reading sitemaps and
 inspecting URLs never needs more.
 
-A write is a deliberate, manual pass, not a config change:
+A write is a deliberate, manual pass, not a config change. There is no `mcp-gsc` command; the
+server is `uvx mcp-search-console`, mounted by `.mcp.json`.
 
-1. Re-auth with the write scope: `GSC_ALLOW_WRITE=true mcp-gsc reauthenticate`. Approve the
-   consent screen, then confirm `token.json` lists `https://www.googleapis.com/auth/webmasters`.
-2. Mount for that session with `o2ctl mcp mount gsc --env GSC_ALLOW_WRITE=true -- bash -c "$(jq -r '.mcpServers["gsc-work-of-ekajaya"].args[1]' .mcp.json)"`.
-3. Write, then unmount. Re-run step 1 without the env if you want the read-only token back.
+1. **Back up** the read-only token: `cp token.json /tmp/gsc-token-backup.json` and `chmod 600` it.
+2. **Start the consent flow.** Write the init, `notifications/initialized`, and a
+   `tools/call reauthenticate` request to a file, then run the server with stdin from that file and
+   the write env set. Run it as a supervised long-lived process: it blocks on
+   `flow.run_local_server()` until the browser callback returns, so a short job deadline kills it.
+
+   ```sh
+   GSC_ALLOW_WRITE=true \
+   GSC_CONFIG_DIR="$HOME/.config/mcp-gsc/work-of-ekajaya" \
+   GSC_OAUTH_CLIENT_SECRETS_FILE="$HOME/.config/mcp-gsc/work-of-ekajaya/client_secrets.json" \
+   uvx mcp-search-console < /tmp/gsc-reauth-rpc.txt > /tmp/gsc-reauth.log 2>&1
+   ```
+
+   The log prints a `https://accounts.google.com/o/oauth2/auth?...` URL. Open it in a browser that
+   has the property owner's Google session, pick the account, and click Continue. The callback
+   hits the loopback port in that URL, so the browser must run on this machine.
+3. **Confirm the scope.** `token.json` now lists `https://www.googleapis.com/auth/webmasters`.
+4. **Mount and write** for that session:
+   `o2ctl mcp mount gsc -- bash -c 'GSC_ALLOW_WRITE=true GSC_CONFIG_DIR="$HOME/.config/mcp-gsc/work-of-ekajaya" GSC_OAUTH_CLIENT_SECRETS_FILE="$HOME/.config/mcp-gsc/work-of-ekajaya/client_secrets.json" exec uvx mcp-search-console'`
+5. **Unmount and restore** the read-only token from the backup, `chmod 600`, then prove the read
+   path with `list_properties` on a default mount. A step-up consent can invalidate the older
+   refresh token, so check before deleting the backup.
 
 Do not commit `GSC_ALLOW_WRITE` into `.mcp.json`.
 
