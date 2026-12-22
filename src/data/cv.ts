@@ -87,7 +87,7 @@ export const cv = {
   aboutDelivery:
     'Work starts as an issue with a plan before any code. Each issue gets its own worktree, port range, and database, so two branches can run at once without sharing state. AGENTS.md names the file that owns each rule, and nothing merges until the build, the browser check, and the checks each area declares pass.',
   availability:
-    'Open to remote full-stack, backend, or AI engineering roles, and project work. Based in Bali, Indonesia.',
+    'Open to remote full-stack, backend, or AI engineering roles and project work. Based in Bali, Indonesia.',
   availabilityShort: 'Open to remote full-stack, backend, or AI engineering roles',
   heroFocus: 'Coding agents, backend architecture',
   featuredSkills: [
@@ -141,7 +141,7 @@ export const cv = {
         'Deployed across four providers: Cloudflare Workers, Railway, Neon, and Upstash, with separate environments',
         'Stored visit, link-click, and geographic analytics as time-series data in TimescaleDB',
         'Maintained a GitHub Actions CI/CD pipeline for builds and deployments',
-        'Runs coding agents on the Profill build with repo rules, review gates, and one worktree and Postgres database per branch',
+        'Runs coding agents on the Profill build with repo rules, review gates, and one worktree and one Postgres database per branch',
         'Shaped product features with non-technical stakeholders',
       ],
     },

@@ -7,7 +7,7 @@ export function SkillsSection() {
         <header className="mb-16">
           <p className="font-mono text-xs tracking-[0.3em] text-accent mb-3">SKILLS</p>
           <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-5xl font-bold text-foreground text-balance">
-            What I know.
+            Tools and credentials.
           </h2>
         </header>
 
