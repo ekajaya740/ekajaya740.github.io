@@ -23,6 +23,12 @@ bun-debug.log*
 .env.production
 .env.*.local
 
+# credentials (GSC lives in ~/.config/mcp-gsc, never here)
+token.json
+client_secrets.json
+service_account.json
+*.pem
+
 # macOS-specific files
 .DS_Store
 .AppleDouble
