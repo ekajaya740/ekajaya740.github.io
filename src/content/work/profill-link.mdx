@@ -50,9 +50,9 @@ The repository is a Turborepo monorepo with the backend, the web app, the dashbo
 
 ## The gates
 
-The rules are scripts, not paragraphs. The repo runs checks for file size, colour literals, design tokens, dependency drift, duplicated rules, branch names, and section references. A rule that only lives in a document drifts; a check that fails the build does not.
+The rules are scripts, not paragraphs. The repo has checks for file size, colour literals, design tokens, dependency drift, duplicated rules, branch names, and section references. A rule that only lives in a document drifts; a check that exits non-zero does not.
 
-CI runs the same commands locally and in the pipeline, so an agent and I get the same verdict.
+The gate runs before a push, against the whole tree. Nothing downstream repeats it: the deploy workflow builds each app and does not typecheck. A push is the last moment where a failure is cheap.
 
 ## Result
 
