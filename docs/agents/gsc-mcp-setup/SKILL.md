@@ -118,7 +118,8 @@ server is `uvx mcp-search-console`, mounted by `.mcp.json`.
 Do not commit `GSC_ALLOW_WRITE` into `.mcp.json`.
 
 Known state, as of 22 Dec 2026: `https://workofekajaya.com/sitemap.xml` is submitted and valid with
-9 URLs, and `/cv/` was added to the priority crawl queue. The old
+10 URLs. `/` and `/cv/` are indexed; every other published URL has been added to the priority crawl
+queue. The old
 `https://workofekajaya.com/sitemap-index.xml` entry still appears even though it returns 404; Google
 drops a 404 sitemap on its own, so leave it. Deleting it needs `GSC_ALLOW_DESTRUCTIVE`, which also
 unlocks `add_site` and `delete_site`.
