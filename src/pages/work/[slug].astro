@@ -5,6 +5,7 @@ import Prose from '@/components/Prose.astro';
 import { getWork } from '@/lib/work';
 import { render } from 'astro:content';
 import { cv } from '@/data/cv';
+import { campaignUrl } from '@/lib/utm';
 
 export async function getStaticPaths() {
   const entries = await getWork({ includeDrafts: import.meta.env.DEV });
@@ -57,6 +58,17 @@ const jsonLd = {
         <span aria-hidden="true">·</span>
         <span class="font-mono text-[11px] uppercase tracking-[0.15em]">{entry.data.timeframe}</span>
       </div>
+
+      {entry.data.href && (
+        <a
+          href={campaignUrl(entry.data.href, 'work', entry.id)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 inline-block font-mono text-[11px] uppercase tracking-[0.15em] text-accent hover:underline underline-offset-4"
+        >
+          Visit {new URL(entry.data.href).host} ↗
+        </a>
+      )}
 
       {entry.data.metric && (
         <div class="mt-8 border-y border-border py-6">

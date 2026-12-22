@@ -10,6 +10,7 @@ import { Copy, Link2, Mail } from 'lucide-react';
 import { BrandIcon } from '@/components/react/BrandIcons';
 import { cv } from '@/data/cv';
 import { profileLinks } from '@/lib/profile-links';
+import { campaignUrl } from '@/lib/utm';
 
 const primaryButton =
   'inline-flex items-center gap-2 px-6 py-3 min-h-[44px] bg-foreground text-background rounded-md font-mono text-sm font-medium whitespace-nowrap active:scale-[0.96] transition-transform w-fit';
@@ -58,7 +59,7 @@ export function ContactSection() {
               key={link.href}
               render={
                 <a
-                  href={link.href}
+                  href={link.kind === 'profill' ? campaignUrl(link.href, 'contact', 'profill') : link.href}
                   target="_blank"
                   rel="noopener noreferrer"
                 />

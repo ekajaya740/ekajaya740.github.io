@@ -22,6 +22,7 @@ export const collections = {
       summary: z.string(),
       role: z.string(),
       timeframe: z.string(),
+      href: z.string().url().optional(),
       stack: z.array(z.string()).default([]),
       metric: z
         .object({

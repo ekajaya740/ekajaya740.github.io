@@ -1,5 +1,6 @@
 import { cv } from '@/data/cv';
 import { profileLinks } from '@/lib/profile-links';
+import { campaignUrl } from '@/lib/utm';
 
 export interface NavLink {
   label: string;
@@ -35,7 +36,7 @@ export function siteNavigation(pathname: string): SiteNavigation {
     socials: [
       ...profileLinks.map((link) => ({
         label: link.label,
-        href: link.href,
+        href: link.kind === 'profill' ? campaignUrl(link.href, 'footer', 'profill') : link.href,
         external: true,
       })),
       { label: 'Email', href: `mailto:${cv.email}` },

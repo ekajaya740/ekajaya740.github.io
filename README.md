@@ -174,6 +174,6 @@ that affects a page, also check it in `bun run preview`:
 - [`AGENTS.md`](AGENTS.md) — hard rules, worktree process, README and copy requirements.
 - [`DESIGN.md`](DESIGN.md) — palette, type, spacing, motion, and CV treatment.
 - [`GLOSSARY.md`](GLOSSARY.md) — project terms.
-- [`docs/agents/`](docs/agents/) — detailed content, frontend, domain, issue, and GSC notes.
+- [`docs/agents/`](docs/agents/) — detailed content, frontend, domain, issue, outreach, and GSC notes.
 
 This is a personal site. The source is public for reference and review.
