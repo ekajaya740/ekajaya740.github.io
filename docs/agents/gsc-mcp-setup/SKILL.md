@@ -81,4 +81,23 @@ config, and the credential directory is mode 700 with its files at mode 600.
 - The OAuth consent screen in **Testing** admits only listed test users; add the
   signing-in account or publish the app, or Google returns `Access blocked`.
 - `GSC_CONFIG_DIR` is not tilde-expanded. The `bash -c` entry expands `$HOME`.
-- Leave `GSC_ALLOW_WRITE` and `GSC_ALLOW_DESTRUCTIVE` unset.
+- Leave `GSC_ALLOW_DESTRUCTIVE` unset. `GSC_ALLOW_WRITE` stays unset in `.mcp.json`; see Write scope.
+
+## Write scope
+
+The checked-in entry and the token are read-only on purpose: `token.json` carries only
+`webmasters.readonly`, and `.mcp.json` leaves `GSC_ALLOW_WRITE` unset. Reading sitemaps and
+inspecting URLs never needs more.
+
+A write is a deliberate, manual pass, not a config change:
+
+1. Re-auth with the write scope: `GSC_ALLOW_WRITE=true mcp-gsc reauthenticate`. Approve the
+   consent screen, then confirm `token.json` lists `https://www.googleapis.com/auth/webmasters`.
+2. Mount for that session with `o2ctl mcp mount gsc --env GSC_ALLOW_WRITE=true -- bash -c "$(jq -r '.mcpServers["gsc-work-of-ekajaya"].args[1]' .mcp.json)"`.
+3. Write, then unmount. Re-run step 1 without the env if you want the read-only token back.
+
+Do not commit `GSC_ALLOW_WRITE` into `.mcp.json`.
+
+Known state: GSC lists `https://workofekajaya.com/sitemap-index.xml`, which returns 404. The site
+emits `https://workofekajaya.com/sitemap.xml`. Submit that one, and delete the stale entry, on the
+next write pass.

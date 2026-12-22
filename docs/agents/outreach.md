@@ -36,7 +36,7 @@ One row per week, filled from those two sources:
 | --- | --- |
 | Qualified conversations | Manual count: replies, DMs, calls that could lead to work |
 | Case-study reads | Search Console clicks on `/work/*` |
-| Outbound visits | profill.link analytics, sessions tagged `utm_medium=work` |
+| Outbound visits | profill.link analytics, sessions carrying `utm_source=workofekajaya` (any of `footer`, `contact`, `work`) |
 | Notes | What moved, what stalled |
 
 Rules: a blank cell means "not measured". Never write a zero to fill a column, and never add a
