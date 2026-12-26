@@ -92,7 +92,8 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
   `cv.css` with `font-display: optional`, so a slow first load keeps the matched fallback font.
 - **Fonts**: site UI uses `--font-display` (Goldman) headings, `--font-sans` (Sansation) body,
   `--font-mono` (Share Tech Mono) labels. The CV page shell uses those; the CV sheet uses only
-  Source Serif 4, declared in `cv.css`.
+  Source Serif 4, declared in `cv.css`; `cv.astro` preloads its three latin woff2 files through
+  the layout's `head` slot.
 - **Icons**: React components use `lucide-react`; Astro components use
   `<Icon name="lucide:name" size={16} />` from `astro-icon/components`. A new Astro icon name
   must also be added to the `include.lucide` list in `astro.config.mjs`, or it does not render.

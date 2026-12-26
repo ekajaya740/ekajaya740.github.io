@@ -1,10 +1,18 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { cv } from '@/data/cv';
+import serif400 from '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2?url';
+import serif600 from '@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2?url';
+import serif700 from '@fontsource/source-serif-4/files/source-serif-4-latin-700-normal.woff2?url';
 import '@/styles/cv.css';
 ---
 
 <BaseLayout title={`CV — ${cv.name}`} description={cv.description}>
+  <Fragment slot="head">
+    <link rel="preload" href={serif400} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={serif600} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={serif700} as="font" type="font/woff2" crossorigin="anonymous" />
+  </Fragment>
   <div class="cv-page">
     <div class="cv-actions">
       <a href="/" class="cv-action">← Back to site</a>

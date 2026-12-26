@@ -44,7 +44,9 @@ const year = new Date().getFullYear();
       type={type}
       publishedTime={publishedTime}
       modifiedTime={modifiedTime}
-    />
+    >
+      <slot name="head" />
+    </Head>
     <PersonSchema />
     <!-- Iconify SVG icons (bundled at build time via astro-icon) -->
     <style is:global>
