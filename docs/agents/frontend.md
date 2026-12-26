@@ -166,6 +166,11 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
   and the bar opened again. Cause: the container's focus handler reopened on focus regardless
   of where focus came from. Fix: ignore focus events whose `relatedTarget` is already inside the
   container.
+- **Hero menu stayed open after a pointer click.** Symptom: clicking Menu opened the bar, then
+  moving the pointer away left it open. Cause: the click focused the button, and mouse leave
+  treated any focus inside the container as keyboard focus. Fix: keep pointer mousedown from
+  focusing Menu, and keep the bar open on mouse leave only when the focused element matches
+  `:focus-visible`. Keyboard activation still toggles.
 
 ## Runtime and cleanup
 

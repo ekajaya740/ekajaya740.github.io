@@ -135,7 +135,13 @@ function HeroMenu() {
   const handleMouseLeave = () => {
     if (!hoverPointer()) return;
     const active = document.activeElement;
-    if (active instanceof Node && containerRef.current?.contains(active)) return;
+    if (
+      active instanceof HTMLElement &&
+      containerRef.current?.contains(active) &&
+      active.matches(':focus-visible')
+    ) {
+      return;
+    }
     setOpen(false);
   };
 
@@ -148,6 +154,10 @@ function HeroMenu() {
 
   const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
+  };
+
+  const handleMouseDown = (event: MouseEvent<HTMLButtonElement>) => {
+    if (hoverPointer()) event.preventDefault();
   };
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
@@ -179,7 +189,7 @@ function HeroMenu() {
       onFocus={handleFocus}
       onBlur={handleBlur}
       onKeyDown={handleKeyDown}
-      className={`flex h-12 flex-row-reverse items-stretch overflow-hidden rounded-md border bg-background/85 backdrop-blur-md transition-colors duration-150 ${
+      className={`flex h-12 flex-row-reverse items-stretch rounded-md border bg-background/85 backdrop-blur-md transition-colors duration-150 ${
         open ? 'border-accent' : 'border-border'
       }`}
       style={{
@@ -193,9 +203,11 @@ function HeroMenu() {
       <Button
         id="hero-menu-trigger"
         type="button"
+        className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
         aria-haspopup={canHover ? 'menu' : 'dialog'}
         aria-controls={canHover ? 'hero-menu' : 'site-menu'}
         aria-expanded={canHover ? open : siteMenuOpen}
+        onMouseDown={handleMouseDown}
         onClick={handleClick}
         style={{
           border: 'none',
