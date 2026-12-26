@@ -1,6 +1,6 @@
 ---
 title: Profill.link
-summary: "A digital identity platform: one link per person for cards, profiles, and contact details. Built as a Turborepo monorepo and deployed on Cloudflare."
+summary: "A digital identity platform built with coding agents: one issue, one worktree, one Postgres database per branch, and repo checks before every push."
 role: Full-stack engineer
 timeframe: August 2025 – present
 href: https://profill.link
@@ -17,10 +17,10 @@ stack:
 metric:
   value: "642"
   label: Agent sessions recorded on the build, as of December 2026
-order: 2
+order: 1
 ---
 
-Profill is a place to keep the links you hand out: a profile, cards, contact details, and the analytics behind them. It has run in production since 2025 with coding agents doing much of the implementation.
+Profill is a place to keep the links you hand out: a profile, cards, contact details, and the analytics behind them. It has run in production since 2025. It is also the longest-running test of my agentic delivery loop: coding agents do most of the implementation, and the repository decides what reaches production.
 
 ## The product
 
@@ -40,18 +40,46 @@ Deployment is split across Cloudflare Workers, Railway, Neon, and Upstash, with 
 
 ## The delivery loop
 
-The repository is a Turborepo monorepo with the backend, the web app, the dashboard, a Storybook worker, and shared packages. Every change starts as an issue with a plan. Then:
+The repository is a Turborepo monorepo with the backend, the web app, the dashboard, a Storybook worker, and shared packages. Every change starts as an issue with a plan.
 
-1. A worktree per task, cut from the branch it will merge into.
-2. A Postgres database per worktree, so two branches cannot share state.
-3. A port range per agent, so preview servers do not collide.
-4. Plans that live in the worktree and die with it. The issue keeps the intent.
+<figure class="my-10">
+  <svg viewBox="0 0 720 132" class="w-full h-auto font-mono" role="img" aria-label="Four steps: GitHub issue, isolated worktree, review gates, production deploy">
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="4" y="34" width="150" height="64" rx="8" />
+      <rect x="188" y="34" width="150" height="64" rx="8" />
+      <rect x="372" y="34" width="150" height="64" rx="8" />
+      <rect x="556" y="34" width="150" height="64" rx="8" />
+    </g>
+    <g fill="currentColor" font-size="13" letter-spacing="0.12em" text-anchor="middle">
+      <text x="79" y="62">ISSUE</text>
+      <text x="263" y="62">WORKTREE</text>
+      <text x="447" y="62">GATES</text>
+      <text x="631" y="62">DEPLOY</text>
+    </g>
+    <g fill="currentColor" font-size="10" opacity="0.6" text-anchor="middle">
+      <text x="79" y="81">scope + criteria</text>
+      <text x="263" y="81">database + ports</text>
+      <text x="447" y="81">scripts before push</text>
+      <text x="631" y="81">build and deploy</text>
+    </g>
+    <g stroke="var(--color-accent)" stroke-width="1.5" fill="none">
+      <path d="M158 66h22" /><path d="M174 61l7 5-7 5" />
+      <path d="M342 66h22" /><path d="M358 61l7 5-7 5" />
+      <path d="M526 66h22" /><path d="M542 61l7 5-7 5" />
+    </g>
+  </svg>
+  <figcaption class="mt-3 text-center font-mono text-[11px] tracking-[0.12em] uppercase text-muted-foreground">
+    Issue → worktree → gates → deploy
+  </figcaption>
+</figure>
 
-## The gates
+**Open the issue first.** The issue carries the scope and the acceptance criteria. A change that cannot name its issue does not start.
 
-The rules are scripts, not paragraphs. The repo has checks for file size, colour literals, design tokens, dependency drift, duplicated rules, branch names, and section references. A rule that only lives in a document drifts; a check that exits non-zero does not.
+**One worktree per issue.** Each task gets a worktree cut from the branch it will merge into. It also gets a Postgres database of its own and a port range for its preview server, so two branches cannot share state or collide on a port. Plans live in the worktree and die with it; the issue keeps the intent.
 
-The gate runs before a push, against the whole tree. Nothing downstream repeats it: the deploy workflow builds each app and does not typecheck. A push is the last moment where a failure is cheap.
+**Run the gates.** The rules are scripts, not paragraphs. The repo has checks for file size, colour literals, design tokens, dependency drift, duplicated rules, branch names, and section references. A rule that only lives in a document drifts; a check that exits non-zero does not.
+
+The gate runs before a push, against the whole tree. Nothing downstream repeats it: the deploy workflow builds each app and does not typecheck. A push is the last moment where a failure is cheap, so a failed gate stops the work before it reaches `main`.
 
 ## Result
 

@@ -15,14 +15,13 @@ export function AboutSection() {
           <p>{cv.summary}</p>
           <p>{cv.aboutDelivery}</p>
           <p>
-            I wrote the loop up in{' '}
+            I run this loop on{' '}
             <a
-              href="/work/agentic-delivery-system/"
+              href="/work/profill-link/"
               className="text-foreground underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent"
             >
-              the agentic delivery case study
-            </a>
-            .
+              Profill.link
+            </a>. Its case study covers the product and the delivery path.
           </p>
         </div>
 

@@ -64,8 +64,7 @@ client code, credentials, or a count you cannot point at.
 
 ## Rules
 
-- **Filenames become URL slugs.** kebab-case: `agentic-delivery-system.mdx` →
-  `/work/agentic-delivery-system/`. Renaming a published file breaks the URL; there are no
-  redirects.
+- **Filenames become URL slugs.** kebab-case: `profill-link.mdx` →
+  `/work/profill-link/`. Renaming a published file breaks the URL; there are no redirects.
 - **The schema is the contract.** Adding a frontmatter key means editing
   `src/content.config.ts` first, then the case study. A key only in the file is silently dropped.

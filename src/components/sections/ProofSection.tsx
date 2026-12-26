@@ -44,10 +44,10 @@ export function ProofSection() {
         <p className="text-muted-foreground leading-relaxed text-pretty mt-12">
           Read{' '}
           <a
-            href="/work/agentic-delivery-system/"
+            href="/work/profill-link/"
             className="text-foreground underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent"
           >
-            the agentic delivery case study
+            the Profill case study
           </a>{' '}
           for the loop.
         </p>
