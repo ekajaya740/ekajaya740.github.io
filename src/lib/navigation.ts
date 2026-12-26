@@ -30,7 +30,6 @@ export function siteNavigation(pathname: string): SiteNavigation {
     ],
     pages: [
       { label: 'Work', href: '/work/' },
-      { label: 'Blog', href: '/blog/' },
       { label: 'CV', href: '/cv/' },
     ],
     socials: [

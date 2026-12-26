@@ -49,14 +49,7 @@ export function ProofSection() {
           >
             the agentic delivery case study
           </a>{' '}
-          for the loop, or{' '}
-          <a
-            href="/blog/shipping-with-coding-agents/"
-            className="text-foreground underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent"
-          >
-            the post
-          </a>{' '}
-          for the incidents.
+          for the loop.
         </p>
       </div>
     </section>

@@ -2,7 +2,7 @@
 
 Personal portfolio for **I Putu Ekajaya Awidya Putra**, a full-stack engineer in Bali.
 
-[Live site](https://workofekajaya.com) · [CV](https://workofekajaya.com/cv) · [Work](https://workofekajaya.com/work) · [Blog](https://workofekajaya.com/blog) · [llms.txt](https://workofekajaya.com/llms.txt)
+[Live site](https://workofekajaya.com) · [CV](https://workofekajaya.com/cv) · [Work](https://workofekajaya.com/work) · [llms.txt](https://workofekajaya.com/llms.txt)
 
 [![Deploy to GitHub Pages](https://github.com/ekajaya740/ekajaya740.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/ekajaya740/ekajaya740.github.io/actions/workflows/deploy.yml)
 
@@ -11,19 +11,19 @@ Personal portfolio for **I Putu Ekajaya Awidya Putra**, a full-stack engineer in
 ## What it is
 
 A static Astro site. The homepage covers profile, experience, projects, skills, and contact. The
-CV page renders a formal sheet and prints to PDF. The blog lists posts and filters by tag. Work
-case studies explain how a system was built, with one diagram, one number, and one live link.
-The build also produces the sitemap, RSS feed, `llms.txt`, and Open Graph images.
+CV page renders a formal sheet and prints to PDF. Work case studies explain how a system was
+built, with one diagram, one number, and one live link. The build also produces the sitemap,
+`llms.txt`, and Open Graph images.
 Content pages also carry `Person` JSON-LD from `src/components/seo/PersonSchema.astro`; the 404
 page omits it. The schema includes name, role, email, employer, education, skills, and profile
 links.
 
-Three React islands add behavior: the shader hero loads only in the browser, the home sections
-hydrate when idle, and the blog tag filter hydrates when visible. Everything else is server-rendered
-HTML. There are no analytics or tracking scripts.
+Two React islands add behavior: the shader hero loads only in the browser, and the home sections
+hydrate when idle. Everything else is server-rendered HTML. There are no analytics or tracking
+scripts.
 
 Every page renders the shared Astro navbar. It stays hidden while the homepage hero is visible,
-appears after the hero scrolls out, and shows immediately on the CV, blog, and 404 pages. Every
+appears after the hero scrolls out, and shows immediately on the CV, work, and 404 pages. Every
 page except the lean 404 also renders the footer, which lists the full name, site links, and
 GitHub, LinkedIn, Profill.link, and email. The CV link is in the navbar, not the footer.
 
@@ -33,17 +33,14 @@ GitHub, LinkedIn, Profill.link, and email. The CV link is in the navbar, not the
 | --- | --- | --- |
 | `/` | `src/pages/index.astro` | Hero, about, experience, projects, skills, contact |
 | `/cv/` | `src/pages/cv.astro` | Screen CV with Print / Save as PDF |
-| `/blog/` | `src/pages/blog/index.astro` | Post list with tag filter |
-| `/blog/<slug>/` | `src/pages/blog/[...id].astro` | MDX or Markdown post |
 | `/work/` | `src/pages/work/index.astro` | Case-study list |
 | `/work/<slug>/` | `src/pages/work/[slug].astro` | MDX or Markdown case study |
 | `/404.html` | `src/pages/404.astro` | Not-found page |
 | `/llms.txt` | `src/pages/llms.txt.ts` | Generated from the CV profile |
-| `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Home, CV, work and blog indexes, and non-draft entries |
-| `/rss.xml` | `src/pages/rss.xml.ts` | Non-draft posts |
+| `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Home, CV and work indexes, and non-draft case studies |
 | `/<route>.png` | `src/lib/og/renderer.tsx` | 1200×630 Open Graph card per page |
 
-Drafts never appear in the build, sitemap, RSS feed, or OG cards.
+Drafts never appear in the build, sitemap, or OG cards.
 
 ## Stack
 
@@ -87,20 +84,18 @@ No environment variables are required to build or preview the site.
 src/
   components/
     sections/            React home sections: About, Experience, Projects, Skills, Contact
-    react/               HomeSections island, HeroSection, BlogFilter, TracingBeam, shaders
+    react/               HomeSections island, HeroSection, TracingBeam, shaders
     seo/                 Head, JsonLd, PersonSchema
     Navbar.astro         Shared navbar; hidden while the homepage hero is visible
-  content/blog/          MDX and Markdown posts
   content/work/          MDX and Markdown case studies
   data/cv.ts             Profile source for landing, CV, schema, metadata, llms.txt
   hooks/                 useMediaQuery, useContainerSize
   layouts/BaseLayout.astro  Navbar, scroll progress, footer, shared metadata
   lib/
     og/renderer.tsx      Open Graph image renderer
-    posts.ts             Post loading and draft filtering
     work.ts              Case-study loading and draft filtering
     utils.ts             cn() = clsx + tailwind-merge
-  pages/                 Home, CV, work, blog, sitemap, RSS, llms.txt, 404
+  pages/                 Home, CV, work, sitemap, llms.txt, 404
   styles/
     global.css           Tailwind v4 theme tokens
     cv.css               Site CV shell, formal sheet, and A4 print rules
@@ -114,16 +109,6 @@ docs/
 `src/data/cv.ts` is the single profile source. The landing sections, `/cv/`, Person schema, page
 metadata, and `/llms.txt` import it. Edit the profile once there; do not add parallel experience,
 project, or skills arrays in components.
-
-## Writing a post
-
-Add an `.md` or `.mdx` file under `src/content/blog/`. The filename becomes the URL slug.
-
-Required frontmatter: `title`, `description`, and `pubDate`. Optional keys: `updatedDate`,
-`author`, `tags`, `draft`, and `coverImage`. The schema lives in `src/content.config.ts`.
-
-Set `draft: true` to keep a post out of production while it remains visible in dev. The shared
-filter is `getPosts()` in `src/lib/posts.ts`; the blog index, sitemap, and RSS feed all use it.
 
 ## Writing a case study
 
@@ -162,11 +147,10 @@ deliberately; `main` is production.
 that affects a page, also check it in `bun run preview`:
 
 - Home at desktop and 390px wide. The navbar is hidden over the hero and appears after scrolling past it.
-- `/cv/`, `/blog/`, `/work/`, and the 404 page show the navbar; the CV page keeps the site footer.
+- `/cv/`, `/work/`, and the 404 page show the navbar; the CV page keeps the site footer.
 - Footer shows the full name and no CV link.
 - `/cv/` on screen, then Print / Save as PDF at A4.
-- `dist/llms.txt`, `dist/sitemap.xml`, and `dist/rss.xml` exist.
-- Blog index filter and a post page.
+- `dist/llms.txt` and `dist/sitemap.xml` exist.
 - Work index and a case-study page.
 
 ## Docs

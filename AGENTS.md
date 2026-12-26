@@ -2,7 +2,7 @@
 
 ## What this is
 
-Personal portfolio and blog for I Putu Ekajaya Awidya Putra, served at
+Personal portfolio for I Putu Ekajaya Awidya Putra, served at
 https://workofekajaya.com. A static Astro site published to GitHub Pages: every build is a full
 static render, so a bad build is a broken public site, not a failed deploy step.
 
@@ -14,8 +14,8 @@ static render, so a bad build is a broken public site, not a failed deploy step.
 ## Stack
 
 Bun 1.4 · Astro 7 (static output) ·
-Tailwind CSS v4 via `@tailwindcss/vite` · React 19, three islands (hero `client:only`, home
-content `client:idle`, blog filter `client:visible`) · UI SDK for interactive parts · GitHub Pages.
+Tailwind CSS v4 via `@tailwindcss/vite` · React 19, two islands (hero `client:only`, home
+content `client:idle`) · UI SDK for interactive parts · GitHub Pages.
 
 The site lives at the repo root. Paths in `docs/agents/` are relative to the root.
 
@@ -24,7 +24,7 @@ The site lives at the repo root. Paths in `docs/agents/` are relative to the roo
 | Topic | File | Load it when |
 | ----- | ---- | ------------ |
 | Components, UI SDK, tokens, icons, islands | docs/agents/frontend.md | Any edit inside `src/` |
-| Blog frontmatter, slugs, and copy voice | docs/agents/content.md | Adding or editing a post, or writing user-facing copy |
+| Work case studies, slugs, and copy voice | docs/agents/content.md | Adding or editing a case study, or writing user-facing copy |
 | Visual identity, palette, type, spacing, do's and don'ts | DESIGN.md | Any change to how the site looks, or any new visual artifact |
 | The words this project uses, and the ones it refuses | GLOSSARY.md | Naming anything, in code, copy, or docs |
 | GSC MCP — setup, credentials, verification | docs/agents/gsc-mcp-setup/SKILL.md | The `gsc-work-of-ekajaya` server in `.mcp.json` is missing, unauthenticated, or needs a new-machine credential |
@@ -37,7 +37,7 @@ The site lives at the repo root. Paths in `docs/agents/` are relative to the roo
   it. Setup, styling, and island rules live in `docs/agents/frontend.md`.
 - **All user-facing text is curated with `humanizer`.** Load `skill://humanizer` and apply it
   before shipping any string a user reads: UI labels, headings, buttons, empty states, errors,
-  metadata, alt text, blog posts, case studies, and CV text. `docs/agents/content.md` owns the
+  metadata, alt text, case studies, and CV text. `docs/agents/content.md` owns the
   scope and exclusions.
 - **Profile content lives in `src/data/cv.ts`.** The landing sections, `/cv/`, Person schema,
   page metadata, and `/llms.txt` read from it. Edit the profile once there; do not add parallel

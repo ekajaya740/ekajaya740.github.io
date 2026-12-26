@@ -1,7 +1,7 @@
-# Content — blog, work, copy, voice
+# Content — work, copy, voice
 
-Blog posts and work case studies are MDX/MD files under `src/content/`, loaded by Content
-Collections v2 (`src/content.config.ts`, `glob` loader).
+Work case studies are MDX/MD files under `src/content/work/`, loaded by Content Collections v2
+(`src/content.config.ts`, `glob` loader).
 
 ## Voice
 
@@ -13,7 +13,7 @@ Covers:
 
 - UI text: headings, labels, buttons, placeholders, empty states, errors, and toasts.
 - Metadata: page titles, descriptions, OG copy, and alt text.
-- Content: blog posts, case studies, CV text, and contact or availability copy.
+- Content: case studies, CV text, and contact or availability copy.
 
 The skill edits prose only. Leave code, commands, paths, URLs, data values, and direct
 quotations alone. Re-run the check after any copy change, not only on the first draft. A short
@@ -21,7 +21,7 @@ label may need no edit; the requirement is that it was checked.
 
 Before restructuring a page, name the narrative pattern it is using with the project-local
 `storytelling` skill: protagonist-arc, choreography, situation → complication → resolution, or
-what-is / what-could-be. Reference pages (the CV, the work and blog indexes, 404) have none;
+what-is / what-could-be. Reference pages (the CV, the work index, 404) have none;
 do not force an arc onto them. A pattern only holds if its beats are true: a "what the gates
 caught" list must contain gate failures, not process lapses.
 
@@ -45,24 +45,6 @@ parallel array in a component recreates the drift this replaces. Landing-only fi
 `featuredSkills`) live there too, so the homepage copy is not a second source. A project's homepage
 card reads the case study frontmatter instead of `cv.projects`.
 
-## Frontmatter contract
-
-Required, or the build fails:
-
-| Key | Type |
-| --- | --- |
-| `title` | string |
-| `description` | string |
-| `pubDate` | date (coerced) |
-
-Optional, with defaults: `updatedDate`, `author` (default `I Putu Ekajaya Awidya Putra`),
-`tags` (`[]`), `draft` (`false`), `coverImage`.
-
-`draft: true` keeps a post out of production. `src/lib/posts.ts` owns the filter; every consumer
-imports `getPosts()` from there. `rss.xml.ts` and `sitemap.xml.ts` always exclude drafts, and
-`blog/[...id].astro` excludes them unless `import.meta.env.DEV` is true, so drafts stay reviewable
-in dev but produce no page, sitemap entry, or OG card in a build.
-
 ## Work frontmatter contract
 
 Case studies live in `src/content/work/`. Required: `title`, `summary`, `role`, and `timeframe`
@@ -82,11 +64,8 @@ client code, credentials, or a count you cannot point at.
 
 ## Rules
 
-- **The blog index and sitemap read from `getPosts()`.** The index lists non-draft posts;
-  `sitemap.xml.ts` includes `/`, `/blog/`, and every non-draft post. Both stay on that helper so
-  drafts never leak.
-- **Filenames become URL slugs.** kebab-case: `hello-world.mdx` → `/blog/hello-world/`.
-  Renaming a published file breaks the URL; there are no redirects.
+- **Filenames become URL slugs.** kebab-case: `agentic-delivery-system.mdx` →
+  `/work/agentic-delivery-system/`. Renaming a published file breaks the URL; there are no
+  redirects.
 - **The schema is the contract.** Adding a frontmatter key means editing
-  `src/content.config.ts` first, then the post. A key only in the post is silently dropped.
-- **Do not edit a published post's `pubDate`** to make it look newer; use `updatedDate`.
+  `src/content.config.ts` first, then the case study. A key only in the file is silently dropped.

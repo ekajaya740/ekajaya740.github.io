@@ -32,7 +32,6 @@
   },
   "devDependencies": {
     "@astrojs/mdx": "8.2.0",
-    "@astrojs/rss": "4.0.20",
     "@iconify-json/lucide": "1.2.168",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",

@@ -30,7 +30,7 @@ exactly six: `hero`, `about`, `experience`, `projects`, `skills`, `contact`.
 _Avoid_: block, panel, page, module
 
 **Chrome**:
-The home-only page furniture: the scroll progress bar and its inline script. Blog posts pass
+The home-only page furniture: the scroll progress bar and its inline script. Work pages pass
 `chrome={false}` because the bar would track nothing.
 _Avoid_: layout, shell, UI, navigation
 
@@ -56,8 +56,7 @@ _Avoid_: logo, mark, icon, avatar
 **Island**:
 A React component hydrated on the client through an Astro client directive. The homepage has
 two: the hero (`client:only`, WebGL) and `HomeSections` (`client:idle`, all five content
-sections). `/blog` has one page-scoped `BlogFilter` island (`client:visible`). A new island is a
-decision, not a convenience.
+sections). A new island is a decision, not a convenience.
 _Avoid_: component, widget, client component
 
 **UI SDK**:
@@ -65,11 +64,6 @@ The headless behavior library (`@ui-sdk/react` plus `@ui-sdk/core`) that supplie
 parts such as Button, Tabs, Timeline, and Toast. It owns behavior and accessibility, not visual
 design; `DESIGN.md` still owns the look.
 _Avoid_: component library, design system, Radix, shadcn
-
-**Post**:
-A blog entry, one MDX/MD file in `src/content/blog/`, whose filename is its URL slug. Draft
-handling lives in `docs/agents/content.md`.
-_Avoid_: article, blog, entry, page
 
 **Standard**:
 The repo's own rule set — `AGENTS.md` plus `docs/agents/*` — describing how this codebase is

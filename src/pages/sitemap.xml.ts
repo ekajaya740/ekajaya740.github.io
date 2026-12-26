@@ -1,5 +1,4 @@
 import type { APIRoute } from 'astro';
-import { getPosts } from '@/lib/posts';
 import { getWork } from '@/lib/work';
 
 const escapeXml = (value: string) =>
@@ -19,20 +18,12 @@ type SitemapEntry = {
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site ?? new URL('https://workofekajaya.com');
-  const posts = await getPosts();
   const work = await getWork();
 
   const entries: SitemapEntry[] = [
     { loc: '/', changefreq: 'weekly', priority: '1.0' },
     { loc: '/cv/', changefreq: 'monthly', priority: '0.9' },
     { loc: '/work/', changefreq: 'monthly', priority: '0.8' },
-    { loc: '/blog/', changefreq: 'weekly', priority: '0.8' },
-    ...posts.map((post) => ({
-      loc: `/blog/${post.id}/`,
-      lastmod: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
-      changefreq: 'monthly' as const,
-      priority: '0.7',
-    })),
     ...work.map((entry) => ({
       loc: `/work/${entry.id}/`,
       changefreq: 'monthly' as const,
