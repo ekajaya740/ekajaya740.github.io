@@ -129,15 +129,6 @@ const mobileLinks = [...sections, ...pages];
 
       if (!nav.classList.contains('is-home')) return;
 
-      // The client:only hero mounts after load and pushes SSR sections down, so
-      // a browser hash jump on a fresh page lands too high. Re-apply it once
-      // the hero is mounted.
-      const returnToHash = () => {
-        if (!window.location.hash) return;
-        const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-        target?.scrollIntoView({ behavior: 'instant', block: 'start' });
-      };
-
       const update = () => {
         const hero = document.getElementById('hero');
         // `section[id]` scroll-margin leaves the last 64px of the hero above an
@@ -158,17 +149,16 @@ const mobileLinks = [...sections, ...pages];
         });
       };
 
-      returnToHash();
       update();
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll, { passive: true });
 
-      // The hero is client:only; re-check once it mounts (e.g. deep link to an anchor).
+      // The hero is client:only; re-check once it mounts so the navbar state is
+      // correct on a deep link to a section on the homepage.
       if (!document.getElementById('hero')) {
         const mountObserver = new MutationObserver(() => {
           if (!document.getElementById('hero')) return;
           mountObserver.disconnect();
-          returnToHash();
           update();
         });
         mountObserver.observe(document.body, { childList: true, subtree: true });

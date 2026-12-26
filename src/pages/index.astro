@@ -15,6 +15,8 @@ const work = (await getWork()).map((entry) => ({
 ---
 
 <Layout title={`${cv.name} — ${cv.title}`} description={cv.description}>
-  <HeroSection client:only="react" />
+  <div style="min-height: 100svh">
+    <HeroSection client:only="react" />
+  </div>
   <HomeSections client:idle work={work} />
 </Layout>

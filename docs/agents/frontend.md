@@ -88,11 +88,11 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
 - **The CV is data, not markup.** `src/data/cv.ts` is the single profile source for the landing
   sections, `/cv/`, `PersonSchema`, metadata, and `/llms.txt`. It feeds `src/pages/cv.astro`.
   Browser print is the only CV artifact: selectable A4 text from the page. Do not add a checked-in
-  PDF or raster copy; Print / Save as PDF is the only action. The page loads Source Serif 4 for
-  the sheet.
+  PDF or raster copy; Print / Save as PDF is the only action. The page declares Source Serif 4 in
+  `cv.css` with `font-display: optional`, so a slow first load keeps the matched fallback font.
 - **Fonts**: site UI uses `--font-display` (Goldman) headings, `--font-sans` (Sansation) body,
   `--font-mono` (Share Tech Mono) labels. The CV page shell uses those; the CV sheet uses only
-  Source Serif 4, imported by `cv.astro`.
+  Source Serif 4, declared in `cv.css`.
 - **Icons**: React components use `lucide-react`; Astro components use
   `<Icon name="lucide:name" size={16} />` from `astro-icon/components`. A new Astro icon name
   must also be added to the `include.lucide` list in `astro.config.mjs`, or it does not render.
@@ -119,6 +119,30 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
   `astro.config.mjs` is deliberate. Shiki's default `github-dark` emits inline
   `background-color:#24292e` on `<pre>`, overriding the token-based prose styles in
   `Prose.astro`; disabling it makes fenced code match inline code.
+
+## Layout stability
+
+- **The homepage hero slot reserves `100svh`.** `index.astro` wraps the `client:only` hero in
+  `style="min-height: 100svh"` and `HeroSection` uses `height: 100svh`, never `100dvh`. The
+  wrapper and the mounted hero must agree on that height.
+- **Web fonts declare metric-matched fallbacks.** `global.css` pairs every `@font-face` family
+  with a `* Fallback` face using `local(...)`, `size-adjust`, `ascent-override`,
+  `descent-override`, and `line-gap-override`; `--font-sans`, `--font-display`, and `--font-mono`
+  (plus the serif stack in `cv.css`) list it directly after the web family. Recompute the
+  overrides if a font file, weight, or fallback family changes.
+
+## Traps
+
+- **The homepage jumps a full viewport when the hero mounts.** Symptom: CLS near 1 on mobile and
+  0.63 on desktop while `/about` paints at the top and then drops below the hero. Cause: Astro
+  emits no markup for `client:only`, so SSR sections start at `y = 0` until the WebGL island
+  mounts; `100dvh` also changes height when mobile browser chrome collapses. Fix: reserve
+  `100svh` in the `index.astro` wrapper and size the hero in `svh`.
+- **Text reflows seconds after paint on a slow network.** Symptom: CLS 0.06 on `/cv/`, 0.13 on
+  `/work/`, and 0.01 on a case study as Fontsource files arrive. Cause: `font-display: swap`
+  with the generic fallback's mismatched ascent, descent, and average width re-wraps headings
+  and paragraphs. Fix: metric-matched fallback faces in `global.css`; Source Serif 4 on the CV
+  sheet uses `font-display: optional` in `cv.css`.
 
 ## Runtime and cleanup
 

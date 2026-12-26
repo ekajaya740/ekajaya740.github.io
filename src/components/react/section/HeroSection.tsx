@@ -128,7 +128,7 @@ export default function HeroSection() {
       style={{
         position: 'relative',
         width: '100%',
-        height: '100dvh',
+        height: '100svh',
         overflow: 'hidden',
       }}
     >
