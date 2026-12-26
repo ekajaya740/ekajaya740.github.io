@@ -180,16 +180,18 @@ has drifted.
 Every scrolling section opens with `border-top` in `border`, then padding, then the eyebrow,
 then the heading. No section is separated by whitespace alone.
 
-**Hero is the one exception, and it must stay one.** Full-bleed at `100dvh`, edge to edge,
-heat shader behind, name block bottom-left. No `border-top`, no centred measure: its text
-block caps at 42rem and sits on the left gutter. That contrast between an unbounded hero and
-a narrow scrolling column is the page's structure — widening the sections to match the hero
-collapses it.
+**Hero is the one exception, and it must stay one.** Full-bleed at `100svh`, edge to edge,
+heat shader behind, name block bottom-left, and a CV button at the top-right corner. No
+`border-top`, no centred measure: its text block caps at 42rem and sits on the left gutter.
+That contrast between an unbounded hero and a narrow scrolling column is the page's
+structure — widening the sections to match the hero collapses it.
 
 On viewports at least 1152px wide and 700px tall, a facts rail sits on the right gutter,
 vertically centred on the heat mark: mono labels, three values (currently, focus, status)
-read from `src/data/cv.ts`, one hairline on its left. The rail is hidden on narrower or
-shorter screens, where the shader mark needs the space.
+read from `src/data/cv.ts`, one hairline on its left. Each row links to its section
+(`#experience`, `#projects`, `#contact`); hover or keyboard focus turns that row's hairline
+and arrow accent and the label to foreground. The rail is hidden on narrower or shorter
+screens, where the shader mark needs the space.
 
 One column. Grids appear only inside a section, for skill groups and project cards.
 

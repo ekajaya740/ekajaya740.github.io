@@ -25,7 +25,9 @@ scripts.
 Every page renders the shared Astro navbar. It stays hidden while the homepage hero is visible,
 appears after the hero scrolls out, and shows immediately on the CV, work, and 404 pages. Every
 page except the lean 404 also renders the footer, which lists the full name, site links, and
-GitHub, LinkedIn, Profill.link, and email. The CV link is in the navbar, not the footer.
+GitHub, LinkedIn, Profill.link, and email. The CV link is in the navbar and at the top right
+of the homepage hero, not the footer. On wide screens, the hero's Currently, Focus, and Status
+facts link to Experience, Projects, and Contact.
 
 ## Pages and generated files
 

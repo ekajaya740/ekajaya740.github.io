@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { Button } from '@ui-sdk/react/button';
 import { WoeHeatmap, type WoeHeatmapProps } from '../shaders/WoeHeatmap';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
@@ -72,32 +73,53 @@ interface HeroFactProps {
   label: string;
   value: string;
   detail?: string;
+  href: string;
+  action: string;
 }
 
-function HeroFact({ label, value, detail }: HeroFactProps) {
+function HeroFact({ label, value, detail, href, action }: HeroFactProps) {
   return (
-    <div>
-      <p
-        style={{
-          fontFamily: 'var(--font-mono)',
-          fontSize: '0.6875rem',
-          letterSpacing: '0.25em',
-          textTransform: 'uppercase',
-          color: 'var(--color-muted-foreground, #a1a1aa)',
-          marginBottom: '0.5rem',
-        }}
-      >
-        {label}
-      </p>
-      <p style={{ fontSize: '0.875rem', lineHeight: 1.45, color: 'var(--color-foreground, #fafafa)' }}>
+    <a
+      href={href}
+      className="group block border-l border-border pb-6 pl-5 transition-colors duration-150 last:pb-0 hover:border-accent focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground active:border-foreground"
+    >
+      <span className="flex items-center justify-between gap-4">
+        <span className="font-mono text-[0.6875rem] tracking-[0.25em] text-muted-foreground uppercase transition-colors duration-150 group-hover:text-foreground group-focus-visible:text-foreground">
+          {label}
+        </span>
+        <ArrowRight
+          aria-hidden="true"
+          className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-colors duration-150 group-hover:text-accent group-focus-visible:text-accent"
+          strokeWidth={1.5}
+        />
+      </span>
+      <span className="mt-2 block text-sm leading-[1.45] text-foreground">
         {value}
-      </p>
+      </span>
       {detail && (
-        <p style={{ marginTop: '0.25rem', fontSize: '0.8125rem', color: 'var(--color-muted-foreground, #a1a1aa)' }}>
+        <span className="mt-1 block text-[0.8125rem] text-muted-foreground">
           {detail}
-        </p>
+        </span>
       )}
-    </div>
+      <span className="sr-only"> — {action}</span>
+    </a>
+  );
+}
+
+function HeroCvLink() {
+  return (
+    <Button
+      render={<a href="/cv/" aria-label="View CV" />}
+      style={{
+        ...secondaryCtaStyle,
+        position: 'absolute',
+        top: '1.5rem',
+        right: '1.5rem',
+        zIndex: 20,
+      }}
+    >
+      CV
+    </Button>
   );
 }
 
@@ -135,6 +157,8 @@ export default function HeroSection() {
       <div style={{ position: 'absolute', inset: 0, zIndex: 0, height: '100%' }} aria-hidden="true">
         <WoeHeatmap {...shaderProps} />
       </div>
+
+      <HeroCvLink />
 
       <div
         style={{
@@ -216,7 +240,8 @@ export default function HeroSection() {
         </div>
 
         {isWideHero && (
-          <div
+          <nav
+            aria-label="Hero quick links"
             style={{
               position: 'absolute',
               right: '1.5rem',
@@ -225,16 +250,20 @@ export default function HeroSection() {
               width: '17rem',
               display: 'flex',
               flexDirection: 'column',
-              gap: '1.5rem',
-              paddingLeft: '1.25rem',
-              borderLeft: '1px solid var(--color-border, #27272a)',
               textAlign: 'left',
+              pointerEvents: 'auto',
             }}
           >
-            <HeroFact label="Currently" value={cv.experience[0].role} detail={cv.experience[0].org} />
-            <HeroFact label="Focus" value={cv.heroFocus} />
-            <HeroFact label="Status" value={cv.availabilityShort} />
-          </div>
+            <HeroFact
+              label="Currently"
+              value={cv.experience[0].role}
+              detail={cv.experience[0].org}
+              href="#experience"
+              action="View experience"
+            />
+            <HeroFact label="Focus" value={cv.heroFocus} href="#projects" action="View projects" />
+            <HeroFact label="Status" value={cv.availabilityShort} href="#contact" action="Get in touch" />
+          </nav>
         )}
       </div>
     </section>

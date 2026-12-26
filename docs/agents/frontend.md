@@ -49,7 +49,7 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
   mounts client-side, so the listener falls back to the viewport height); on every other page,
   including 404, it is visible immediately. `BaseLayout.astro` owns the
   footer, which shows the full name, site links, and socials, and intentionally omits the CV
-  link — the navbar owns CV.
+  link — the navbar and the homepage hero's top-right button own CV.
 - **Islands: two.** `HeroSection` is `client:only` because the shader needs WebGL.
   `HomeSections` composes About → Proof → Experience → Projects → Skills → Contact and is
   `client:idle`, so the sections server-render and hydrate after the main thread is idle.
@@ -144,6 +144,11 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
   with the generic fallback's mismatched ascent, descent, and average width re-wraps headings
   and paragraphs. Fix: metric-matched fallback faces in `global.css`; Source Serif 4 on the CV
   sheet uses `font-display: optional` in `cv.css`.
+- **Hero facts rail links ignore hover and click.** Symptom: the rail looks fine but the pointer
+  hits the shader canvas underneath; hover and click do nothing. Cause: the hero overlay sets
+  `pointerEvents: none` so the shader stays draggable, and only the bottom copy block restored
+  `pointerEvents: auto`; the rail inherited `none`. Fix: set `pointerEvents: auto` on the rail
+  nav; the top-right CV button sits outside the overlay and receives pointer events by default.
 
 ## Runtime and cleanup
 
