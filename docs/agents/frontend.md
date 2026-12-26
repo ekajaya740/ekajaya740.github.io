@@ -18,6 +18,7 @@ src/
     seo/         # Head.astro, JsonLd.astro, PersonSchema.astro
     Prose.astro  # shared prose styles for work case studies
     Navbar.astro # shared navbar; Astro + inline script, not an island
+    SiteMenu.astro # full-screen menu sheet; Astro + inline script, not an island
   layouts/BaseLayout.astro   # navbar, scroll progress, footer, imports global.css
   pages/
     index.astro              # homepage, assembles every section and passes work cards
@@ -49,7 +50,15 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
   mounts client-side, so the listener falls back to the viewport height); on every other page,
   including 404, it is visible immediately. `BaseLayout.astro` owns the
   footer, which shows the full name, site links, and socials, and intentionally omits the CV
-  link — the navbar and the homepage hero's top-right button own CV.
+  link — the navbar and the hero's bottom CTA row own CV.
+- **`SiteMenu.astro` owns the full-screen menu.** It renders the sheet outside `#site-nav`, so
+  it opens from the hero while the navbar is hidden, and its inline script owns scroll lock,
+  focus trap, Escape, focus return, and `aria-expanded` on `[data-site-menu-trigger]`. The
+  navbar's mobile Menu button carries that attribute; the hero Menu dispatches `site-menu:open`
+  with its trigger and listens for `site-menu:state` so its `aria-expanded` follows the sheet.
+  The hero menu itself stays React in `HeroSection`: on `(hover: hover) and (pointer: fine) and
+  (min-width: 768px)` it expands left into a horizontal bar on hover and focus; every other
+  viewport opens the full-screen menu. Do not reimplement the sheet in React.
 - **Islands: two.** `HeroSection` is `client:only` because the shader needs WebGL.
   `HomeSections` composes About → Proof → Experience → Projects → Skills → Contact and is
   `client:idle`, so the sections server-render and hydrate after the main thread is idle.
@@ -148,7 +157,15 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
   hits the shader canvas underneath; hover and click do nothing. Cause: the hero overlay sets
   `pointerEvents: none` so the shader stays draggable, and only the bottom copy block restored
   `pointerEvents: auto`; the rail inherited `none`. Fix: set `pointerEvents: auto` on the rail
-  nav; the top-right CV button sits outside the overlay and receives pointer events by default.
+  nav; the hero menu sits outside the overlay and receives pointer events by default.
+- **Keyboard Tab on the hero Menu skipped its links.** Symptom: focusing Menu expanded the bar,
+  but the next Tab jumped to Explore and Escape lost focus. Cause: the links panel came before
+  the button in the DOM, so focus order was links → button → page. Fix: render the button first
+  and use `flex-row-reverse`, keeping the button visually right while Tab moves into the links.
+- **Escape reopened the hero menu.** Symptom: Escape closed the bar, focus returned to Menu,
+  and the bar opened again. Cause: the container's focus handler reopened on focus regardless
+  of where focus came from. Fix: ignore focus events whose `relatedTarget` is already inside the
+  container.
 
 ## Runtime and cleanup
 

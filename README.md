@@ -25,9 +25,14 @@ scripts.
 Every page renders the shared Astro navbar. It stays hidden while the homepage hero is visible,
 appears after the hero scrolls out, and shows immediately on the CV, work, and 404 pages. Every
 page except the lean 404 also renders the footer, which lists the full name, site links, and
-GitHub, LinkedIn, Profill.link, and email. The CV link is in the navbar and at the top right
-of the homepage hero, not the footer. On wide screens, the hero's Currently, Focus, and Status
-facts link to Experience, Projects, and Contact.
+GitHub, LinkedIn, Profill.link, and email. The CV link is in the navbar and the hero's bottom
+CTA row, not the footer. On wide screens, the hero's Currently, Focus, and Status facts link to
+Experience, Projects, and Contact.
+
+The homepage hero has a Menu button at the top right. On wide, hover-capable screens it expands
+left into a single-line bar of the site links. On touch or narrower screens it opens the
+full-screen menu, the same sheet the navbar's mobile Menu button opens. The sheet locks page
+scroll, traps focus, closes on Escape, and returns focus to its trigger.
 
 ## Pages and generated files
 
@@ -89,6 +94,7 @@ src/
     react/               HomeSections island, HeroSection, TracingBeam, shaders
     seo/                 Head, JsonLd, PersonSchema
     Navbar.astro         Shared navbar; hidden while the homepage hero is visible
+    SiteMenu.astro       Full-screen menu sheet and its inline script
   content/work/          MDX and Markdown case studies
   data/cv.ts             Profile source for landing, CV, schema, metadata, llms.txt
   hooks/                 useMediaQuery, useContainerSize
@@ -149,6 +155,8 @@ deliberately; `main` is production.
 that affects a page, also check it in `bun run preview`:
 
 - Home at desktop and 390px wide. The navbar is hidden over the hero and appears after scrolling past it.
+- Home hero Menu at desktop and 390px wide: hover expands the bar; on mobile, tap opens the full-screen menu.
+- The navbar mobile Menu opens the same full-screen menu; Close and Escape return focus to the trigger.
 - `/cv/`, `/work/`, and the 404 page show the navbar; the CV page keeps the site footer.
 - Footer shows the full name and no CV link.
 - `/cv/` on screen, then Print / Save as PDF at A4.

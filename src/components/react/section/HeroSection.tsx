@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type FocusEvent, type KeyboardEvent, type MouseEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@ui-sdk/react/button';
 import { WoeHeatmap, type WoeHeatmapProps } from '../shaders/WoeHeatmap';
@@ -6,6 +6,7 @@ import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useContainerSize } from '../../../hooks/useContainerSize';
 import { cv } from '@/data/cv';
 import { profileLinks } from '@/lib/profile-links';
+import { siteNavigation } from '@/lib/navigation';
 
 const primaryCtaStyle: CSSProperties = {
   padding: '0.75rem 1.5rem',
@@ -106,20 +107,168 @@ function HeroFact({ label, value, detail, href, action }: HeroFactProps) {
   );
 }
 
-function HeroCvLink() {
+const HERO_HOVER_QUERY = '(hover: hover) and (pointer: fine) and (min-width: 768px)';
+const { sections: heroMenuSections, pages: heroMenuPages } = siteNavigation('/');
+
+function HeroMenu() {
+  const [open, setOpen] = useState(false);
+  const [siteMenuOpen, setSiteMenuOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canHover = useMediaQuery(HERO_HOVER_QUERY);
+  const hoverPointer = () =>
+    typeof window !== 'undefined' && window.matchMedia(HERO_HOVER_QUERY).matches;
+
+  useEffect(() => {
+    const onState = (event: Event) => {
+      if (event instanceof CustomEvent && typeof event.detail?.open === 'boolean') {
+        setSiteMenuOpen(event.detail.open);
+      }
+    };
+    document.addEventListener('site-menu:state', onState);
+    return () => document.removeEventListener('site-menu:state', onState);
+  }, []);
+
+  const handleMouseEnter = () => {
+    if (hoverPointer()) setOpen(true);
+  };
+
+  const handleMouseLeave = () => {
+    if (!hoverPointer()) return;
+    const active = document.activeElement;
+    if (active instanceof Node && containerRef.current?.contains(active)) return;
+    setOpen(false);
+  };
+
+  const handleFocus = (event: FocusEvent<HTMLDivElement>) => {
+    if (!hoverPointer()) return;
+    const from = event.relatedTarget;
+    if (from instanceof Node && event.currentTarget.contains(from)) return;
+    setOpen(true);
+  };
+
+  const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
+  };
+
+  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    if (!hoverPointer()) {
+      document.dispatchEvent(
+        new CustomEvent('site-menu:open', { detail: { trigger: event.currentTarget } }),
+      );
+      return;
+    }
+    if (event.detail === 0) {
+      setOpen((value) => !value);
+    } else {
+      setOpen(true);
+    }
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'Escape' || !open) return;
+    event.stopPropagation();
+    setOpen(false);
+    containerRef.current?.querySelector<HTMLButtonElement>('#hero-menu-trigger')?.focus();
+  };
+
   return (
-    <Button
-      render={<a href="/cv/" aria-label="View CV" />}
+    <div
+      ref={containerRef}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
+      onKeyDown={handleKeyDown}
+      className={`flex h-12 flex-row-reverse items-stretch overflow-hidden rounded-md border bg-background/85 backdrop-blur-md transition-colors duration-150 ${
+        open ? 'border-accent' : 'border-border'
+      }`}
       style={{
-        ...secondaryCtaStyle,
         position: 'absolute',
         top: '1.5rem',
         right: '1.5rem',
         zIndex: 20,
+        pointerEvents: 'auto',
       }}
     >
-      CV
-    </Button>
+      <Button
+        id="hero-menu-trigger"
+        type="button"
+        aria-haspopup={canHover ? 'menu' : 'dialog'}
+        aria-controls={canHover ? 'hero-menu' : 'site-menu'}
+        aria-expanded={canHover ? open : siteMenuOpen}
+        onClick={handleClick}
+        style={{
+          border: 'none',
+          borderLeft: open ? '1px solid var(--color-border)' : 'none',
+          borderRadius: 0,
+          backgroundColor: 'transparent',
+          padding: '0 1.25rem',
+          height: '100%',
+          display: 'inline-flex',
+          alignItems: 'center',
+          color: 'inherit',
+          fontFamily: 'var(--font-mono)',
+          fontSize: '0.875rem',
+          fontWeight: 500,
+          letterSpacing: '0.08em',
+          textTransform: 'uppercase',
+          cursor: 'pointer',
+        }}
+      >
+        Menu
+      </Button>
+
+      <div
+        id="hero-menu"
+        aria-hidden={!open}
+        inert={!open}
+        style={{
+          display: 'grid',
+          gridTemplateColumns: open ? '1fr' : '0fr',
+          transition: 'grid-template-columns 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 150ms ease',
+          opacity: open ? 1 : 0,
+        }}
+      >
+        <div style={{ overflow: 'hidden', minWidth: 0 }}>
+          <ul
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              height: '100%',
+              paddingLeft: '1.25rem',
+              paddingRight: '0.5rem',
+              gap: '1.25rem',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {heroMenuSections.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase transition-colors duration-150 hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+            <li aria-hidden="true" className="h-4 w-px shrink-0 bg-border" />
+            {heroMenuPages.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase transition-colors duration-150 hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+    </div>
   );
 }
 
@@ -158,7 +307,7 @@ export default function HeroSection() {
         <WoeHeatmap {...shaderProps} />
       </div>
 
-      <HeroCvLink />
+      <HeroMenu />
 
       <div
         style={{

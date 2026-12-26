@@ -1,0 +1,247 @@
+---
+import { cv } from '@/data/cv';
+import { siteNavigation } from '@/lib/navigation';
+
+const pathname = Astro.url.pathname;
+const { sections, pages, socials } = siteNavigation(pathname);
+const links = [...sections, ...pages];
+const isCurrent = (href: string) => {
+  if (href === '/work/') return pathname === '/work/' || pathname.startsWith('/work/');
+  return href === pathname;
+};
+---
+
+<div
+  id="site-menu"
+  class="site-menu fixed inset-0 z-[60] bg-background"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Site menu"
+  hidden
+>
+  <div class="flex h-svh flex-col">
+    <div class="mx-auto flex h-14 w-full max-w-6xl shrink-0 items-center justify-between px-6">
+      <a
+        href="/"
+        class="group flex items-center gap-2.5 font-mono text-xs tracking-[0.2em] text-foreground transition-colors hover:text-accent"
+        aria-label={`${cv.siteName} — home`}
+      >
+        <img
+          src="/logo-mark-white.svg"
+          alt=""
+          width="24"
+          height="24"
+          class="h-6 w-6 shrink-0"
+          aria-hidden="true"
+        />
+        <span>{cv.siteName.toUpperCase()}</span>
+      </a>
+      <button
+        type="button"
+        data-site-menu-close
+        class="inline-flex min-h-11 items-center rounded-md border border-border px-3 font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase transition-colors hover:border-foreground hover:text-foreground focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground active:border-foreground"
+      >
+        Close
+      </button>
+    </div>
+
+    <nav
+      aria-label="Site menu"
+      class="mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col overflow-y-auto overscroll-contain px-6 pb-8 pt-4"
+    >
+      <ul class="border-t border-border">
+        {links.map((link, index) => (
+          <li class="border-b border-border">
+            <a
+              href={link.href}
+              aria-current={isCurrent(link.href) ? 'page' : undefined}
+              class="site-menu-item group flex items-baseline gap-4 py-3.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+              style={`--i: ${index}`}
+            >
+              <span class="font-mono text-[0.6875rem] tracking-[0.2em] text-muted-foreground transition-colors duration-150 group-hover:text-foreground group-focus-visible:text-foreground">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span class="font-[family-name:var(--font-display)] text-[1.625rem] font-bold leading-[1.15] tracking-[-0.01em] text-foreground transition-colors duration-150 group-hover:text-accent group-focus-visible:text-accent">
+                {link.label}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-auto pt-10">
+        <div class="border-t border-border pt-6">
+          <p class="font-mono text-[0.6875rem] uppercase tracking-[0.25em] text-muted-foreground">Links</p>
+          <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+            {socials.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noopener noreferrer' : undefined}
+                  class="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+                >
+                  {link.label}
+                  {link.external && <span aria-hidden="true"> ↗</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<style>
+  .site-menu {
+    opacity: 0;
+    transition: opacity 160ms ease;
+  }
+
+  .site-menu.is-open {
+    opacity: 1;
+  }
+
+  .site-menu-item {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 160ms ease,
+      transform 160ms ease,
+      color 150ms ease;
+    transition-delay: calc(var(--i, 0) * 18ms), calc(var(--i, 0) * 18ms), 0s;
+  }
+
+  .site-menu.is-open .site-menu-item {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-menu,
+    .site-menu-item {
+      transition: none;
+      transition-delay: 0s;
+    }
+
+    .site-menu-item {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media print {
+    .site-menu {
+      display: none !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const init = () => {
+      const menu = document.getElementById('site-menu');
+      if (!menu) return;
+
+      const closeButton = menu.querySelector('[data-site-menu-close]');
+      let isOpen = false;
+      let lastTrigger = null;
+
+      const triggers = () => document.querySelectorAll('[data-site-menu-trigger]');
+      const setExpanded = (expanded) => {
+        triggers().forEach((trigger) => trigger.setAttribute('aria-expanded', String(expanded)));
+        document.dispatchEvent(new CustomEvent('site-menu:state', { detail: { open: expanded } }));
+      };
+      const focusables = () =>
+        Array.from(menu.querySelectorAll('a[href], button:not([disabled])')).filter(
+          (element) => element instanceof HTMLElement && element.getClientRects().length > 0,
+        );
+
+      const open = (trigger) => {
+        if (isOpen) return;
+        isOpen = true;
+        lastTrigger = trigger instanceof HTMLElement ? trigger : document.activeElement;
+        menu.hidden = false;
+        document.body.style.overflow = 'hidden';
+        setExpanded(true);
+        requestAnimationFrame(() => {
+          if (isOpen) menu.classList.add('is-open');
+        });
+        if (closeButton instanceof HTMLElement) closeButton.focus();
+      };
+
+      const close = (restoreFocus = true) => {
+        if (!isOpen) return;
+        isOpen = false;
+        menu.classList.remove('is-open');
+        menu.hidden = true;
+        document.body.style.overflow = '';
+        setExpanded(false);
+        if (restoreFocus && lastTrigger instanceof HTMLElement && lastTrigger.isConnected) {
+          lastTrigger.focus();
+        }
+      };
+
+      document.addEventListener('click', (event) => {
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target) return;
+
+        const trigger = target.closest('[data-site-menu-trigger]');
+        if (trigger) {
+          event.preventDefault();
+          open(trigger);
+          return;
+        }
+
+        if (target.closest('[data-site-menu-close]')) {
+          close();
+          return;
+        }
+
+        if (isOpen && target.closest('#site-menu a')) {
+          close(false);
+        }
+      });
+
+      document.addEventListener('site-menu:open', (event) => {
+        const trigger =
+          event instanceof CustomEvent && event.detail?.trigger instanceof HTMLElement
+            ? event.detail.trigger
+            : document.activeElement;
+        open(trigger);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (!isOpen) return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          close();
+          return;
+        }
+        if (event.key !== 'Tab') return;
+        const items = focusables();
+        if (items.length === 0) {
+          event.preventDefault();
+          return;
+        }
+        const first = items[0];
+        const last = items[items.length - 1];
+        const active = document.activeElement;
+        if (event.shiftKey && (active === first || !menu.contains(active))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (active === last || !menu.contains(active))) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init, { once: true });
+    } else {
+      init();
+    }
+  })();
+</script>

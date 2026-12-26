@@ -3,6 +3,7 @@ import '@/styles/global.css';
 import Head from '@/components/seo/Head.astro';
 import PersonSchema from '@/components/seo/PersonSchema.astro';
 import Navbar from '@/components/Navbar.astro';
+import SiteMenu from '@/components/SiteMenu.astro';
 import { cv } from '@/data/cv';
 import { siteNavigation } from '@/lib/navigation';
 
@@ -85,6 +86,7 @@ const year = new Date().getFullYear();
     </a>
 
     <Navbar />
+    <SiteMenu />
 
     {chrome && (
     <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-accent z-50 transition-transform duration-150 origin-left scale-x-0" />

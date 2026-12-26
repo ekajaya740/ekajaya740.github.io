@@ -34,6 +34,16 @@ The home-only page furniture: the scroll progress bar and its inline script. Wor
 `chrome={false}` because the bar would track nothing.
 _Avoid_: layout, shell, UI, navigation
 
+**Hero menu**:
+The top-right control in the hero. On wide, hover-capable screens it expands into a horizontal
+bar of site links; on touch or narrow viewports it opens the full-screen menu.
+_Avoid_: dropdown, hamburger menu.
+
+**Full-screen menu**:
+The fixed `100svh` navigation sheet opened from the hero menu on touch or narrow viewports and
+from the navbar Menu button. It owns scroll lock, focus trap, Escape, and focus return.
+_Avoid_: drawer, overlay menu, sidebar.
+
 **Eyebrow**:
 The one-line monospace label directly above a section heading, uppercase, accent-colored,
 `0.3em` tracking. The site's most repeated structural motif.

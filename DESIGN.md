@@ -181,10 +181,19 @@ Every scrolling section opens with `border-top` in `border`, then padding, then 
 then the heading. No section is separated by whitespace alone.
 
 **Hero is the one exception, and it must stay one.** Full-bleed at `100svh`, edge to edge,
-heat shader behind, name block bottom-left, and a CV button at the top-right corner. No
+heat shader behind, name block bottom-left, and a Menu control at the top-right corner. No
 `border-top`, no centred measure: its text block caps at 42rem and sits on the left gutter.
 That contrast between an unbounded hero and a narrow scrolling column is the page's
 structure — widening the sections to match the hero collapses it.
+
+On wide, hover-capable screens the hero Menu expands left into a single-line bar of the site
+links. The bar is one bordered row in `background/85` with backdrop blur; its border turns
+accent while open, and its links use the same mono uppercase labels as the navbar. On touch or
+narrower screens the button opens the full-screen menu instead.
+
+The full-screen menu is a fixed `100svh` sheet on `background`, with a header row mirroring the
+navbar (monogram and Close), a hairline list of large Goldman links numbered in mono, and the
+social links pinned to the bottom. It carries no shadow and no accent until hover or focus.
 
 On viewports at least 1152px wide and 700px tall, a facts rail sits on the right gutter,
 vertically centred on the heat mark: mono labels, three values (currently, focus, status)
@@ -251,7 +260,8 @@ exempt. Hero CTAs reach ~46px from padding and line height, Contact's four butto
 Tailwind's default `transition-colors` (150ms);
 Do not lengthen the fast ones — a
 300ms border swap feels laggy on a card. Press states compress to `scale(0.96)` and never change
-color.
+color. The hero menu bar expands in 180ms; the full-screen links fade and rise with a short
+stagger. Both stop under `prefers-reduced-motion`.
 
 ## Print and the CV
 

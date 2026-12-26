@@ -4,7 +4,6 @@ import { siteNavigation } from '@/lib/navigation';
 
 const isHome = Astro.url.pathname === '/';
 const { sections, pages } = siteNavigation(Astro.url.pathname);
-const mobileLinks = [...sections, ...pages];
 ---
 
 <header
@@ -51,25 +50,16 @@ const mobileLinks = [...sections, ...pages];
       ))}
     </div>
 
-    <details class="mobile-menu relative md:hidden">
-      <summary class="cursor-pointer list-none rounded-md border border-border px-3 py-2 font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase transition-colors hover:border-foreground hover:text-foreground">
-        Menu
-      </summary>
-      <div class="absolute right-0 mt-2 w-52 rounded-md border border-border bg-card p-2 shadow-xl">
-        <ul class="flex flex-col">
-          {mobileLinks.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                class="block rounded px-3 py-2 font-mono text-xs tracking-[0.1em] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </details>
+    <button
+      type="button"
+      class="mobile-menu inline-flex min-h-11 items-center rounded-md border border-border px-3 font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase transition-colors hover:border-foreground hover:text-foreground focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground active:border-foreground md:hidden"
+      data-site-menu-trigger
+      aria-haspopup="dialog"
+      aria-controls="site-menu"
+      aria-expanded="false"
+    >
+      Menu
+    </button>
   </nav>
 </header>
 
@@ -82,10 +72,6 @@ const mobileLinks = [...sections, ...pages];
     transform: translateY(-110%);
     visibility: hidden;
     opacity: 0;
-  }
-
-  .mobile-menu summary::-webkit-details-marker {
-    display: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -106,26 +92,6 @@ const mobileLinks = [...sections, ...pages];
     const init = () => {
       const nav = document.getElementById('site-nav');
       if (!nav) return;
-
-      const details = nav.querySelector('.mobile-menu');
-      if (details) {
-        details.querySelectorAll('a').forEach((link) => {
-          link.addEventListener('click', () => details.removeAttribute('open'));
-        });
-
-        document.addEventListener('keydown', (event) => {
-          if (event.key === 'Escape' && details.open) {
-            details.removeAttribute('open');
-            details.querySelector('summary')?.focus();
-          }
-        });
-
-        document.addEventListener('click', (event) => {
-          if (details.open && event.target instanceof Node && !details.contains(event.target)) {
-            details.removeAttribute('open');
-          }
-        });
-      }
 
       if (!nav.classList.contains('is-home')) return;
 
