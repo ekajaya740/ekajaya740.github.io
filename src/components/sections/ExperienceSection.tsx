@@ -44,7 +44,7 @@ export function ExperienceSection() {
                 </div>
 
                 <TimelineDescription>
-                  <p className="font-mono text-sm text-accent mb-3">{experience.org}</p>
+                  <p className="font-mono text-sm text-muted-foreground mb-3">{experience.org}</p>
                   <ul className="space-y-2">
                     {experience.highlights.map((highlight) => (
                       <li

@@ -47,7 +47,7 @@ export function ProjectsSection({ work }: { work: WorkCard[] }) {
 
               <a
                 href={`/work/${project.id}/`}
-                className="mt-5 inline-block font-mono text-[10px] uppercase tracking-[0.15em] text-accent hover:underline underline-offset-4"
+                className="mt-5 inline-flex min-h-11 items-center font-mono text-[10px] uppercase tracking-[0.15em] text-foreground underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
               >
                 Read the case study
               </a>

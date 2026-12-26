@@ -2,10 +2,11 @@
 import '@/styles/global.css';
 import Head from '@/components/seo/Head.astro';
 import Navbar from '@/components/Navbar.astro';
+import SiteMenu from '@/components/SiteMenu.astro';
 ---
 
 <!--
-  404 stays lean: global.css, Head, and the shared Navbar only.
+  404 stays lean: global.css, Head, the shared Navbar, and SiteMenu.
   BaseLayout would drag in the scroll-progress bar, footer, and Person JSON-LD — dead weight on an error page.
 -->
 <html lang="en" dir="ltr">
@@ -18,6 +19,7 @@ import Navbar from '@/components/Navbar.astro';
   </head>
   <body class="min-h-screen flex items-center justify-center px-6">
     <Navbar />
+    <SiteMenu />
     <main class="max-w-3xl w-full">
       <p class="font-mono text-xs tracking-[0.3em] text-accent mb-3">ERROR 404</p>
       <h1 class="font-[family-name:var(--font-display)] text-4xl md:text-6xl font-bold text-foreground text-balance">
@@ -28,7 +30,7 @@ import Navbar from '@/components/Navbar.astro';
       </p>
       <a
         href="/"
-        class="mt-10 inline-flex items-center gap-2 font-mono text-sm text-accent hover:text-accent/80 transition-colors"
+        class="mt-10 inline-flex min-h-11 items-center gap-2 font-mono text-sm text-foreground underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
       >
         <span aria-hidden="true">←</span> Back to the homepage
       </a>

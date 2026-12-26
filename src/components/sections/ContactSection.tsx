@@ -13,9 +13,9 @@ import { profileLinks } from '@/lib/profile-links';
 import { campaignUrl } from '@/lib/utm';
 
 const primaryButton =
-  'inline-flex items-center gap-2 px-6 py-3 min-h-[44px] bg-foreground text-background rounded-md font-mono text-sm font-medium whitespace-nowrap active:scale-[0.96] transition-transform w-fit';
+  'inline-flex items-center gap-2 px-6 py-3 min-h-[44px] bg-foreground text-background rounded-md font-mono text-sm font-medium whitespace-nowrap active:scale-[0.96] transition-transform duration-150 ease-out w-fit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground';
 const secondaryButton =
-  'inline-flex items-center gap-2 px-6 py-3 min-h-[44px] border border-border rounded-md font-mono text-sm font-medium whitespace-nowrap hover:bg-secondary hover:border-foreground active:scale-[0.96] transition-colors w-fit';
+  'inline-flex items-center gap-2 px-6 py-3 min-h-[44px] border border-border rounded-md font-mono text-sm font-medium whitespace-nowrap hover:bg-secondary hover:border-foreground active:scale-[0.96] transition-[scale,background-color,border-color,color] duration-150 ease-out w-fit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground';
 
 export function ContactSection() {
   const copyEmail = async () => {
@@ -78,7 +78,7 @@ export function ContactSection() {
 
         <ToastRegion className="fixed inset-x-4 bottom-4 z-50 flex flex-col gap-2 sm:left-auto sm:right-6 sm:w-96">
           {() => (
-            <Toast className="rounded-lg border border-border bg-card p-4 shadow-lg">
+            <Toast className="rounded-lg border border-border bg-background/95 p-4 backdrop-blur-md">
               <ToastTitle className="font-mono text-sm font-bold text-foreground" />
               <ToastDescription className="mt-1 text-xs text-muted-foreground" />
             </Toast>

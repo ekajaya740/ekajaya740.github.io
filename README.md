@@ -29,10 +29,10 @@ GitHub, LinkedIn, Profill.link, and email. The CV link is in the navbar and the 
 CTA row, not the footer. On wide screens, the hero's Currently, Focus, and Status facts link to
 Experience, Projects, and Contact.
 
-The homepage hero has a Menu button at the top right. On wide, hover-capable screens it expands
-left into a single-line bar of the site links. On touch or narrower screens it opens the
-full-screen menu, the same sheet the navbar's mobile Menu button opens. The sheet locks page
-scroll, traps focus, closes on Escape, and returns focus to its trigger.
+The homepage hero has a hamburger Menu button at the top right. On wide, hover-capable screens
+it expands left into a single-line bar of the site links. On touch or narrower screens it opens
+the full-screen menu, the same sheet the navbar's mobile Menu button opens. The sheet locks
+page scroll, traps focus, closes on Escape, and returns focus to its trigger.
 
 ## Pages and generated files
 

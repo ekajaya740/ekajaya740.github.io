@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type FocusEvent, type KeyboardEvent, type MouseEvent } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Menu as MenuIcon } from 'lucide-react';
 import { Button } from '@ui-sdk/react/button';
 import { WoeHeatmap, type WoeHeatmapProps } from '../shaders/WoeHeatmap';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
@@ -204,6 +204,7 @@ function HeroMenu() {
         id="hero-menu-trigger"
         type="button"
         className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+        aria-label="Menu"
         aria-haspopup={canHover ? 'menu' : 'dialog'}
         aria-controls={canHover ? 'hero-menu' : 'site-menu'}
         aria-expanded={canHover ? open : siteMenuOpen}
@@ -214,20 +215,16 @@ function HeroMenu() {
           borderLeft: open ? '1px solid var(--color-border)' : 'none',
           borderRadius: 0,
           backgroundColor: 'transparent',
-          padding: '0 1.25rem',
+          padding: '0 1rem',
           height: '100%',
           display: 'inline-flex',
           alignItems: 'center',
+          justifyContent: 'center',
           color: 'inherit',
-          fontFamily: 'var(--font-mono)',
-          fontSize: '0.875rem',
-          fontWeight: 500,
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase',
           cursor: 'pointer',
         }}
       >
-        Menu
+        <MenuIcon size={18} strokeWidth={2} aria-hidden="true" />
       </Button>
 
       <div
@@ -376,11 +373,19 @@ export default function HeroSection() {
             {cv.heroIntro}
           </p>
 
-          <div style={{ marginTop: '2rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <Button render={<a href="#about" />} style={primaryCtaStyle}>
+          <div style={{ marginTop: '2rem', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1rem' }}>
+            <Button
+              render={<a href="#about" />}
+              className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+              style={primaryCtaStyle}
+            >
               Explore
             </Button>
-            <Button render={<a href="/cv/" />} style={secondaryCtaStyle}>
+            <Button
+              render={<a href="/cv/" />}
+              className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+              style={secondaryCtaStyle}
+            >
               CV
             </Button>
             {githubHref && (
@@ -392,6 +397,7 @@ export default function HeroSection() {
                     rel="noopener noreferrer"
                   />
                 }
+                className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                 style={secondaryCtaStyle}
               >
                 GitHub

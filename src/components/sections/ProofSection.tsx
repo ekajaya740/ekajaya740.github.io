@@ -32,7 +32,7 @@ export function ProofSection() {
         <ol className="space-y-6">
           {incidents.map((incident, index) => (
             <li key={incident.title} className="flex gap-5 border-t border-border pt-6">
-              <span className="font-mono text-xs text-accent pt-1">{String(index + 1).padStart(2, '0')}</span>
+              <span className="font-mono text-xs text-muted-foreground pt-1">{String(index + 1).padStart(2, '0')}</span>
               <div className="space-y-1">
                 <h3 className="text-foreground font-semibold text-pretty">{incident.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed text-pretty">{incident.body}</p>

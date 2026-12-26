@@ -1,4 +1,5 @@
 ---
+import { Icon } from 'astro-icon/components';
 import { cv } from '@/data/cv';
 import { siteNavigation } from '@/lib/navigation';
 
@@ -16,7 +17,7 @@ const { sections, pages } = siteNavigation(Astro.url.pathname);
   <nav class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-6" aria-label="Primary">
     <a
       href="/"
-      class="group flex items-center gap-2.5 font-mono text-xs tracking-[0.2em] text-foreground transition-colors hover:text-accent"
+      class="group flex min-h-11 items-center gap-2.5 font-mono text-xs tracking-[0.2em] text-foreground transition-colors hover:text-accent"
       aria-label={`${cv.siteName} — home`}
     >
       <img
@@ -34,7 +35,7 @@ const { sections, pages } = siteNavigation(Astro.url.pathname);
       {sections.map((link) => (
         <a
           href={link.href}
-          class="font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase transition-colors hover:text-foreground"
+          class="inline-flex min-h-11 items-center font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase transition-colors hover:text-foreground"
         >
           {link.label}
         </a>
@@ -43,7 +44,7 @@ const { sections, pages } = siteNavigation(Astro.url.pathname);
       {pages.map((link) => (
         <a
           href={link.href}
-          class="font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase transition-colors hover:text-foreground"
+          class="inline-flex min-h-11 items-center font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase transition-colors hover:text-foreground"
         >
           {link.label}
         </a>
@@ -52,13 +53,14 @@ const { sections, pages } = siteNavigation(Astro.url.pathname);
 
     <button
       type="button"
-      class="mobile-menu inline-flex min-h-11 items-center rounded-md border border-border px-3 font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase transition-colors hover:border-foreground hover:text-foreground focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground active:border-foreground md:hidden"
+      class="mobile-menu inline-flex h-11 w-11 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-foreground hover:text-foreground focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground active:border-foreground md:hidden"
       data-site-menu-trigger
       aria-haspopup="dialog"
       aria-controls="site-menu"
       aria-expanded="false"
+      aria-label="Menu"
     >
-      Menu
+      <Icon name="lucide:menu" size={18} aria-hidden="true" />
     </button>
   </nav>
 </header>

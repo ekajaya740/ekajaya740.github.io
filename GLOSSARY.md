@@ -35,8 +35,8 @@ The home-only page furniture: the scroll progress bar and its inline script. Wor
 _Avoid_: layout, shell, UI, navigation
 
 **Hero menu**:
-The top-right control in the hero. On wide, hover-capable screens it expands into a horizontal
-bar of site links; on touch or narrow viewports it opens the full-screen menu.
+The top-right hamburger control in the hero. On wide, hover-capable screens it expands into a
+horizontal bar of site links; on touch or narrow viewports it opens the full-screen menu.
 _Avoid_: dropdown, hamburger menu.
 
 **Full-screen menu**:

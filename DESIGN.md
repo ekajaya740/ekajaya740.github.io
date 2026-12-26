@@ -181,15 +181,16 @@ Every scrolling section opens with `border-top` in `border`, then padding, then 
 then the heading. No section is separated by whitespace alone.
 
 **Hero is the one exception, and it must stay one.** Full-bleed at `100svh`, edge to edge,
-heat shader behind, name block bottom-left, and a Menu control at the top-right corner. No
+heat shader behind, name block bottom-left, and a hamburger Menu icon at the top-right corner. No
 `border-top`, no centred measure: its text block caps at 42rem and sits on the left gutter.
 That contrast between an unbounded hero and a narrow scrolling column is the page's
 structure — widening the sections to match the hero collapses it.
 
-On wide, hover-capable screens the hero Menu expands left into a single-line bar of the site
-links. The bar is one bordered row in `background/85` with backdrop blur; its border turns
-accent while open, and its links use the same mono uppercase labels as the navbar. On touch or
-narrower screens the button opens the full-screen menu instead.
+The trigger is icon-only and keeps the accessible name Menu. On wide, hover-capable screens it
+expands left into a single-line bar of the site links. The bar is one bordered row in
+`background/85` with backdrop blur; its border turns accent while open, and its links use the
+same mono uppercase labels as the navbar. On touch or narrower screens the button opens the
+full-screen menu instead.
 
 The full-screen menu is a fixed `100svh` sheet on `background`, with a header row mirroring the
 navbar (monogram and Close), a hairline list of large Goldman links numbered in mono, and the

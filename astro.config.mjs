@@ -38,7 +38,7 @@ export default defineConfig({
     }),
     icon({
       include: {
-        lucide: ['mail', 'github', 'link', 'linkedin', 'external-link'],
+        lucide: ['mail', 'github', 'link', 'linkedin', 'external-link', 'menu'],
       },
     }),
   ],

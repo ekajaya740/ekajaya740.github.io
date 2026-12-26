@@ -64,7 +64,7 @@ const jsonLd = {
           href={campaignUrl(entry.data.href, 'work', entry.id)}
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-4 inline-block font-mono text-[11px] uppercase tracking-[0.15em] text-accent hover:underline underline-offset-4"
+          class="mt-4 inline-flex min-h-11 items-center font-mono text-[11px] uppercase tracking-[0.15em] text-foreground underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
         >
           Visit {new URL(entry.data.href).host} ↗
         </a>
@@ -87,15 +87,11 @@ const jsonLd = {
     </Prose>
 
     <footer class="mt-16 pt-8 border-t border-border flex flex-wrap items-center justify-between gap-4">
-      <a href="/work/" class="text-sm text-muted-foreground hover:text-foreground transition-colors">
-        ← All work
-      </a>
       <a
-        href="https://workofekajaya.com"
-        class="text-sm text-accent hover:text-accent/80 transition-colors"
-        rel="noopener"
+        href="/work/"
+        class="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
       >
-        See it live ↗
+        ← All work
       </a>
     </footer>
   </article>

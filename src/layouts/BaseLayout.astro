@@ -111,10 +111,10 @@ const year = new Date().getFullYear();
           <nav class="grid grid-cols-2 gap-10 sm:gap-16" aria-label="Footer">
             <div>
               <p class="font-mono text-xs text-muted-foreground tracking-[0.2em] uppercase">Site</p>
-              <ul class="mt-4 space-y-2">
+              <ul class="mt-4 space-y-0">
                 {[...sections, ...footerPages].map((link) => (
                   <li>
-                    <a href={link.href} class="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                    <a href={link.href} class="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground">
                       {link.label}
                     </a>
                   </li>
@@ -123,14 +123,14 @@ const year = new Date().getFullYear();
             </div>
             <div>
               <p class="font-mono text-xs text-muted-foreground tracking-[0.2em] uppercase">Links</p>
-              <ul class="mt-4 space-y-2">
+              <ul class="mt-4 space-y-0">
                 {socials.map((link) => (
                   <li>
                     <a
                       href={link.href}
                       target={link.external ? '_blank' : undefined}
                       rel={link.external ? 'noopener noreferrer' : undefined}
-                      class="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      class="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {link.label}{link.external && <span aria-hidden="true"> ↗</span>}
                     </a>

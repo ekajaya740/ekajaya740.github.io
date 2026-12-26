@@ -29,7 +29,7 @@ export function AboutSection() {
           {cv.featuredSkills.map((tag) => (
             <span
               key={tag}
-              className="inline-block px-3 py-1 text-xs font-mono border border-border rounded-full text-muted-foreground hover:border-accent hover:text-accent transition-colors"
+              className="inline-block px-3 py-1 text-xs font-mono border border-border rounded-full bg-secondary text-muted-foreground"
             >
               {tag}
             </span>

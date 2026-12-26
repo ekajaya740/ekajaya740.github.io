@@ -23,7 +23,7 @@ const isCurrent = (href: string) => {
     <div class="mx-auto flex h-14 w-full max-w-6xl shrink-0 items-center justify-between px-6">
       <a
         href="/"
-        class="group flex items-center gap-2.5 font-mono text-xs tracking-[0.2em] text-foreground transition-colors hover:text-accent"
+        class="group flex min-h-11 items-center gap-2.5 font-mono text-xs tracking-[0.2em] text-foreground transition-colors hover:text-accent"
         aria-label={`${cv.siteName} — home`}
       >
         <img
@@ -79,7 +79,7 @@ const isCurrent = (href: string) => {
                   href={link.href}
                   target={link.external ? '_blank' : undefined}
                   rel={link.external ? 'noopener noreferrer' : undefined}
-                  class="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+                  class="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
                 >
                   {link.label}
                   {link.external && <span aria-hidden="true"> ↗</span>}

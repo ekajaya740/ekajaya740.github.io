@@ -153,6 +153,10 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
   with the generic fallback's mismatched ascent, descent, and average width re-wraps headings
   and paragraphs. Fix: metric-matched fallback faces in `global.css`; Source Serif 4 on the CV
   sheet uses `font-display: optional` in `cv.css`.
+- **Work card date jumped under the title after Goldman loaded.** Symptom: CLS 0.018 on the
+  mobile work index as the title grew wider and its flex-wrapped date moved to a second line.
+  Cause: allowing the title and date to share or wrap a row let the swap change the line count.
+  Fix: stack title and date below `md` and only place them on one row from `md` up.
 - **Hero facts rail links ignore hover and click.** Symptom: the rail looks fine but the pointer
   hits the shader canvas underneath; hover and click do nothing. Cause: the hero overlay sets
   `pointerEvents: none` so the shader stays draggable, and only the bottom copy block restored
@@ -162,6 +166,14 @@ Path alias `@/*` → `./src/*` (`tsconfig.json`).
   but the next Tab jumped to Explore and Escape lost focus. Cause: the links panel came before
   the button in the DOM, so focus order was links → button → page. Fix: render the button first
   and use `flex-row-reverse`, keeping the button visually right while Tab moves into the links.
+- **The 404 mobile Menu button did nothing.** Symptom: the navbar trigger rendered on
+  `/404.html`, but tapping it changed nothing. Cause: the 404 uses its own lean layout and
+  rendered `Navbar` without `SiteMenu`, so the overlay and its inline script were missing. Fix:
+  render `SiteMenu` beside `Navbar` in the 404 layout.
+- **The delivery diagram shrank to unreadable labels on mobile.** Symptom: the four-step SVG
+  rendered 13px/10px type at 6px/5px on a 390px screen. Cause: a fixed 720-unit viewBox scaled
+  with `w-full` to a 342px column. Fix: keep `min-w-[720px]` inside a focusable
+  `overflow-x-auto` region so the diagram scrolls instead of shrinking.
 - **Escape reopened the hero menu.** Symptom: Escape closed the bar, focus returned to Menu,
   and the bar opened again. Cause: the container's focus handler reopened on focus regardless
   of where focus came from. Fix: ignore focus events whose `relatedTarget` is already inside the
